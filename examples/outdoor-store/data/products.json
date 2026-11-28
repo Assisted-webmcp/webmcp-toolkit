@@ -1,0 +1,1145 @@
+{
+ "store": {
+  "name": "Ridgeline Demo Outfitters",
+  "note": "Demo store with fictional products. Nothing here is for sale."
+ },
+ "locations": [
+  {
+   "id": "seattle",
+   "name": "Seattle",
+   "pickup": "Ready in 2 hours"
+  },
+  {
+   "id": "denver",
+   "name": "Denver",
+   "pickup": "Ready tomorrow"
+  },
+  {
+   "id": "portland",
+   "name": "Portland",
+   "pickup": "Ready in 2 hours"
+  }
+ ],
+ "categories": [
+  {
+   "id": "tents",
+   "name": "Tents"
+  },
+  {
+   "id": "sleeping-bags",
+   "name": "Sleeping bags"
+  },
+  {
+   "id": "sleeping-pads",
+   "name": "Sleeping pads"
+  },
+  {
+   "id": "backpacks",
+   "name": "Backpacks"
+  },
+  {
+   "id": "jackets",
+   "name": "Jackets"
+  },
+  {
+   "id": "footwear",
+   "name": "Footwear"
+  },
+  {
+   "id": "cooking",
+   "name": "Cooking"
+  }
+ ],
+ "products": [
+  {
+   "id": "tent-alder-2",
+   "name": "Alder 2 Backpacking Tent",
+   "brand": "Alder Gear",
+   "category": "tents",
+   "price": 349,
+   "member_price": 314,
+   "weight_g": 1590,
+   "specs": {
+    "capacity": "2-person",
+    "seasons": "3-season",
+    "packed_size": "46 x 15 cm"
+   },
+   "sizes": [
+    "One size"
+   ],
+   "stock": {
+    "seattle": {
+     "One size": 4
+    },
+    "denver": {
+     "One size": 0
+    },
+    "portland": {
+     "One size": 2
+    }
+   },
+   "rating": 4.6,
+   "reviews": 49,
+   "description": "Freestanding two-door tent with a roomy vestibule on each side."
+  },
+  {
+   "id": "tent-alder-1",
+   "name": "Alder 1 Solo Tent",
+   "brand": "Alder Gear",
+   "category": "tents",
+   "price": 279,
+   "member_price": 251,
+   "weight_g": 1050,
+   "specs": {
+    "capacity": "1-person",
+    "seasons": "3-season",
+    "packed_size": "40 x 13 cm"
+   },
+   "sizes": [
+    "One size"
+   ],
+   "stock": {
+    "seattle": {
+     "One size": 8
+    },
+    "denver": {
+     "One size": 3
+    },
+    "portland": {
+     "One size": 0
+    }
+   },
+   "rating": 4.3,
+   "reviews": 41,
+   "description": "Light single-wall shelter for fast solo trips."
+  },
+  {
+   "id": "tent-cirrus-2",
+   "name": "Cirrus UL2 Ultralight Tent",
+   "brand": "Cirrus Outdoor",
+   "category": "tents",
+   "price": 459,
+   "member_price": 413,
+   "weight_g": 1020,
+   "specs": {
+    "capacity": "2-person",
+    "seasons": "3-season",
+    "packed_size": "38 x 13 cm"
+   },
+   "sizes": [
+    "One size"
+   ],
+   "stock": {
+    "seattle": {
+     "One size": 0
+    },
+    "denver": {
+     "One size": 0
+    },
+    "portland": {
+     "One size": 0
+    }
+   },
+   "rating": 4.0,
+   "reviews": 226,
+   "description": "Semi-freestanding ultralight tent with trekking-pole option."
+  },
+  {
+   "id": "tent-basecamp-4",
+   "name": "Basecamp 4 Family Tent",
+   "brand": "Ridgeline",
+   "category": "tents",
+   "price": 299,
+   "member_price": 269,
+   "weight_g": 5400,
+   "specs": {
+    "capacity": "4-person",
+    "seasons": "3-season",
+    "packed_size": "64 x 23 cm"
+   },
+   "sizes": [
+    "One size"
+   ],
+   "stock": {
+    "seattle": {
+     "One size": 0
+    },
+    "denver": {
+     "One size": 0
+    },
+    "portland": {
+     "One size": 0
+    }
+   },
+   "rating": 4.5,
+   "reviews": 42,
+   "description": "Tall cabin-style tent for car camping with the family."
+  },
+  {
+   "id": "tent-storm-2",
+   "name": "Stormline 2 Mountaineering Tent",
+   "brand": "Cirrus Outdoor",
+   "category": "tents",
+   "price": 629,
+   "member_price": 566,
+   "weight_g": 2650,
+   "specs": {
+    "capacity": "2-person",
+    "seasons": "4-season",
+    "packed_size": "50 x 18 cm"
+   },
+   "sizes": [
+    "One size"
+   ],
+   "stock": {
+    "seattle": {
+     "One size": 8
+    },
+    "denver": {
+     "One size": 3
+    },
+    "portland": {
+     "One size": 0
+    }
+   },
+   "rating": 4.8,
+   "reviews": 334,
+   "description": "Bomb-proof dome for snow and high wind."
+  },
+  {
+   "id": "tent-trail-3",
+   "name": "Trail 3 Backpacking Tent",
+   "brand": "Ridgeline",
+   "category": "tents",
+   "price": 319,
+   "member_price": 287,
+   "weight_g": 2050,
+   "specs": {
+    "capacity": "3-person",
+    "seasons": "3-season",
+    "packed_size": "50 x 17 cm"
+   },
+   "sizes": [
+    "One size"
+   ],
+   "stock": {
+    "seattle": {
+     "One size": 5
+    },
+    "denver": {
+     "One size": 3
+    },
+    "portland": {
+     "One size": 0
+    }
+   },
+   "rating": 4.5,
+   "reviews": 215,
+   "description": "Room for three, or two plus gear."
+  },
+  {
+   "id": "bag-ember-20",
+   "name": "Ember 20 Down Sleeping Bag",
+   "brand": "Summit Fox",
+   "category": "sleeping-bags",
+   "price": 299,
+   "member_price": 269,
+   "weight_g": 880,
+   "specs": {
+    "temp_rating_f": 20,
+    "fill": "650-fill down"
+   },
+   "sizes": [
+    "Regular",
+    "Long"
+   ],
+   "stock": {
+    "seattle": {
+     "Regular": 0,
+     "Long": 0
+    },
+    "denver": {
+     "Regular": 0,
+     "Long": 3
+    },
+    "portland": {
+     "Regular": 8,
+     "Long": 0
+    }
+   },
+   "rating": 4.2,
+   "reviews": 85,
+   "description": "Warm, packable mummy bag for spring to fall."
+  },
+  {
+   "id": "bag-ember-0",
+   "name": "Ember 0 Down Sleeping Bag",
+   "brand": "Summit Fox",
+   "category": "sleeping-bags",
+   "price": 429,
+   "member_price": 386,
+   "weight_g": 1250,
+   "specs": {
+    "temp_rating_f": 0,
+    "fill": "800-fill down"
+   },
+   "sizes": [
+    "Regular",
+    "Long"
+   ],
+   "stock": {
+    "seattle": {
+     "Regular": 3,
+     "Long": 0
+    },
+    "denver": {
+     "Regular": 3,
+     "Long": 1
+    },
+    "portland": {
+     "Regular": 3,
+     "Long": 8
+    }
+   },
+   "rating": 4.6,
+   "reviews": 64,
+   "description": "Winter-ready mummy bag with draft collar."
+  },
+  {
+   "id": "bag-drift-35",
+   "name": "Drift 35 Synthetic Bag",
+   "brand": "Ridgeline",
+   "category": "sleeping-bags",
+   "price": 119,
+   "member_price": 107,
+   "weight_g": 1150,
+   "specs": {
+    "temp_rating_f": 35,
+    "fill": "Synthetic"
+   },
+   "sizes": [
+    "Regular"
+   ],
+   "stock": {
+    "seattle": {
+     "Regular": 3
+    },
+    "denver": {
+     "Regular": 3
+    },
+    "portland": {
+     "Regular": 5
+    }
+   },
+   "rating": 4.1,
+   "reviews": 61,
+   "description": "Budget summer bag that stays warm when damp."
+  },
+  {
+   "id": "quilt-ridge-20",
+   "name": "Ridge 20 Down Quilt",
+   "brand": "Alder Gear",
+   "category": "sleeping-bags",
+   "price": 329,
+   "member_price": 296,
+   "weight_g": 640,
+   "specs": {
+    "temp_rating_f": 20,
+    "fill": "850-fill down"
+   },
+   "sizes": [
+    "Regular",
+    "Long"
+   ],
+   "stock": {
+    "seattle": {
+     "Regular": 3,
+     "Long": 5
+    },
+    "denver": {
+     "Regular": 0,
+     "Long": 3
+    },
+    "portland": {
+     "Regular": 0,
+     "Long": 3
+    }
+   },
+   "rating": 4.1,
+   "reviews": 360,
+   "description": "Hoodless quilt for ultralight sleepers."
+  },
+  {
+   "id": "bag-camp-40",
+   "name": "Campfire 40 Rectangular Bag",
+   "brand": "Ridgeline",
+   "category": "sleeping-bags",
+   "price": 79,
+   "member_price": 71,
+   "weight_g": 1700,
+   "specs": {
+    "temp_rating_f": 40,
+    "fill": "Synthetic"
+   },
+   "sizes": [
+    "Regular"
+   ],
+   "stock": {
+    "seattle": {
+     "Regular": 3
+    },
+    "denver": {
+     "Regular": 2
+    },
+    "portland": {
+     "Regular": 8
+    }
+   },
+   "rating": 4.2,
+   "reviews": 311,
+   "description": "Roomy rectangular bag for car camping."
+  },
+  {
+   "id": "pack-switch-55",
+   "name": "Switchback 55 Backpack",
+   "brand": "Summit Fox",
+   "category": "backpacks",
+   "price": 239,
+   "member_price": 215,
+   "weight_g": 1580,
+   "specs": {
+    "volume_l": 55,
+    "frame": "Internal"
+   },
+   "sizes": [
+    "S/M",
+    "M/L"
+   ],
+   "stock": {
+    "seattle": {
+     "S/M": 2,
+     "M/L": 1
+    },
+    "denver": {
+     "S/M": 1,
+     "M/L": 0
+    },
+    "portland": {
+     "S/M": 8,
+     "M/L": 0
+    }
+   },
+   "rating": 4.6,
+   "reviews": 136,
+   "description": "Comfortable multi-day pack with adjustable torso."
+  },
+  {
+   "id": "pack-switch-65",
+   "name": "Switchback 65 Backpack",
+   "brand": "Summit Fox",
+   "category": "backpacks",
+   "price": 269,
+   "member_price": 242,
+   "weight_g": 1820,
+   "specs": {
+    "volume_l": 65,
+    "frame": "Internal"
+   },
+   "sizes": [
+    "S/M",
+    "M/L"
+   ],
+   "stock": {
+    "seattle": {
+     "S/M": 0,
+     "M/L": 3
+    },
+    "denver": {
+     "S/M": 1,
+     "M/L": 3
+    },
+    "portland": {
+     "S/M": 2,
+     "M/L": 1
+    }
+   },
+   "rating": 4.6,
+   "reviews": 159,
+   "description": "Bigger sibling for week-long trips."
+  },
+  {
+   "id": "pack-flyer-40",
+   "name": "Flyer 40 Ultralight Pack",
+   "brand": "Cirrus Outdoor",
+   "category": "backpacks",
+   "price": 199,
+   "member_price": 179,
+   "weight_g": 860,
+   "specs": {
+    "volume_l": 40,
+    "frame": "Frameless"
+   },
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "stock": {
+    "seattle": {
+     "S": 3,
+     "M": 0,
+     "L": 0
+    },
+    "denver": {
+     "S": 3,
+     "M": 2,
+     "L": 0
+    },
+    "portland": {
+     "S": 8,
+     "M": 1,
+     "L": 0
+    }
+   },
+   "rating": 4.8,
+   "reviews": 227,
+   "description": "Minimal pack for light loads under 9 kg."
+  },
+  {
+   "id": "pack-day-22",
+   "name": "Daytrip 22 Daypack",
+   "brand": "Ridgeline",
+   "category": "backpacks",
+   "price": 89,
+   "member_price": 80,
+   "weight_g": 620,
+   "specs": {
+    "volume_l": 22,
+    "frame": "None"
+   },
+   "sizes": [
+    "One size"
+   ],
+   "stock": {
+    "seattle": {
+     "One size": 0
+    },
+    "denver": {
+     "One size": 5
+    },
+    "portland": {
+     "One size": 0
+    }
+   },
+   "rating": 4.7,
+   "reviews": 305,
+   "description": "Everyday hiking daypack with hydration sleeve."
+  },
+  {
+   "id": "pack-kid-30",
+   "name": "Junior Trail 30 Kids' Pack",
+   "brand": "Ridgeline",
+   "category": "backpacks",
+   "price": 99,
+   "member_price": 89,
+   "weight_g": 1050,
+   "specs": {
+    "volume_l": 30,
+    "frame": "Internal"
+   },
+   "sizes": [
+    "Kids"
+   ],
+   "stock": {
+    "seattle": {
+     "Kids": 8
+    },
+    "denver": {
+     "Kids": 8
+    },
+    "portland": {
+     "Kids": 1
+    }
+   },
+   "rating": 4.2,
+   "reviews": 191,
+   "description": "Adjustable pack for young hikers."
+  },
+  {
+   "id": "jacket-squall",
+   "name": "Squall Rain Jacket",
+   "brand": "Alder Gear",
+   "category": "jackets",
+   "price": 169,
+   "member_price": 152,
+   "weight_g": 310,
+   "specs": {
+    "waterproof": "Yes",
+    "insulated": "No"
+   },
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "stock": {
+    "seattle": {
+     "XS": 3,
+     "S": 2,
+     "M": 3,
+     "L": 8,
+     "XL": 2
+    },
+    "denver": {
+     "XS": 0,
+     "S": 8,
+     "M": 0,
+     "L": 1,
+     "XL": 2
+    },
+    "portland": {
+     "XS": 5,
+     "S": 5,
+     "M": 0,
+     "L": 0,
+     "XL": 5
+    }
+   },
+   "rating": 4.6,
+   "reviews": 343,
+   "description": "Packable three-layer rain shell."
+  },
+  {
+   "id": "jacket-puff",
+   "name": "Pine Down Jacket",
+   "brand": "Summit Fox",
+   "category": "jackets",
+   "price": 229,
+   "member_price": 206,
+   "weight_g": 370,
+   "specs": {
+    "waterproof": "No",
+    "insulated": "650-fill down"
+   },
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "stock": {
+    "seattle": {
+     "XS": 3,
+     "S": 5,
+     "M": 8,
+     "L": 2,
+     "XL": 1
+    },
+    "denver": {
+     "XS": 5,
+     "S": 2,
+     "M": 5,
+     "L": 1,
+     "XL": 0
+    },
+    "portland": {
+     "XS": 2,
+     "S": 1,
+     "M": 0,
+     "L": 3,
+     "XL": 0
+    }
+   },
+   "rating": 4.4,
+   "reviews": 123,
+   "description": "Warm, light down puffy for camp and town."
+  },
+  {
+   "id": "jacket-fleece",
+   "name": "Basin Fleece Jacket",
+   "brand": "Ridgeline",
+   "category": "jackets",
+   "price": 79,
+   "member_price": 71,
+   "weight_g": 420,
+   "specs": {
+    "waterproof": "No",
+    "insulated": "Fleece"
+   },
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "stock": {
+    "seattle": {
+     "S": 8,
+     "M": 1,
+     "L": 0,
+     "XL": 5
+    },
+    "denver": {
+     "S": 0,
+     "M": 2,
+     "L": 2,
+     "XL": 8
+    },
+    "portland": {
+     "S": 2,
+     "M": 0,
+     "L": 0,
+     "XL": 2
+    }
+   },
+   "rating": 4.3,
+   "reviews": 154,
+   "description": "Classic midweight fleece."
+  },
+  {
+   "id": "jacket-alpine",
+   "name": "Alpine Hardshell Jacket",
+   "brand": "Cirrus Outdoor",
+   "category": "jackets",
+   "price": 399,
+   "member_price": 359,
+   "weight_g": 480,
+   "specs": {
+    "waterproof": "Yes",
+    "insulated": "No"
+   },
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "stock": {
+    "seattle": {
+     "S": 0,
+     "M": 8,
+     "L": 2,
+     "XL": 8
+    },
+    "denver": {
+     "S": 3,
+     "M": 1,
+     "L": 5,
+     "XL": 2
+    },
+    "portland": {
+     "S": 1,
+     "M": 5,
+     "L": 2,
+     "XL": 0
+    }
+   },
+   "rating": 4.1,
+   "reviews": 102,
+   "description": "Burly shell for alpine climbs and ski touring."
+  },
+  {
+   "id": "boot-crest",
+   "name": "Crest Mid Waterproof Hiking Boot",
+   "brand": "Summit Fox",
+   "category": "footwear",
+   "price": 189,
+   "member_price": 170,
+   "weight_g": 1120,
+   "specs": {
+    "waterproof": "Yes",
+    "fit": "Runs half a size small"
+   },
+   "sizes": [
+    "8",
+    "8.5",
+    "9",
+    "9.5",
+    "10",
+    "10.5",
+    "11",
+    "11.5",
+    "12"
+   ],
+   "stock": {
+    "seattle": {
+     "8": 0,
+     "8.5": 0,
+     "9": 5,
+     "9.5": 0,
+     "10": 0,
+     "10.5": 2,
+     "11": 8,
+     "11.5": 3,
+     "12": 0
+    },
+    "denver": {
+     "8": 1,
+     "8.5": 1,
+     "9": 0,
+     "9.5": 0,
+     "10": 2,
+     "10.5": 3,
+     "11": 1,
+     "11.5": 3,
+     "12": 3
+    },
+    "portland": {
+     "8": 1,
+     "8.5": 0,
+     "9": 5,
+     "9.5": 8,
+     "10": 3,
+     "10.5": 3,
+     "11": 5,
+     "11.5": 5,
+     "12": 5
+    }
+   },
+   "rating": 4.0,
+   "reviews": 472,
+   "description": "Supportive mid boot for rough trails."
+  },
+  {
+   "id": "shoe-trail",
+   "name": "Tempo Trail Runner",
+   "brand": "Cirrus Outdoor",
+   "category": "footwear",
+   "price": 149,
+   "member_price": 134,
+   "weight_g": 580,
+   "specs": {
+    "waterproof": "No",
+    "fit": "True to size"
+   },
+   "sizes": [
+    "7",
+    "8",
+    "9",
+    "10",
+    "10.5",
+    "11",
+    "12"
+   ],
+   "stock": {
+    "seattle": {
+     "7": 8,
+     "8": 8,
+     "9": 8,
+     "10": 5,
+     "10.5": 8,
+     "11": 3,
+     "12": 2
+    },
+    "denver": {
+     "7": 2,
+     "8": 2,
+     "9": 2,
+     "10": 0,
+     "10.5": 2,
+     "11": 5,
+     "12": 2
+    },
+    "portland": {
+     "7": 0,
+     "8": 0,
+     "9": 0,
+     "10": 0,
+     "10.5": 2,
+     "11": 0,
+     "12": 0
+    }
+   },
+   "rating": 4.2,
+   "reviews": 38,
+   "description": "Grippy, light trail running shoe."
+  },
+  {
+   "id": "boot-winter",
+   "name": "Frostline Winter Boot",
+   "brand": "Ridgeline",
+   "category": "footwear",
+   "price": 219,
+   "member_price": 197,
+   "weight_g": 1500,
+   "specs": {
+    "waterproof": "Yes",
+    "fit": "True to size; leave room for thick socks"
+   },
+   "sizes": [
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "stock": {
+    "seattle": {
+     "8": 0,
+     "9": 0,
+     "10": 3,
+     "11": 0,
+     "12": 3
+    },
+    "denver": {
+     "8": 0,
+     "9": 1,
+     "10": 3,
+     "11": 0,
+     "12": 0
+    },
+    "portland": {
+     "8": 8,
+     "9": 0,
+     "10": 3,
+     "11": 2,
+     "12": 0
+    }
+   },
+   "rating": 4.5,
+   "reviews": 189,
+   "description": "Insulated boot rated for deep cold."
+  },
+  {
+   "id": "sandal-river",
+   "name": "River Sandal",
+   "brand": "Alder Gear",
+   "category": "footwear",
+   "price": 89,
+   "member_price": 80,
+   "weight_g": 520,
+   "specs": {
+    "waterproof": "Yes",
+    "fit": "True to size"
+   },
+   "sizes": [
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "stock": {
+    "seattle": {
+     "7": 3,
+     "8": 1,
+     "9": 2,
+     "10": 0,
+     "11": 0,
+     "12": 8
+    },
+    "denver": {
+     "7": 2,
+     "8": 2,
+     "9": 2,
+     "10": 2,
+     "11": 1,
+     "12": 0
+    },
+    "portland": {
+     "7": 0,
+     "8": 0,
+     "9": 5,
+     "10": 1,
+     "11": 5,
+     "12": 1
+    }
+   },
+   "rating": 4.4,
+   "reviews": 366,
+   "description": "Water-ready sandal for river crossings."
+  },
+  {
+   "id": "stove-spark",
+   "name": "Spark Canister Stove",
+   "brand": "Alder Gear",
+   "category": "cooking",
+   "price": 59,
+   "member_price": 53,
+   "weight_g": 85,
+   "specs": {
+    "fuel": "Isobutane canister",
+    "boil_time_min": 3.5
+   },
+   "sizes": [
+    "One size"
+   ],
+   "stock": {
+    "seattle": {
+     "One size": 0
+    },
+    "denver": {
+     "One size": 3
+    },
+    "portland": {
+     "One size": 0
+    }
+   },
+   "rating": 4.1,
+   "reviews": 282,
+   "description": "Tiny, fast canister stove."
+  },
+  {
+   "id": "stove-system",
+   "name": "Jetstream Cooking System",
+   "brand": "Cirrus Outdoor",
+   "category": "cooking",
+   "price": 139,
+   "member_price": 125,
+   "weight_g": 410,
+   "specs": {
+    "fuel": "Isobutane canister",
+    "boil_time_min": 2.5
+   },
+   "sizes": [
+    "One size"
+   ],
+   "stock": {
+    "seattle": {
+     "One size": 1
+    },
+    "denver": {
+     "One size": 0
+    },
+    "portland": {
+     "One size": 5
+    }
+   },
+   "rating": 4.4,
+   "reviews": 25,
+   "description": "All-in-one stove and pot for fast boils."
+  },
+  {
+   "id": "stove-camp",
+   "name": "Two-Burner Camp Stove",
+   "brand": "Ridgeline",
+   "category": "cooking",
+   "price": 119,
+   "member_price": 107,
+   "weight_g": 4500,
+   "specs": {
+    "fuel": "Propane",
+    "boil_time_min": 4
+   },
+   "sizes": [
+    "One size"
+   ],
+   "stock": {
+    "seattle": {
+     "One size": 8
+    },
+    "denver": {
+     "One size": 3
+    },
+    "portland": {
+     "One size": 1
+    }
+   },
+   "rating": 4.9,
+   "reviews": 454,
+   "description": "Car-camping stove with wind guards."
+  },
+  {
+   "id": "pad-loft",
+   "name": "Loft Insulated Sleeping Pad",
+   "brand": "Summit Fox",
+   "category": "sleeping-pads",
+   "price": 179,
+   "member_price": 161,
+   "weight_g": 450,
+   "specs": {
+    "r_value": 4.2,
+    "thickness_cm": 7.5
+   },
+   "sizes": [
+    "Regular",
+    "Long"
+   ],
+   "stock": {
+    "seattle": {
+     "Regular": 0,
+     "Long": 5
+    },
+    "denver": {
+     "Regular": 8,
+     "Long": 1
+    },
+    "portland": {
+     "Regular": 3,
+     "Long": 1
+    }
+   },
+   "rating": 4.8,
+   "reviews": 194,
+   "description": "Warm, quiet inflatable pad."
+  },
+  {
+   "id": "pad-foam",
+   "name": "Accordion Foam Pad",
+   "brand": "Ridgeline",
+   "category": "sleeping-pads",
+   "price": 49,
+   "member_price": 44,
+   "weight_g": 410,
+   "specs": {
+    "r_value": 2.0,
+    "thickness_cm": 2
+   },
+   "sizes": [
+    "Regular"
+   ],
+   "stock": {
+    "seattle": {
+     "Regular": 8
+    },
+    "denver": {
+     "Regular": 0
+    },
+    "portland": {
+     "Regular": 3
+    }
+   },
+   "rating": 4.4,
+   "reviews": 269,
+   "description": "Indestructible closed-cell foam pad."
+  },
+  {
+   "id": "pad-winter",
+   "name": "Polar Winter Sleeping Pad",
+   "brand": "Cirrus Outdoor",
+   "category": "sleeping-pads",
+   "price": 229,
+   "member_price": 206,
+   "weight_g": 680,
+   "specs": {
+    "r_value": 7.0,
+    "thickness_cm": 7.5
+   },
+   "sizes": [
+    "Regular",
+    "Long"
+   ],
+   "stock": {
+    "seattle": {
+     "Regular": 1,
+     "Long": 5
+    },
+    "denver": {
+     "Regular": 0,
+     "Long": 3
+    },
+    "portland": {
+     "Regular": 8,
+     "Long": 8
+    }
+   },
+   "rating": 4.9,
+   "reviews": 448,
+   "description": "High-warmth pad for snow camping."
+  }
+ ]
+}
