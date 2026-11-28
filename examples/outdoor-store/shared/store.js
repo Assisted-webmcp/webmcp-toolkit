@@ -20,9 +20,48 @@
     setLocation(loc) { state.location = loc; emit("change"); },
     on(evt, fn) { (listeners[evt] = listeners[evt] || []).push(fn); },
 
-    search(f = {}) {
+    // Turn plain English in `query` into filters, e.g. "2-person tents in denver under $400"
+    // -> { category: "tents", capacity: 2, in_stock_at: "denver", max_price: 400 }.
+    // Explicit filters always win over what's read from the text. Words left over are keywords.
+    interpret(input = {}) {
+      const f = typeof input === "string" ? { query: input } : { ...input };
+      if (!f.query) return f;
+      let q = " " + String(f.query).toLowerCase().replace(/[’']s\b/g, "").replace(/[^\w$°.\- ]+/g, " ") + " ";
+      const take = (re, fn) => { const m = q.match(re); if (m) { fn(m); q = q.replace(re, " "); } };
+      const set = (k, v) => { if (f[k] == null) f[k] = v; };
+      const NUM = { one: 1, solo: 1, two: 2, three: 3, four: 4 };
+      take(/\b(?:under|below|less than|max|up to|<)\s*\$?\s*(\d+)\s*(?:usd|dollars?)?(?!\s*(?:kg|g|grams?|°|degrees?|f\b))/, (m) => set("max_price", Number(m[1])));
+      take(/\b(?:under|below|less than|lighter than|max|up to|<)?\s*(\d+(?:\.\d+)?)\s*(kg|kilos?|g|grams?)\b/, (m) => set("max_weight_g", Math.round(Number(m[1]) * (m[2].startsWith("k") ? 1000 : 1))));
+      take(/\b(\d+|one|two|three|four|solo)[\s-]*(?:person|people|man|p)\b/, (m) => set("capacity", NUM[m[1]] || Number(m[1])));
+      take(/\b(-?\d+)\s*(?:°\s*f?|degrees?(?:\s*f)?|f)\b/, (m) => set("max_temp_rating_f", Number(m[1])));
+      for (const l of state.data.locations) take(new RegExp(`\\b(?:in|at|near|from)?\\s*${l.id}\\b`), () => set("in_stock_at", l.id));
+      const CATS = [
+        ["sleeping-bags", /\b(sleeping bags?|bags?|quilts?)\b/],
+        ["sleeping-pads", /\b(sleeping pads?|pads?|mats?)\b/],
+        ["tents", /\b(tents?|shelters?)\b/],
+        ["backpacks", /\b(backpacks?|day ?packs?|packs?|rucksacks?)\b/],
+        ["jackets", /\b(jackets?|coats?|shells?|fleeces?)\b/],
+        ["footwear", /\b(footwear|boots?|shoes?|trail runners?|sandals?)\b/],
+        ["cooking", /\b(cooking|cook ?(?:set|system)s?|stoves?)\b/],
+      ];
+      for (const [id, re] of CATS) if (!f.category && re.test(q)) { f.category = id; q = q.replace(re, " "); }
+      take(/\b(lightest|lighter)\b/, () => set("sort", "weight"));
+      take(/\b(cheapest|cheaper)\b/, () => set("sort", "price"));
+      take(/\b(best|top|highest)[\s-]*(?:rated)?\b/, () => set("sort", "rating"));
+      const STOP = new Set("a an the and or for me my i we can could you please find search show get look looking want need browse list any some all of to with that this store stores outdoor gear item items product products stuff in at near from available availability stock pickup pick up have has is are there what which".split(" "));
+      const words = q.split(/\s+/).filter((w) => w && !STOP.has(w));
+      f.query = words.length ? words.join(" ") : undefined;
+      return f;
+    },
+
+    search(input = {}) {
+      const f = api.interpret(input);
       let list = state.data.products.slice();
-      if (f.query) { const q = f.query.toLowerCase(); list = list.filter((p) => (p.name + " " + p.brand + " " + p.description + " " + p.category).toLowerCase().includes(q)); }
+      if (f.query) {
+        // Every keyword must appear somewhere ("rain jacket", "down"). "tents" also matches "tent".
+        const words = f.query.split(/\s+/).map((w) => (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w));
+        list = list.filter((p) => { const t = (p.name + " " + p.brand + " " + p.description + " " + p.category).toLowerCase(); return words.every((w) => t.includes(w)); });
+      }
       if (f.category) list = list.filter((p) => p.category === f.category);
       if (f.max_price != null) list = list.filter((p) => p.price <= f.max_price);
       if (f.max_weight_g != null) list = list.filter((p) => p.weight_g <= f.max_weight_g);
@@ -177,7 +216,7 @@
   }
 
   // Let tools set what the shopper sees, so the page reflects what the agent did.
-  api.showResults = (filters) => { state.filters = { ...filters, instock: !!filters.in_stock_at }; if (filters.in_stock_at) state.location = filters.in_stock_at; location.hash = "#/"; render(); };
+  api.showResults = (input) => { const filters = api.interpret(input); state.filters = { ...filters, instock: !!filters.in_stock_at }; if (filters.in_stock_at) state.location = filters.in_stock_at; location.hash = "#/"; render(); };
 
   api.on("change", render);
   api.on("cart", () => { const el = $("#cartLink"); if (el) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } });
