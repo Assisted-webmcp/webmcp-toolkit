@@ -27,11 +27,11 @@
     {
       name: "search_products",
       risk: "read-only",
-      description: "Search the store's outdoor gear. Use filters for category, price, weight, tent capacity, sleeping-bag temperature rating and pickup-store stock. Returns up to 8 matches with key specs. Also updates the store page to show the same results.",
+      description: "Find or browse the store's outdoor gear, e.g. 'find a tent in Denver'. Start here: other tools need a product id from this. You can pass plain English in query ('2-person tents in denver under $400') and it is turned into filters, or set the filters directly: category, price, weight, tent capacity, sleeping-bag temperature rating and in-stock at a pickup store (seattle, denver, portland). Returns up to 8 matches with key specs and the filters it applied. Also updates the store page to show the same results.",
       inputSchema: {
         type: "object",
         properties: {
-          query: { type: "string", description: "Free-text keywords, e.g. 'rain jacket'" },
+          query: { type: "string", description: "Plain English or keywords, e.g. 'tents in denver', 'rain jacket under $200', 'lightest 20°F sleeping bag'" },
           category: { type: "string", enum: ["tents", "sleeping-bags", "sleeping-pads", "backpacks", "jackets", "footwear", "cooking"] },
           max_price: { type: "number", description: "Maximum regular price in USD" },
           max_weight_g: { type: "number", description: "Maximum weight in grams" },
@@ -43,9 +43,11 @@
         additionalProperties: false,
       },
       execute: (input) => {
-        const list = store.search(input);
-        store.showResults(input);
-        return { count: list.length, results: list.slice(0, MAX_RESULTS).map(summary) };
+        const applied = store.interpret(input);
+        const list = store.search(applied);
+        store.showResults(applied);
+        const filters_applied = Object.fromEntries(Object.entries(applied).filter(([, v]) => v != null));
+        return { count: list.length, filters_applied, results: list.slice(0, MAX_RESULTS).map(summary) };
       },
     },
     {
@@ -70,14 +72,14 @@
     {
       name: "check_store_stock",
       risk: "read-only",
-      description: "Check pickup stock for a product, by size, at one store or all stores, with how soon it's ready.",
+      description: "For one product you already have the id of, show stock by size at each pickup store (seattle, denver, portland) and how soon it's ready. Not for searching: to find products in stock at a store, use search_products with in_stock_at.",
       inputSchema: { type: "object", properties: { id: { type: "string" }, location: { type: "string", enum: ["seattle", "denver", "portland"] } }, required: ["id"], additionalProperties: false },
       execute: ({ id, location }) => { const s = store.stockAt(id, location); if (!s) throw new Error("No product with id " + id); return { id, stores: s }; },
     },
     {
       name: "add_to_cart",
       risk: "reversible",
-      description: "Add a product in a given size to the shopper's cart. The shopper sees the cart update and can remove it.",
+      description: "Add a product in a given size to the shopper's cart. Only when the shopper asks to add or buy something, never to find products or check stock. Needs an id from search_products. The shopper sees the cart update and can remove it.",
       inputSchema: { type: "object", properties: { id: { type: "string" }, size: { type: "string" }, qty: { type: "integer", minimum: 1, maximum: 3 } }, required: ["id", "size"], additionalProperties: false },
       execute: ({ id, size, qty = 1 }) => store.addToCart(id, size, qty),
     },
@@ -129,6 +131,11 @@
   async function run(name, input = {}, source = "demo console", client) {
     const tool = tools.find((t) => t.name === name);
     if (!tool) throw new Error("Unknown tool " + name);
+    // Some clients send plain text instead of a JSON object. Accept JSON text, and for search treat other text as the query.
+    if (typeof input === "string") {
+      try { input = JSON.parse(input); } catch { if (name === "search_products") input = { query: input }; else throw new Error(`${name} needs a JSON object, e.g. ${JSON.stringify(Object.fromEntries((tool.inputSchema.required || []).map((k) => [k, "…"])))}`); }
+    }
+    if (input == null) input = {};
     const entry = { time: new Date().toLocaleTimeString(), tool: name, input, source, rule: RULES[tool.risk], outcome: "running" };
     log.unshift(entry); notify();
     const ctx = {
