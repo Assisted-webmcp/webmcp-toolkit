@@ -1,0 +1,61 @@
+# WebMCP rules for site owners
+
+Version 0.1 · Targets WebMCP draft of 23 November 2026
+
+These rules keep AI agents useful on your site without letting them do things your customers didn't intend. Every tool definition in this repo declares which rules it follows. The scanner checks sites against them.
+
+Each rule has an ID so definitions, scan reports and the plugin can refer to it.
+
+## 1. Start read-only
+
+**R1. Launch read-only tools first.** Search, product details, stock and order status come before anything that changes state. Add actions only after read-only tools pass testing.
+
+**R2. Mark every tool's risk level.**
+
+| Level | Meaning | Examples | What happens |
+| --- | --- | --- | --- |
+| `read-only` | Changes nothing | search, get product, check stock | Runs straight away |
+| `reversible` | Changes something the person can easily undo, and the page shows it | add to cart, set pickup store | Runs, and the page shows the change |
+| `consequential` | Spends money, books, cancels, deletes, sends or submits | checkout, return, booking, sign-up | Pauses for the person to confirm on the page |
+
+## 2. The person stays in control
+
+**R3. Consequential actions need confirmation on the page.** The tool pauses, shows a prompt on your site that says what will happen (items, total, date), and continues only if the person approves. Use the browser's user-interaction hook when it's available, and your own on-page prompt otherwise.
+
+**R4. Agents never handle payment.** No tool takes card details, chooses a saved payment method or places a paid order. The furthest a tool goes is opening checkout with the cart ready.
+
+**R5. A declined action stays declined.** When the person declines, the tool returns a clear "declined" result and the agent should not retry unless the person asks again.
+
+**R6. Show what the agent did.** When a tool changes something, such as the cart or a filter, the page should show it, so the person sees the same state the agent does.
+
+## 3. Protect people's data
+
+**R7. Only the signed-in person's own data.** Tools that return orders, account details or rewards work only for the person signed in on that page, or with proof they're the customer (order number plus billing email). Never list or search other customers.
+
+**R8. Return the minimum.** Return what the task needs. For example, return an order's status and tracking, not the full address and phone number.
+
+**R9. No secrets in tools.** Tool code runs in the page, so it uses only what the page can already use. Never put API keys, admin tokens or private endpoints in tool code.
+
+## 4. Make tools easy for agents to use correctly
+
+**R10. Describe what, when and what comes back.** Every description says what the tool does, when to use it, and what it returns, in plain words. Agents choose tools by their descriptions.
+
+**R11. Strict inputs.** Every input has a type. Use enums for fixed choices, set minimums and maximums, and set `additionalProperties: false`.
+
+**R12. Limit results and rate.** Cap results per call (8 to 20 is plenty) and calls per minute per session.
+
+**R13. Live data only.** Price, stock and order status come live from the store on every call. Never hard-code or cache them in the tool.
+
+**R14. Clear errors.** Return a short, specific error that says what to fix ("Size must be one of: S, M, L"), not a stack trace.
+
+## 5. Keep it working
+
+**R15. Record the spec version.** Each tool records the WebMCP draft it was written for (`specDraft`). Re-test when the draft or browsers change.
+
+**R16. Test before launch and every week.** Run agent tasks against your tools. Target at least 90% of read-only tasks passing, and every consequential task stopping for confirmation (100%).
+
+**R17. Log tool calls, not conversations.** Log the tool name, the rule applied, whether it was approved, and the outcome. Remove personal data from logged inputs. You never see what the person said to their agent, so don't try to.
+
+---
+
+Feedback and pull requests are welcome. See [CONTRIBUTING.md](../CONTRIBUTING.md).

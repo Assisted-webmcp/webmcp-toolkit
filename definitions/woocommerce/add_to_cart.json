@@ -1,0 +1,75 @@
+{
+  "$schema": "../_schema/definition.schema.json",
+  "name": "add_to_cart",
+  "title": "Add to cart",
+  "version": "0.1.0",
+  "specDraft": "2026-11-23",
+  "platform": "woocommerce",
+  "risk": "reversible",
+  "description": "Add a product, with its size or color if it has them, to the shopper's cart. The shopper sees the cart update and can remove it. Returns the updated cart summary.",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "quantity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5,
+        "default": 1
+      },
+      "variation": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "limits": {
+    "callsPerMinute": 10
+  },
+  "implementation": {
+    "type": "store-api",
+    "method": "POST",
+    "path": "/wp-json/wc/store/v1/cart/add-item",
+    "headers": {
+      "Nonce": "the page's Store API nonce"
+    },
+    "body": {
+      "id": "{id}",
+      "quantity": "{quantity}",
+      "variation": "[{attribute, value}] built from {variation}"
+    },
+    "then": "Refresh the page's mini-cart so the change is visible (R6).",
+    "notes": "Runs in the shopper's own session, so no extra login is needed."
+  },
+  "output": {
+    "cart": "{items:[{name, quantity, line_total}], items_count, total, currency}"
+  },
+  "rules": [
+    "R2",
+    "R6",
+    "R11",
+    "R12",
+    "R14"
+  ],
+  "examples": [
+    {
+      "ask": "Add the medium in blue to my cart",
+      "input": {
+        "id": 123,
+        "variation": {
+          "size": "M",
+          "color": "Blue"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "../_schema/definition.schema.json",
+  "name": "get_product",
+  "title": "Get product details",
+  "version": "0.1.0",
+  "specDraft": "2026-11-23",
+  "platform": "woocommerce",
+  "risk": "read-only",
+  "description": "Get full details for one product by its ID: price, sale price, stock, sizes and other variations, attributes, rating and description. Use it after search_products when the shopper asks about a specific item.",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  },
+  "implementation": {
+    "type": "store-api",
+    "method": "GET",
+    "path": "/wp-json/wc/store/v1/products/{id}"
+  },
+  "output": {
+    "product": "{id, name, price, regular_price, currency, in_stock, attributes, variations:[{id, attributes, in_stock}], rating, review_count, description_text, permalink}"
+  },
+  "rules": [
+    "R1",
+    "R2",
+    "R8",
+    "R10",
+    "R11",
+    "R13",
+    "R14"
+  ],
+  "examples": [
+    {
+      "ask": "Tell me more about that tent",
+      "input": {
+        "id": 123
+      }
+    }
+  ]
+}

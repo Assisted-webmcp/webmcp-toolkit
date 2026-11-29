@@ -1,0 +1,93 @@
+{
+  "$schema": "../_schema/definition.schema.json",
+  "name": "search_products",
+  "title": "Search products",
+  "version": "0.1.0",
+  "specDraft": "2026-11-23",
+  "platform": "woocommerce",
+  "risk": "read-only",
+  "description": "Search the store's products by keywords, category, price range and stock. Use it when the shopper describes what they want. Returns up to 10 matches with name, price, stock status and link.",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "query": {
+        "type": "string",
+        "maxLength": 100,
+        "description": "Keywords, e.g. 'waterproof hiking boots'"
+      },
+      "category": {
+        "type": "string",
+        "description": "Category slug, e.g. 'tents'"
+      },
+      "min_price": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Minimum price in the store's currency"
+      },
+      "max_price": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Maximum price in the store's currency"
+      },
+      "in_stock_only": {
+        "type": "boolean",
+        "default": true
+      },
+      "sort": {
+        "type": "string",
+        "enum": [
+          "relevance",
+          "price_low",
+          "price_high",
+          "rating",
+          "newest"
+        ]
+      }
+    }
+  },
+  "limits": {
+    "maxResults": 10,
+    "callsPerMinute": 30
+  },
+  "implementation": {
+    "type": "store-api",
+    "method": "GET",
+    "path": "/wp-json/wc/store/v1/products",
+    "params": {
+      "search": "{query}",
+      "category": "{category}",
+      "min_price": "{min_price in minor units}",
+      "max_price": "{max_price in minor units}",
+      "stock_status": "instock when in_stock_only",
+      "orderby": "price | rating | date, from sort",
+      "order": "desc for price_high, else asc",
+      "per_page": 10
+    },
+    "notes": "Store API prices are in minor units (cents): convert with prices.currency_minor_unit. Some versions need the category ID rather than its slug."
+  },
+  "output": {
+    "results": "[{id, name, price, regular_price, currency, on_sale, in_stock, rating, permalink, short_description}]",
+    "count": "number of matches returned"
+  },
+  "rules": [
+    "R1",
+    "R2",
+    "R8",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14"
+  ],
+  "examples": [
+    {
+      "ask": "Find a 2-person tent under $300",
+      "input": {
+        "query": "2 person tent",
+        "category": "tents",
+        "max_price": 300
+      }
+    }
+  ]
+}
