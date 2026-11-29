@@ -1,0 +1,60 @@
+{
+  "$schema": "../_schema/definition.schema.json",
+  "name": "check_stock",
+  "title": "Check stock",
+  "version": "0.1.0",
+  "specDraft": "2026-11-23",
+  "platform": "woocommerce",
+  "risk": "read-only",
+  "description": "Check whether a product, or a specific size or color, is in stock, and how many are left if the store shows that. Use it before suggesting the shopper buy something.",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "variation": {
+        "type": "object",
+        "description": "Attribute choices, e.g. {\"size\": \"M\"}",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "implementation": {
+    "type": "store-api",
+    "method": "GET",
+    "path": "/wp-json/wc/store/v1/products/{id}",
+    "notes": "Match the variation by its attributes in the product's variations list, then read is_in_stock and low_stock_remaining. Stock per physical store needs a multi-location inventory plugin."
+  },
+  "output": {
+    "in_stock": "boolean",
+    "low_stock_remaining": "number or null",
+    "variation_id": "number or null"
+  },
+  "rules": [
+    "R1",
+    "R2",
+    "R8",
+    "R11",
+    "R13",
+    "R14"
+  ],
+  "examples": [
+    {
+      "ask": "Is the medium in stock?",
+      "input": {
+        "id": 123,
+        "variation": {
+          "size": "M"
+        }
+      }
+    }
+  ]
+}

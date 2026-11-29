@@ -1,0 +1,29 @@
+{
+  "$schema": "../_schema/definition.schema.json",
+  "name": "view_cart",
+  "title": "View cart",
+  "version": "0.1.0",
+  "specDraft": "2026-11-23",
+  "platform": "woocommerce",
+  "risk": "read-only",
+  "description": "Show what's in the shopper's cart: items, quantities, totals and any applied coupons. Use it before checkout or when the shopper asks what they've added.",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "implementation": {
+    "type": "store-api",
+    "method": "GET",
+    "path": "/wp-json/wc/store/v1/cart"
+  },
+  "output": {
+    "cart": "{items:[{name, quantity, line_total}], items_count, subtotal, shipping_estimate, total, currency, coupons}"
+  },
+  "rules": [
+    "R1",
+    "R2",
+    "R8",
+    "R13"
+  ]
+}

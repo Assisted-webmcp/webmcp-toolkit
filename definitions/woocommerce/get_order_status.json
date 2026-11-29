@@ -1,0 +1,62 @@
+{
+  "$schema": "../_schema/definition.schema.json",
+  "name": "get_order_status",
+  "title": "Get order status",
+  "version": "0.1.0",
+  "specDraft": "2026-11-23",
+  "platform": "woocommerce",
+  "risk": "read-only",
+  "description": "Get the status and tracking of the shopper's own order. Works for the signed-in customer's orders, or with the order number plus the billing email used. Returns status, items and tracking, not addresses or payment details.",
+  "requiresSignIn": true,
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "order_number"
+    ],
+    "properties": {
+      "order_number": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "billing_email": {
+        "type": "string",
+        "format": "email",
+        "description": "Required if the shopper isn't signed in"
+      }
+    }
+  },
+  "limits": {
+    "callsPerMinute": 5
+  },
+  "implementation": {
+    "type": "store-api",
+    "method": "GET",
+    "path": "/wp-json/wc/store/v1/order/{order_number}",
+    "params": {
+      "billing_email": "{billing_email}"
+    },
+    "notes": "Check the order endpoint and its guest-verification parameters against the store's WooCommerce version. Remove addresses and phone before returning (R8)."
+  },
+  "output": {
+    "order": "{number, status, date_created, items:[{name, quantity}], total, currency, tracking_if_available}"
+  },
+  "rules": [
+    "R1",
+    "R2",
+    "R7",
+    "R8",
+    "R11",
+    "R12",
+    "R14"
+  ],
+  "examples": [
+    {
+      "ask": "Where's my order 1042?",
+      "input": {
+        "order_number": 1042,
+        "billing_email": "shopper@example.com"
+      }
+    }
+  ]
+}

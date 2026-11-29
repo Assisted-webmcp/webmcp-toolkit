@@ -1,0 +1,31 @@
+# WebMCP Toolkit
+
+Open-source definitions, rules and examples for making websites work with AI agents through [WebMCP](https://webmachinelearning.github.io/webmcp/), the draft web standard that lets a page offer tools to the AI agent in a person's browser.
+
+From [Assisted WebMCP](https://github.com/Assisted-webmcp).
+
+## What's here
+
+| Folder | What it is |
+| --- | --- |
+| [`examples/`](examples/) | Live demos. Start with the [outdoor store](https://assisted-webmcp.github.io/webmcp-toolkit/outdoor-store/), built with and without WebMCP |
+| [`definitions/`](definitions/) | Ready-made tool definitions, starting with WooCommerce: search, product details, stock, cart, order status and checkout |
+| [`rules/RULES.md`](rules/RULES.md) | 17 rules for safe, useful tools: read-only first, confirmation for risky actions, agents never pay, only the person's own data |
+
+## How it works
+
+1. A site registers tools: small functions with a name, a description and an input schema.
+2. A person asks their browser's agent to do something, such as "find a 2-person tent I can pick up Saturday."
+3. The agent calls the site's tools instead of clicking through pages. Read-only tools answer straight away. Risky actions, like checkout, pause for the person to approve on the page.
+
+## Status
+
+WebMCP is a W3C Community Group draft, and browsers are testing it in origin trials (Chrome and Edge, through 30 March 2027). Every definition records the draft it targets (`specDraft`), and will be updated as the spec changes.
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
