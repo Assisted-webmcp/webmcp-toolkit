@@ -1,0 +1,23 @@
+name: Validate definitions
+
+on:
+  pull_request:
+    paths: ["definitions/**", ".github/workflows/validate.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate definitions against the schema
+        run: |
+          npx -y -p ajv-cli@5 -p ajv-formats@3 ajv validate --spec=draft2020 -c ajv-formats \
+            -s definitions/_schema/definition.schema.json \
+            -d "definitions/woocommerce/*.json"
