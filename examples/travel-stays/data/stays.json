@@ -123,7 +123,7 @@
    "description": "A bright cottage with a private hot tub and a deck facing the sea stacks."
   },
   {
-   "id": "coast-gull--lantern-b-b",
+   "id": "coast-gull-and-lantern-bnb",
    "name": "The Gull & Lantern B&B",
    "destination": "coast",
    "type": "bnb",
@@ -307,7 +307,7 @@
    "description": "A cosy cottage near the trailheads, with a fireplace and a full kitchen."
   },
   {
-   "id": "tahoe-alpenglow-b-b",
+   "id": "tahoe-alpenglow-bnb",
    "name": "Alpenglow B&B",
    "destination": "tahoe",
    "type": "bnb",
@@ -465,7 +465,7 @@
    "description": "A creekside cabin with a hot tub, two bedrooms and a short walk to the falls."
   },
   {
-   "id": "hudson-maple--mill-b-b",
+   "id": "hudson-maple-and-mill-bnb",
    "name": "The Maple & Mill B&B",
    "destination": "hudson",
    "type": "bnb",
