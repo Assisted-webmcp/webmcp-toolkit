@@ -1,1 +1,3 @@
-# src — registerGuardedTool() wrapper: rules, shopper confirmation, hand-off, logging
+# guard
+
+registerGuardedTool() wrapper: rules, shopper confirmation, hand-off, logging.
