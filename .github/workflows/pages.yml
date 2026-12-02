@@ -24,11 +24,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      # The demo imports the guard through a symlink. Pages can't publish symlinks, so swap in a real copy.
+      # The demos import the guard through a symlink. Pages can't publish symlinks, so swap in a real copy.
       - name: Copy guard into the demo
         run: |
-          rm examples/outdoor-store/with/guard
-          cp -r packages/guard/src examples/outdoor-store/with/guard
+          for dir in examples/outdoor-store/with examples/travel-stays/with; do
+            rm "$dir/guard"
+            cp -r packages/guard/src "$dir/guard"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: examples
