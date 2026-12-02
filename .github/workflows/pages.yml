@@ -3,7 +3,7 @@ name: Deploy examples to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["examples/**", ".github/workflows/pages.yml"]
+    paths: ["examples/**", "packages/guard/src/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +24,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # The demo imports the guard through a symlink. Pages can't publish symlinks, so swap in a real copy.
+      - name: Copy guard into the demo
+        run: |
+          rm examples/outdoor-store/with/guard
+          cp -r packages/guard/src examples/outdoor-store/with/guard
       - uses: actions/upload-pages-artifact@v3
         with:
           path: examples
