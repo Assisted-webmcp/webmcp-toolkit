@@ -1,0 +1,54 @@
+// Small input validator for the JSON Schema subset the rules ask for (R11):
+// type, enum, minimum/maximum, minItems/maxItems, required, additionalProperties:false.
+// Returns a list of short, specific problems (R14). Empty list means valid.
+
+export function validate(schema, value, path = "input") {
+  const errors = [];
+  if (!schema || typeof schema !== "object") return errors;
+
+  if (schema.enum && !schema.enum.includes(value)) {
+    errors.push(`${path} must be one of: ${schema.enum.join(", ")}`);
+    return errors;
+  }
+
+  switch (schema.type) {
+    case "object": {
+      if (value === null || typeof value !== "object" || Array.isArray(value)) {
+        errors.push(`${path} must be an object`);
+        return errors;
+      }
+      const props = schema.properties || {};
+      for (const key of schema.required || []) {
+        if (value[key] === undefined) errors.push(`${path}.${key} is required`);
+      }
+      for (const [key, v] of Object.entries(value)) {
+        if (v === undefined) continue;
+        if (props[key]) errors.push(...validate(props[key], v, `${path}.${key}`));
+        else if (schema.additionalProperties === false) errors.push(`${path}.${key} is not a known field`);
+      }
+      break;
+    }
+    case "array": {
+      if (!Array.isArray(value)) { errors.push(`${path} must be a list`); return errors; }
+      if (schema.minItems != null && value.length < schema.minItems) errors.push(`${path} needs at least ${schema.minItems} items`);
+      if (schema.maxItems != null && value.length > schema.maxItems) errors.push(`${path} allows at most ${schema.maxItems} items`);
+      if (schema.items) value.forEach((v, i) => errors.push(...validate(schema.items, v, `${path}[${i}]`)));
+      break;
+    }
+    case "string":
+      if (typeof value !== "string") errors.push(`${path} must be text`);
+      break;
+    case "number":
+    case "integer": {
+      if (typeof value !== "number" || Number.isNaN(value)) { errors.push(`${path} must be a number`); return errors; }
+      if (schema.type === "integer" && !Number.isInteger(value)) errors.push(`${path} must be a whole number`);
+      if (schema.minimum != null && value < schema.minimum) errors.push(`${path} must be at least ${schema.minimum}`);
+      if (schema.maximum != null && value > schema.maximum) errors.push(`${path} must be at most ${schema.maximum}`);
+      break;
+    }
+    case "boolean":
+      if (typeof value !== "boolean") errors.push(`${path} must be true or false`);
+      break;
+  }
+  return errors;
+}

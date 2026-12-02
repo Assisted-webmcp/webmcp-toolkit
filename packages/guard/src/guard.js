@@ -1,0 +1,132 @@
+// Guard: enforces the WebMCP rules (see rules/RULES.md) around every tool.
+//
+//   R2  every tool declares a risk level
+//   R3  consequential tools pause for confirmation on the page
+//   R5  a declined action returns "declined" and never runs
+//   R6  every call fires a log event so the page can show what the agent did
+//   R11 strict inputs: schema must set additionalProperties:false, inputs are checked
+//   R12 per-session rate limit
+//   R14 short, specific errors
+//   R17 log tool, rule, approval and outcome; inputs pass through `redact`
+//
+// Not enforceable here: R4 (agents never pay), R7 (own data only), R8, R9, R13.
+// Those depend on what the tool's execute() does.
+
+import { validate } from "./validate.js";
+import { confirmOnPage } from "./confirm.js";
+
+export const RISKS = {
+  "read-only": "Read-only: allowed",
+  reversible: "Reversible: allowed, shown on page",
+  consequential: "Consequential: shopper must confirm",
+};
+
+const DECLINED = { status: "declined", message: "The shopper declined. Do not retry unless they ask." };
+
+/**
+ * @param {object} [options]
+ * @param {(msg:{title:string, body:string}) => Promise<boolean>} [options.confirmUI]  Your own prompt. Defaults to the on-page dialog in a browser.
+ * @param {number} [options.maxCallsPerMinute=30]  R12. Use 0 for no limit.
+ * @param {(input:any, tool:string) => any} [options.redact]  R17. Remove personal data before inputs are logged.
+ * @param {() => number} [options.now]  Clock, for tests.
+ * @param {number} [options.maxLog=200]
+ */
+export function createGuard(options = {}) {
+  const { confirmUI = typeof document !== "undefined" ? confirmOnPage : null, maxCallsPerMinute = 30, redact = (input) => input, now = () => Date.now(), maxLog = 200 } = options;
+  const tools = [];
+  const log = [];
+  const listeners = [];
+  let callTimes = [];
+
+  const notify = () => listeners.forEach((fn) => fn(log));
+
+  function registerGuardedTool(tool) {
+    const problems = [];
+    if (!tool || typeof tool.name !== "string" || !tool.name) problems.push("name is required");
+    if (!tool || !RISKS[tool.risk]) problems.push(`risk must be one of: ${Object.keys(RISKS).join(", ")} (R2)`);
+    if (!tool || typeof tool.description !== "string" || !tool.description) problems.push("description is required (R10)");
+    if (!tool || typeof tool.execute !== "function") problems.push("execute must be a function");
+    if (!tool || !tool.inputSchema || tool.inputSchema.type !== "object") problems.push("inputSchema must be an object schema (R11)");
+    else if (tool.inputSchema.additionalProperties !== false) problems.push("inputSchema must set additionalProperties: false (R11)");
+    if (tool && tool.risk === "consequential" && typeof tool.confirmation !== "function") problems.push("consequential tools need a confirmation function (R3)");
+    if (tool && tools.some((t) => t.name === tool.name)) problems.push("a tool with this name is already registered");
+    if (problems.length) throw new Error(`Cannot register ${tool && tool.name ? `"${tool.name}"` : "tool"}: ${problems.join("; ")}`);
+    tools.push(tool);
+    return tool;
+  }
+
+  /**
+   * Run a tool through the rules.
+   * @param {string} name
+   * @param {any} input  An object, or JSON text.
+   * @param {string} [source]  Shown in the log, e.g. "browser agent".
+   * @param {{requestUserInteraction?: Function}} [client]  The browser's per-call client, if it has one.
+   * @param {{shapeErrors?: boolean}} [opts]  With shapeErrors, errors come back as {error} instead of being thrown (for the browser).
+   */
+  async function run(name, input = {}, source = "unknown", client, opts = {}) {
+    const tool = tools.find((t) => t.name === name);
+    if (!tool) {
+      const e = new Error(`Unknown tool ${name}. Available: ${tools.map((t) => t.name).join(", ")}`);
+      if (opts.shapeErrors) return { error: e.message };
+      throw e;
+    }
+    const entry = { time: new Date(now()).toISOString(), tool: name, source, rule: RISKS[tool.risk], outcome: "running" };
+    const fail = (message) => {
+      entry.outcome = "error"; entry.result = { error: message }; notify();
+      if (opts.shapeErrors) return { error: message };
+      throw new Error(message);
+    };
+    log.unshift(entry);
+    if (log.length > maxLog) log.length = maxLog;
+
+    // Some clients send text instead of an object. Accept JSON text.
+    if (typeof input === "string") {
+      try { input = JSON.parse(input); } catch { entry.input = null; notify(); return fail(`${name} needs a JSON object as input`); }
+    }
+    if (input == null) input = {};
+    entry.input = redact(structuredCloneSafe(input), name);
+
+    // R12
+    if (maxCallsPerMinute > 0) {
+      const t = now();
+      callTimes = callTimes.filter((x) => t - x < 60_000);
+      if (callTimes.length >= maxCallsPerMinute) return fail(`Too many calls: limit is ${maxCallsPerMinute} per minute. Wait and try again.`);
+      callTimes.push(t);
+    }
+
+    // R11
+    const problems = validate(tool.inputSchema, input);
+    if (problems.length) return fail(problems.join("; "));
+
+    try {
+      // R3, R5
+      if (tool.risk === "consequential") {
+        const msg = tool.confirmation({ input });
+        entry.outcome = "waiting for shopper"; notify();
+        const ask = confirmUI ? () => confirmUI(msg) : null;
+        if (!ask) throw new Error("No confirmation prompt available. Pass confirmUI to createGuard().");
+        const ok = client && typeof client.requestUserInteraction === "function" ? await client.requestUserInteraction(ask) : await ask();
+        entry.approval = ok ? "approved" : "declined"; notify();
+        if (!ok) { entry.outcome = "declined"; entry.result = DECLINED; notify(); return DECLINED; }
+      }
+      const result = await tool.execute(input);
+      entry.outcome = result && result.status === "declined" ? "declined" : "ok";
+      entry.result = result; notify();
+      return result;
+    } catch (e) {
+      return fail(e && e.message ? e.message : "The tool failed");
+    }
+  }
+
+  return {
+    registerGuardedTool,
+    run,
+    get tools() { return tools; },
+    get log() { return log; },
+    onLog: (fn) => listeners.push(fn),
+  };
+}
+
+function structuredCloneSafe(v) {
+  try { return JSON.parse(JSON.stringify(v)); } catch { return null; }
+}
