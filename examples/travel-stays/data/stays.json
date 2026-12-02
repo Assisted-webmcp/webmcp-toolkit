@@ -1,0 +1,603 @@
+{
+ "store": {
+  "name": "Harbor & Pine Stays",
+  "note": "Demo travel site with fictional stays. Nothing here can be booked."
+ },
+ "destinations": [
+  {
+   "id": "coast",
+   "name": "Oregon Coast",
+   "blurb": "Fictional beach towns on the Oregon coast",
+   "tax_rate": 0.11
+  },
+  {
+   "id": "tahoe",
+   "name": "Lake Tahoe",
+   "blurb": "Fictional lakeside and mountain stays near Lake Tahoe",
+   "tax_rate": 0.12
+  },
+  {
+   "id": "hudson",
+   "name": "Hudson Valley",
+   "blurb": "Fictional farms and river towns in New York's Hudson Valley",
+   "tax_rate": 0.085
+  }
+ ],
+ "types": [
+  {
+   "id": "cabin",
+   "name": "Cabins"
+  },
+  {
+   "id": "cottage",
+   "name": "Cottages"
+  },
+  {
+   "id": "hotel",
+   "name": "Hotels"
+  },
+  {
+   "id": "bnb",
+   "name": "B&Bs"
+  }
+ ],
+ "amenities": [
+  "hot tub",
+  "fireplace",
+  "kitchen",
+  "wifi",
+  "parking",
+  "ev charger",
+  "waterfront",
+  "breakfast"
+ ],
+ "stays": [
+  {
+   "id": "coast-driftwood-cabin",
+   "name": "Driftwood Cabin at Short Sands",
+   "destination": "coast",
+   "type": "cabin",
+   "nightly_price": 185,
+   "weekend_premium": 0.15,
+   "cleaning_fee": 110,
+   "min_nights": 2,
+   "max_guests": 4,
+   "bedrooms": 2,
+   "amenities": [
+    "fireplace",
+    "kitchen",
+    "wifi",
+    "parking",
+    "waterfront"
+   ],
+   "pet_friendly": true,
+   "free_cancel_days": 7,
+   "rating": 4.8,
+   "reviews": 212,
+   "description": "A two-bedroom cabin a short walk from the beach, with a wood fireplace and a full kitchen."
+  },
+  {
+   "id": "coast-tidepool-inn",
+   "name": "Tidepool Inn",
+   "destination": "coast",
+   "type": "hotel",
+   "nightly_price": 149,
+   "weekend_premium": 0.1,
+   "cleaning_fee": 0,
+   "min_nights": 1,
+   "max_guests": 3,
+   "bedrooms": 1,
+   "amenities": [
+    "wifi",
+    "parking",
+    "breakfast"
+   ],
+   "pet_friendly": false,
+   "free_cancel_days": 2,
+   "rating": 4.5,
+   "reviews": 540,
+   "description": "A small beachside inn with a hot breakfast included and rooms that look over the tide pools."
+  },
+  {
+   "id": "coast-haystack-cottage",
+   "name": "Haystack Cottage",
+   "destination": "coast",
+   "type": "cottage",
+   "nightly_price": 215,
+   "weekend_premium": 0.15,
+   "cleaning_fee": 90,
+   "min_nights": 2,
+   "max_guests": 4,
+   "bedrooms": 2,
+   "amenities": [
+    "fireplace",
+    "kitchen",
+    "wifi",
+    "waterfront",
+    "hot tub"
+   ],
+   "pet_friendly": true,
+   "free_cancel_days": 7,
+   "rating": 4.9,
+   "reviews": 98,
+   "description": "A bright cottage with a private hot tub and a deck facing the sea stacks."
+  },
+  {
+   "id": "coast-gull--lantern-b-b",
+   "name": "The Gull & Lantern B&B",
+   "destination": "coast",
+   "type": "bnb",
+   "nightly_price": 165,
+   "weekend_premium": 0.1,
+   "cleaning_fee": 0,
+   "min_nights": 1,
+   "max_guests": 2,
+   "bedrooms": 1,
+   "amenities": [
+    "breakfast",
+    "wifi",
+    "fireplace"
+   ],
+   "pet_friendly": false,
+   "free_cancel_days": 2,
+   "rating": 4.7,
+   "reviews": 301,
+   "description": "A quiet two-guest B&B above the harbour with a fireplace room and home-baked breakfast."
+  },
+  {
+   "id": "coast-cedar-cove-lodge",
+   "name": "Cedar Cove Lodge",
+   "destination": "coast",
+   "type": "cabin",
+   "nightly_price": 260,
+   "weekend_premium": 0.15,
+   "cleaning_fee": 110,
+   "min_nights": 2,
+   "max_guests": 6,
+   "bedrooms": 3,
+   "amenities": [
+    "hot tub",
+    "fireplace",
+    "kitchen",
+    "wifi",
+    "parking",
+    "ev charger"
+   ],
+   "pet_friendly": true,
+   "free_cancel_days": 7,
+   "rating": 4.6,
+   "reviews": 77,
+   "description": "A large cedar lodge for groups: three bedrooms, a hot tub and an EV charger."
+  },
+  {
+   "id": "coast-seastack-studio",
+   "name": "Seastack Studio",
+   "destination": "coast",
+   "type": "hotel",
+   "nightly_price": 119,
+   "weekend_premium": 0.1,
+   "cleaning_fee": 0,
+   "min_nights": 1,
+   "max_guests": 2,
+   "bedrooms": 1,
+   "amenities": [
+    "wifi",
+    "parking"
+   ],
+   "pet_friendly": false,
+   "free_cancel_days": 0,
+   "rating": 4.2,
+   "reviews": 389,
+   "description": "A simple, low-cost studio room two blocks from the water. Non-refundable rate."
+  },
+  {
+   "id": "coast-lighthouse-row-rental",
+   "name": "Lighthouse Row Rental",
+   "destination": "coast",
+   "type": "cottage",
+   "nightly_price": 175,
+   "weekend_premium": 0.15,
+   "cleaning_fee": 90,
+   "min_nights": 2,
+   "max_guests": 5,
+   "bedrooms": 2,
+   "amenities": [
+    "kitchen",
+    "wifi",
+    "parking",
+    "waterfront"
+   ],
+   "pet_friendly": true,
+   "free_cancel_days": 2,
+   "rating": 4.4,
+   "reviews": 154,
+   "description": "A family cottage on the waterfront with a big kitchen and room for five."
+  },
+  {
+   "id": "coast-spruce-hollow-cabin",
+   "name": "Spruce Hollow Cabin",
+   "destination": "coast",
+   "type": "cabin",
+   "nightly_price": 138,
+   "weekend_premium": 0.15,
+   "cleaning_fee": 110,
+   "min_nights": 2,
+   "max_guests": 2,
+   "bedrooms": 1,
+   "amenities": [
+    "fireplace",
+    "wifi",
+    "hot tub"
+   ],
+   "pet_friendly": true,
+   "free_cancel_days": 7,
+   "rating": 4.8,
+   "reviews": 183,
+   "description": "A small forest cabin for two with a hot tub under the spruce trees."
+  },
+  {
+   "id": "tahoe-pinecrest-ski-cabin",
+   "name": "Pinecrest Ski Cabin",
+   "destination": "tahoe",
+   "type": "cabin",
+   "nightly_price": 295,
+   "weekend_premium": 0.15,
+   "cleaning_fee": 110,
+   "min_nights": 2,
+   "max_guests": 8,
+   "bedrooms": 4,
+   "amenities": [
+    "hot tub",
+    "fireplace",
+    "kitchen",
+    "wifi",
+    "parking",
+    "ev charger"
+   ],
+   "pet_friendly": true,
+   "free_cancel_days": 7,
+   "rating": 4.7,
+   "reviews": 143,
+   "description": "A four-bedroom cabin for big groups, close to the lifts, with a hot tub and a boot room."
+  },
+  {
+   "id": "tahoe-emerald-bay-lodge",
+   "name": "Emerald Bay Lodge",
+   "destination": "tahoe",
+   "type": "hotel",
+   "nightly_price": 245,
+   "weekend_premium": 0.1,
+   "cleaning_fee": 0,
+   "min_nights": 1,
+   "max_guests": 4,
+   "bedrooms": 1,
+   "amenities": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "waterfront"
+   ],
+   "pet_friendly": false,
+   "free_cancel_days": 2,
+   "rating": 4.6,
+   "reviews": 612,
+   "description": "A lakefront lodge with breakfast included and rooms that sleep up to four."
+  },
+  {
+   "id": "tahoe-truckee-trail-cottage",
+   "name": "Truckee Trail Cottage",
+   "destination": "tahoe",
+   "type": "cottage",
+   "nightly_price": 189,
+   "weekend_premium": 0.15,
+   "cleaning_fee": 90,
+   "min_nights": 2,
+   "max_guests": 4,
+   "bedrooms": 2,
+   "amenities": [
+    "fireplace",
+    "kitchen",
+    "wifi",
+    "parking"
+   ],
+   "pet_friendly": true,
+   "free_cancel_days": 2,
+   "rating": 4.5,
+   "reviews": 120,
+   "description": "A cosy cottage near the trailheads, with a fireplace and a full kitchen."
+  },
+  {
+   "id": "tahoe-alpenglow-b-b",
+   "name": "Alpenglow B&B",
+   "destination": "tahoe",
+   "type": "bnb",
+   "nightly_price": 210,
+   "weekend_premium": 0.1,
+   "cleaning_fee": 0,
+   "min_nights": 1,
+   "max_guests": 2,
+   "bedrooms": 1,
+   "amenities": [
+    "breakfast",
+    "fireplace",
+    "wifi"
+   ],
+   "pet_friendly": false,
+   "free_cancel_days": 7,
+   "rating": 4.9,
+   "reviews": 88,
+   "description": "An intimate mountain B&B for two, with a fireplace and a long breakfast table."
+  },
+  {
+   "id": "tahoe-stateline-studio-hotel",
+   "name": "Stateline Studio Hotel",
+   "destination": "tahoe",
+   "type": "hotel",
+   "nightly_price": 129,
+   "weekend_premium": 0.1,
+   "cleaning_fee": 0,
+   "min_nights": 1,
+   "max_guests": 2,
+   "bedrooms": 1,
+   "amenities": [
+    "wifi",
+    "parking"
+   ],
+   "pet_friendly": false,
+   "free_cancel_days": 0,
+   "rating": 4.0,
+   "reviews": 703,
+   "description": "A basic studio room near the casinos and the lake. Non-refundable rate."
+  },
+  {
+   "id": "tahoe-snowline-cabin",
+   "name": "Snowline Cabin",
+   "destination": "tahoe",
+   "type": "cabin",
+   "nightly_price": 225,
+   "weekend_premium": 0.15,
+   "cleaning_fee": 110,
+   "min_nights": 2,
+   "max_guests": 6,
+   "bedrooms": 3,
+   "amenities": [
+    "fireplace",
+    "kitchen",
+    "wifi",
+    "parking",
+    "hot tub"
+   ],
+   "pet_friendly": true,
+   "free_cancel_days": 7,
+   "rating": 4.6,
+   "reviews": 96,
+   "description": "A three-bedroom cabin with a hot tub, a fireplace and space for six."
+  },
+  {
+   "id": "tahoe-meeks-bay-boathouse",
+   "name": "Meeks Bay Boathouse",
+   "destination": "tahoe",
+   "type": "cottage",
+   "nightly_price": 340,
+   "weekend_premium": 0.15,
+   "cleaning_fee": 90,
+   "min_nights": 2,
+   "max_guests": 5,
+   "bedrooms": 2,
+   "amenities": [
+    "waterfront",
+    "kitchen",
+    "wifi",
+    "parking",
+    "ev charger"
+   ],
+   "pet_friendly": false,
+   "free_cancel_days": 7,
+   "rating": 4.9,
+   "reviews": 61,
+   "description": "A converted boathouse on the water with its own dock. The most expensive stay on the list."
+  },
+  {
+   "id": "tahoe-sierra-pine-motor-lodge",
+   "name": "Sierra Pine Motor Lodge",
+   "destination": "tahoe",
+   "type": "hotel",
+   "nightly_price": 99,
+   "weekend_premium": 0.1,
+   "cleaning_fee": 0,
+   "min_nights": 1,
+   "max_guests": 4,
+   "bedrooms": 1,
+   "amenities": [
+    "wifi",
+    "parking"
+   ],
+   "pet_friendly": true,
+   "free_cancel_days": 0,
+   "rating": 3.9,
+   "reviews": 411,
+   "description": "A no-frills motor lodge that takes dogs. Non-refundable rate."
+  },
+  {
+   "id": "hudson-orchard-hill-farmhouse",
+   "name": "Orchard Hill Farmhouse",
+   "destination": "hudson",
+   "type": "cottage",
+   "nightly_price": 205,
+   "weekend_premium": 0.15,
+   "cleaning_fee": 90,
+   "min_nights": 2,
+   "max_guests": 6,
+   "bedrooms": 3,
+   "amenities": [
+    "fireplace",
+    "kitchen",
+    "wifi",
+    "parking"
+   ],
+   "pet_friendly": true,
+   "free_cancel_days": 7,
+   "rating": 4.8,
+   "reviews": 134,
+   "description": "A restored farmhouse among apple trees, with three bedrooms and a woodstove."
+  },
+  {
+   "id": "hudson-catskill-creek-cabin",
+   "name": "Catskill Creek Cabin",
+   "destination": "hudson",
+   "type": "cabin",
+   "nightly_price": 155,
+   "weekend_premium": 0.15,
+   "cleaning_fee": 110,
+   "min_nights": 2,
+   "max_guests": 4,
+   "bedrooms": 2,
+   "amenities": [
+    "hot tub",
+    "fireplace",
+    "wifi",
+    "parking"
+   ],
+   "pet_friendly": true,
+   "free_cancel_days": 7,
+   "rating": 4.7,
+   "reviews": 207,
+   "description": "A creekside cabin with a hot tub, two bedrooms and a short walk to the falls."
+  },
+  {
+   "id": "hudson-maple--mill-b-b",
+   "name": "The Maple & Mill B&B",
+   "destination": "hudson",
+   "type": "bnb",
+   "nightly_price": 175,
+   "weekend_premium": 0.1,
+   "cleaning_fee": 0,
+   "min_nights": 1,
+   "max_guests": 2,
+   "bedrooms": 1,
+   "amenities": [
+    "breakfast",
+    "wifi",
+    "parking"
+   ],
+   "pet_friendly": false,
+   "free_cancel_days": 2,
+   "rating": 4.8,
+   "reviews": 276,
+   "description": "A two-guest B&B in a former mill, with breakfast made from local produce."
+  },
+  {
+   "id": "hudson-riverbend-hotel",
+   "name": "Riverbend Hotel",
+   "destination": "hudson",
+   "type": "hotel",
+   "nightly_price": 139,
+   "weekend_premium": 0.1,
+   "cleaning_fee": 0,
+   "min_nights": 1,
+   "max_guests": 3,
+   "bedrooms": 1,
+   "amenities": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "ev charger"
+   ],
+   "pet_friendly": false,
+   "free_cancel_days": 2,
+   "rating": 4.4,
+   "reviews": 498,
+   "description": "A riverside hotel with breakfast, EV charging and rooms for up to three."
+  },
+  {
+   "id": "hudson-stone-wall-barn-loft",
+   "name": "Stone Wall Barn Loft",
+   "destination": "hudson",
+   "type": "cottage",
+   "nightly_price": 230,
+   "weekend_premium": 0.15,
+   "cleaning_fee": 90,
+   "min_nights": 2,
+   "max_guests": 4,
+   "bedrooms": 2,
+   "amenities": [
+    "kitchen",
+    "wifi",
+    "parking",
+    "fireplace"
+   ],
+   "pet_friendly": true,
+   "free_cancel_days": 7,
+   "rating": 4.9,
+   "reviews": 72,
+   "description": "A barn converted into a loft with a stone fireplace and a kitchen."
+  },
+  {
+   "id": "hudson-bear-mountain-retreat",
+   "name": "Bear Mountain Retreat",
+   "destination": "hudson",
+   "type": "cabin",
+   "nightly_price": 189,
+   "weekend_premium": 0.15,
+   "cleaning_fee": 110,
+   "min_nights": 2,
+   "max_guests": 8,
+   "bedrooms": 4,
+   "amenities": [
+    "hot tub",
+    "kitchen",
+    "wifi",
+    "parking",
+    "fireplace"
+   ],
+   "pet_friendly": true,
+   "free_cancel_days": 7,
+   "rating": 4.5,
+   "reviews": 118,
+   "description": "A big four-bedroom retreat for groups, with a hot tub and a fire pit."
+  },
+  {
+   "id": "hudson-kingston-corner-inn",
+   "name": "Kingston Corner Inn",
+   "destination": "hudson",
+   "type": "hotel",
+   "nightly_price": 115,
+   "weekend_premium": 0.1,
+   "cleaning_fee": 0,
+   "min_nights": 1,
+   "max_guests": 2,
+   "bedrooms": 1,
+   "amenities": [
+    "wifi",
+    "breakfast"
+   ],
+   "pet_friendly": false,
+   "free_cancel_days": 0,
+   "rating": 4.3,
+   "reviews": 357,
+   "description": "A small town inn with breakfast and a central location. Non-refundable rate."
+  },
+  {
+   "id": "hudson-willow-ferry-cottage",
+   "name": "Willow Ferry Cottage",
+   "destination": "hudson",
+   "type": "cottage",
+   "nightly_price": 165,
+   "weekend_premium": 0.15,
+   "cleaning_fee": 90,
+   "min_nights": 2,
+   "max_guests": 3,
+   "bedrooms": 1,
+   "amenities": [
+    "waterfront",
+    "wifi",
+    "kitchen"
+   ],
+   "pet_friendly": true,
+   "free_cancel_days": 2,
+   "rating": 4.6,
+   "reviews": 91,
+   "description": "A one-bedroom cottage at the old ferry landing, with dogs welcome."
+  }
+ ]
+}
