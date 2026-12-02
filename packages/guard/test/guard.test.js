@@ -7,14 +7,14 @@ const schema = (props = {}, extra = {}) => ({ type: "object", properties: props,
 const base = (over = {}) => ({ name: "t", description: "d", risk: "read-only", inputSchema: schema(), execute: () => ({ ok: true }), ...over });
 const checkout = (over = {}) => base({ name: "go", risk: "consequential", confirmation: () => ({ title: "Go?", body: "Really?" }), ...over });
 
-test("registration requires risk, description, strict schema (R2, R10, R11)", () => {
+test("registration requires risk, description, strict schema (REQ-2, REQ-10, REQ-11)", () => {
   const g = createGuard();
   assert.throws(() => g.registerGuardedTool(base({ risk: undefined })), /risk must be one of/);
   assert.throws(() => g.registerGuardedTool(base({ description: "" })), /description/);
   assert.throws(() => g.registerGuardedTool(base({ inputSchema: { type: "object", properties: {} } })), /additionalProperties: false/);
 });
 
-test("consequential tools need a confirmation function (R3)", () => {
+test("consequential tools need a confirmation function (REQ-3)", () => {
   const g = createGuard();
   assert.throws(() => g.registerGuardedTool(base({ risk: "consequential" })), /confirmation/);
 });
@@ -44,7 +44,7 @@ test("consequential tool runs only after approval", async () => {
   assert.equal(g.log[0].approval, "approved");
 });
 
-test("declined action never runs and says do not retry (R5)", async () => {
+test("declined action never runs and says do not retry (REQ-5)", async () => {
   let ran = 0;
   const g = createGuard({ confirmUI: async () => false });
   g.registerGuardedTool(checkout({ execute: () => { ran++; return {}; } }));
@@ -55,7 +55,7 @@ test("declined action never runs and says do not retry (R5)", async () => {
   assert.equal(g.log[0].outcome, "declined");
 });
 
-test("uses the browser's requestUserInteraction when offered (R3)", async () => {
+test("uses the browser's requestUserInteraction when offered (REQ-3)", async () => {
   let used = false;
   const g = createGuard({ confirmUI: async () => true });
   g.registerGuardedTool(checkout());
@@ -71,7 +71,7 @@ test("no confirmation prompt available means the action does not run", async () 
   assert.equal(ran, 0);
 });
 
-test("inputs are validated with short messages (R11, R14)", async () => {
+test("inputs are validated with short messages (REQ-11, REQ-14)", async () => {
   const g = createGuard();
   g.registerGuardedTool(base({ inputSchema: schema({ size: { type: "string", enum: ["S", "M"] }, qty: { type: "integer", minimum: 1, maximum: 3 } }, { required: ["size"] }) }));
   await assert.rejects(() => g.run("t", { size: "XL" }), /input.size must be one of: S, M/);
@@ -87,14 +87,14 @@ test("JSON text input is accepted; bad text is a clear error", async () => {
   await assert.rejects(() => g.run("t", "nope"), /needs a JSON object/);
 });
 
-test("errors are shaped, not thrown, for the browser (R14)", async () => {
+test("errors are shaped, not thrown, for the browser (REQ-14)", async () => {
   const g = createGuard();
   g.registerGuardedTool(base({ execute: () => { throw new Error("Cart is empty"); } }));
   assert.deepEqual(await g.run("t", {}, "browser agent", undefined, { shapeErrors: true }), { error: "Cart is empty" });
   assert.deepEqual(await g.run("nope", {}, "x", undefined, { shapeErrors: true }), { error: "Unknown tool nope. Available: t" });
 });
 
-test("rate limit applies per minute (R12)", async () => {
+test("rate limit applies per minute (REQ-12)", async () => {
   let t = 0;
   const g = createGuard({ maxCallsPerMinute: 2, now: () => t });
   g.registerGuardedTool(base());
@@ -104,7 +104,7 @@ test("rate limit applies per minute (R12)", async () => {
   assert.deepEqual(await g.run("t", {}), { ok: true });
 });
 
-test("log records tool, rule, outcome and redacted input (R6, R17)", async () => {
+test("log records tool, rule, outcome and redacted input (REQ-6, REQ-17)", async () => {
   const g = createGuard({ redact: (i) => ({ ...i, email: "[removed]" }) });
   g.registerGuardedTool(base({ inputSchema: schema({ email: { type: "string" } }) }));
   const seen = [];

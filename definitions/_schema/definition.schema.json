@@ -35,7 +35,7 @@
     "specDraft": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-      "description": "WebMCP draft date this definition targets (rule R15)."
+      "description": "WebMCP draft date this definition targets (rule REQ-15)."
     },
     "platform": {
       "type": "string",
@@ -53,20 +53,20 @@
         "reversible",
         "consequential"
       ],
-      "description": "Rule R2."
+      "description": "Rule REQ-2."
     },
     "description": {
       "type": "string",
       "minLength": 40,
-      "description": "What it does, when to use it, what it returns (rule R10)."
+      "description": "What it does, when to use it, what it returns (rule REQ-10)."
     },
     "requiresSignIn": {
       "type": "boolean",
-      "description": "Only for the signed-in person, or with proof of identity (rule R7)."
+      "description": "Only for the signed-in person, or with proof of identity (rule REQ-7)."
     },
     "inputSchema": {
       "type": "object",
-      "description": "JSON Schema for the tool's input (rule R11)."
+      "description": "JSON Schema for the tool's input (rule REQ-11)."
     },
     "confirmation": {
       "type": "object",
@@ -75,7 +75,7 @@
         "message"
       ],
       "additionalProperties": false,
-      "description": "Required when risk is consequential (rule R3).",
+      "description": "Required when risk is consequential (rule REQ-3).",
       "properties": {
         "title": {
           "type": "string"
@@ -148,14 +148,14 @@
     },
     "output": {
       "type": "object",
-      "description": "Fields returned to the agent (rule R8: the minimum the task needs)."
+      "description": "Fields returned to the agent (rule REQ-8: the minimum the task needs)."
     },
     "rules": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "string",
-        "pattern": "^R\\d+$"
+        "pattern": "^REQ-\\d+$"
       },
       "description": "IDs from rules/RULES.md."
     },

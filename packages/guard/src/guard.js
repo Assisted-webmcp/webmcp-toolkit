@@ -1,15 +1,15 @@
 // Guard: enforces the WebMCP rules (see rules/RULES.md) around every tool.
 //
-//   R2  every tool declares a risk level
-//   R3  consequential tools pause for confirmation on the page
-//   R5  a declined action returns "declined" and never runs
-//   R6  every call fires a log event so the page can show what the agent did
-//   R11 strict inputs: schema must set additionalProperties:false, inputs are checked
-//   R12 per-session rate limit
-//   R14 short, specific errors
-//   R17 log tool, rule, approval and outcome; inputs pass through `redact`
+//   REQ-2  every tool declares a risk level
+//   REQ-3  consequential tools pause for confirmation on the page
+//   REQ-5  a declined action returns "declined" and never runs
+//   REQ-6  every call fires a log event so the page can show what the agent did
+//   REQ-11 strict inputs: schema must set additionalProperties:false, inputs are checked
+//   REQ-12 per-session rate limit
+//   REQ-14 short, specific errors
+//   REQ-17 log tool, rule, approval and outcome; inputs pass through `redact`
 //
-// Not enforceable here: R4 (agents never pay), R7 (own data only), R8, R9, R13.
+// Not enforceable here: REQ-4 (agents never pay), REQ-7 (own data only), REQ-8, REQ-9, REQ-13.
 // Those depend on what the tool's execute() does.
 
 import { validate } from "./validate.js";
@@ -26,8 +26,8 @@ const DECLINED = { status: "declined", message: "The shopper declined. Do not re
 /**
  * @param {object} [options]
  * @param {(msg:{title:string, body:string}) => Promise<boolean>} [options.confirmUI]  Your own prompt. Defaults to the on-page dialog in a browser.
- * @param {number} [options.maxCallsPerMinute=30]  R12. Use 0 for no limit.
- * @param {(input:any, tool:string) => any} [options.redact]  R17. Remove personal data before inputs are logged.
+ * @param {number} [options.maxCallsPerMinute=30]  REQ-12. Use 0 for no limit.
+ * @param {(input:any, tool:string) => any} [options.redact]  REQ-17. Remove personal data before inputs are logged.
  * @param {(tool:string, text:string) => object|undefined} [options.coerceInput]  Turn non-JSON text into an input object, e.g. plain text into {query}. Return undefined to reject.
  * @param {() => number} [options.now]  Clock, for tests.
  * @param {number} [options.maxLog=200]
@@ -44,12 +44,12 @@ export function createGuard(options = {}) {
   function registerGuardedTool(tool) {
     const problems = [];
     if (!tool || typeof tool.name !== "string" || !tool.name) problems.push("name is required");
-    if (!tool || !RISKS[tool.risk]) problems.push(`risk must be one of: ${Object.keys(RISKS).join(", ")} (R2)`);
-    if (!tool || typeof tool.description !== "string" || !tool.description) problems.push("description is required (R10)");
+    if (!tool || !RISKS[tool.risk]) problems.push(`risk must be one of: ${Object.keys(RISKS).join(", ")} (REQ-2)`);
+    if (!tool || typeof tool.description !== "string" || !tool.description) problems.push("description is required (REQ-10)");
     if (!tool || typeof tool.execute !== "function") problems.push("execute must be a function");
-    if (!tool || !tool.inputSchema || tool.inputSchema.type !== "object") problems.push("inputSchema must be an object schema (R11)");
-    else if (tool.inputSchema.additionalProperties !== false) problems.push("inputSchema must set additionalProperties: false (R11)");
-    if (tool && tool.risk === "consequential" && typeof tool.confirmation !== "function") problems.push("consequential tools need a confirmation function (R3)");
+    if (!tool || !tool.inputSchema || tool.inputSchema.type !== "object") problems.push("inputSchema must be an object schema (REQ-11)");
+    else if (tool.inputSchema.additionalProperties !== false) problems.push("inputSchema must set additionalProperties: false (REQ-11)");
+    if (tool && tool.risk === "consequential" && typeof tool.confirmation !== "function") problems.push("consequential tools need a confirmation function (REQ-3)");
     if (tool && tools.some((t) => t.name === tool.name)) problems.push("a tool with this name is already registered");
     if (problems.length) throw new Error(`Cannot register ${tool && tool.name ? `"${tool.name}"` : "tool"}: ${problems.join("; ")}`);
     tools.push(tool);
@@ -91,7 +91,7 @@ export function createGuard(options = {}) {
     if (input == null) input = {};
     entry.input = redact(structuredCloneSafe(input), name);
 
-    // R12
+    // REQ-12
     if (maxCallsPerMinute > 0) {
       const t = now();
       callTimes = callTimes.filter((x) => t - x < 60_000);
@@ -99,12 +99,12 @@ export function createGuard(options = {}) {
       callTimes.push(t);
     }
 
-    // R11
+    // REQ-11
     const problems = validate(tool.inputSchema, input);
     if (problems.length) return fail(problems.join("; "));
 
     try {
-      // R3, R5
+      // REQ-3, REQ-5
       if (tool.risk === "consequential") {
         const msg = tool.confirmation({ input });
         entry.outcome = "waiting for shopper"; notify();

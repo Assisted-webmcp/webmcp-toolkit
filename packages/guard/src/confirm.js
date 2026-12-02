@@ -1,4 +1,4 @@
-// Default on-page confirmation prompt (R3). Needs a DOM.
+// Default on-page confirmation prompt (REQ-3). Needs a DOM.
 // Styles come from the site: it uses the classes confirm-backdrop, confirm, who, actions, btn.
 // Pass your own `confirmUI` to createGuard() to replace it.
 
