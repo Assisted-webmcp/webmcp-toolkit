@@ -125,3 +125,11 @@ test("validate handles arrays and nested types", () => {
   assert.deepEqual(validate(s, ["a", 1]), ["input[1] must be text"]);
   assert.deepEqual(validate(s, ["a", "b"]), []);
 });
+
+test("coerceInput can turn plain text into an input object", async () => {
+  const g = createGuard({ coerceInput: (tool, text) => (tool === "t" ? { q: text } : undefined) });
+  g.registerGuardedTool(base({ inputSchema: schema({ q: { type: "string" } }), execute: (i) => i }));
+  g.registerGuardedTool(base({ name: "u" }));
+  assert.deepEqual(await g.run("t", "tents"), { q: "tents" });
+  await assert.rejects(() => g.run("u", "tents"), /needs a JSON object/);
+});

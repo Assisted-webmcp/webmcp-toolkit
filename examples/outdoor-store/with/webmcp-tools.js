@@ -1,23 +1,19 @@
 // WebMCP tools for the demo store.
 //
-// The WebMCP spec is a Community Group draft and still changes often. Everything that
-// depends on its exact API shape is in the "Spec adapter" section below, so a spec change
-// means editing one place. Check https://webmachinelearning.github.io/webmcp/ before demos.
+// The rules (risk levels, confirmation, declined-stays-declined, input checks, rate limit, log)
+// come from packages/guard. This file only defines the tools. The WebMCP browser API shape
+// lives in guard/adapter.js, so a spec change means editing one place there.
+// Check https://webmachinelearning.github.io/webmcp/ before demos.
+import { createGuard } from "./guard/guard.js";
+import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
+
 (function () {
   const store = window.DemoStore;
-  const log = [];
-  const listeners = [];
+  const guard = createGuard({
+    // Some clients send plain text instead of an object. For search, treat it as the query.
+    coerceInput: (tool, text) => (tool === "search_products" ? { query: text } : undefined),
+  });
 
-  // ---------- Rules ----------
-  // Risk decides what happens when a tool is called:
-  //   read-only     -> runs straight away
-  //   reversible    -> runs, and the page shows the change
-  //   consequential -> pauses for the shopper to approve on the page
-  const RULES = {
-    "read-only": "Read-only: allowed",
-    reversible: "Reversible: allowed, shown on page",
-    consequential: "Consequential: shopper must confirm",
-  };
   const MAX_RESULTS = 8;
 
   // ---------- Tool definitions ----------
@@ -95,100 +91,35 @@
       risk: "consequential",
       description: "Take the shopper to checkout with their cart. The shopper must approve this on the page. The agent never enters payment or places the order: the shopper does that.",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
-      execute: async (_input, ctx) => {
+      confirmation: () => {
         const c = store.cart();
         if (!c.items) throw new Error("Cart is empty");
-        const ok = await ctx.confirm({
+        return {
           title: "Go to checkout?",
           body: `An AI agent wants to take you to checkout with ${c.items} item(s), $${c.subtotal}, for pickup. You'll place the order yourself.`,
-        });
-        if (!ok) return { status: "declined", message: "The shopper declined. Do not retry unless they ask." };
+        };
+      },
+      execute: () => {
         store.go("#/checkout");
         return { status: "at_checkout", message: "Checkout is open. The shopper will place the order themselves." };
       },
     },
   ];
 
-  // ---------- Confirmation prompt (shown on the page) ----------
-  function confirmOnPage({ title, body }) {
-    return new Promise((resolve) => {
-      const wrap = document.createElement("div");
-      wrap.className = "confirm-backdrop";
-      wrap.innerHTML = `<div class="confirm" role="dialog" aria-modal="true" aria-labelledby="cTitle">
-        <div class="who">Request from an AI agent</div><h2 id="cTitle"></h2><p id="cBody"></p>
-        <div class="actions"><button class="btn secondary" id="cNo">Decline</button><button class="btn" id="cYes">Approve</button></div></div>`;
-      wrap.querySelector("#cTitle").textContent = title;
-      wrap.querySelector("#cBody").textContent = body;
-      document.body.appendChild(wrap);
-      const done = (v) => { wrap.remove(); resolve(v); };
-      wrap.querySelector("#cYes").onclick = () => done(true);
-      wrap.querySelector("#cNo").onclick = () => done(false);
-      wrap.querySelector("#cYes").focus();
-    });
-  }
+  tools.forEach((t) => guard.registerGuardedTool(t));
 
-  // ---------- Run a tool: rules + log, shared by the browser agent and the demo console ----------
-  async function run(name, input = {}, source = "demo console", client) {
-    const tool = tools.find((t) => t.name === name);
-    if (!tool) throw new Error("Unknown tool " + name);
-    // Some clients send plain text instead of a JSON object. Accept JSON text, and for search treat other text as the query.
-    if (typeof input === "string") {
-      try { input = JSON.parse(input); } catch { if (name === "search_products") input = { query: input }; else throw new Error(`${name} needs a JSON object, e.g. ${JSON.stringify(Object.fromEntries((tool.inputSchema.required || []).map((k) => [k, "…"])))}`); }
-    }
-    if (input == null) input = {};
-    const entry = { time: new Date().toLocaleTimeString(), tool: name, input, source, rule: RULES[tool.risk], outcome: "running" };
-    log.unshift(entry); notify();
-    const ctx = {
-      confirm: async (msg) => {
-        entry.outcome = "waiting for shopper"; notify();
-        // If the browser offers a way to hand control to the user, use it (name per the WebMCP explainer).
-        const ask = () => confirmOnPage(msg);
-        const ok = client && typeof client.requestUserInteraction === "function" ? await client.requestUserInteraction(ask) : await ask();
-        entry.approval = ok ? "approved" : "declined"; notify();
-        return ok;
-      },
-    };
-    try {
-      const result = await tool.execute(input, ctx);
-      entry.outcome = result && result.status === "declined" ? "declined" : "ok";
-      entry.result = result; notify();
-      return result;
-    } catch (e) {
-      entry.outcome = "error"; entry.result = { error: e.message }; notify();
-      throw e;
-    }
-  }
-  function notify() { listeners.forEach((fn) => fn(log)); }
-
-  // ---------- Spec adapter: register with the browser if WebMCP is available ----------
-  const modelContext = navigator.modelContext || document.modelContext || null;
-  const asToolResult = (obj) => ({ content: [{ type: "text", text: JSON.stringify(obj) }] });
+  // ---------- Register with the browser if WebMCP is available ----------
   let registered = false;
-  if (modelContext && typeof modelContext.registerTool === "function") {
-    store.ready.then(() => {
-      for (const t of tools) {
-        try {
-          modelContext.registerTool({
-            name: t.name,
-            description: t.description,
-            inputSchema: t.inputSchema,
-            annotations: { readOnlyHint: t.risk === "read-only" },
-            execute: async (input, client) => {
-              try { return asToolResult(await run(t.name, input, "browser agent", client)); }
-              catch (e) { return asToolResult({ error: e.message }); }
-            },
-          });
-        } catch (e) { console.warn("WebMCP registerTool failed for", t.name, e); }
-      }
-      registered = true; notify();
-    });
+  const modelContext = getModelContext();
+  if (modelContext) {
+    store.ready.then(() => { registered = registerWithBrowser(guard, modelContext).length > 0; guard.notify(); });
   }
 
   window.DemoTools = {
-    tools,
-    run,
-    get log() { return log; },
-    onLog: (fn) => listeners.push(fn),
+    tools: guard.tools,
+    run: (name, input, source = "demo console") => guard.run(name, input, source),
+    get log() { return guard.log; },
+    onLog: guard.onLog,
     get webmcpAvailable() { return !!modelContext; },
     get registered() { return registered; },
   };

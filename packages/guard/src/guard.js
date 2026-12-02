@@ -28,11 +28,12 @@ const DECLINED = { status: "declined", message: "The shopper declined. Do not re
  * @param {(msg:{title:string, body:string}) => Promise<boolean>} [options.confirmUI]  Your own prompt. Defaults to the on-page dialog in a browser.
  * @param {number} [options.maxCallsPerMinute=30]  R12. Use 0 for no limit.
  * @param {(input:any, tool:string) => any} [options.redact]  R17. Remove personal data before inputs are logged.
+ * @param {(tool:string, text:string) => object|undefined} [options.coerceInput]  Turn non-JSON text into an input object, e.g. plain text into {query}. Return undefined to reject.
  * @param {() => number} [options.now]  Clock, for tests.
  * @param {number} [options.maxLog=200]
  */
 export function createGuard(options = {}) {
-  const { confirmUI = typeof document !== "undefined" ? confirmOnPage : null, maxCallsPerMinute = 30, redact = (input) => input, now = () => Date.now(), maxLog = 200 } = options;
+  const { confirmUI = typeof document !== "undefined" ? confirmOnPage : null, maxCallsPerMinute = 30, redact = (input) => input, coerceInput, now = () => Date.now(), maxLog = 200 } = options;
   const tools = [];
   const log = [];
   const listeners = [];
@@ -81,7 +82,11 @@ export function createGuard(options = {}) {
 
     // Some clients send text instead of an object. Accept JSON text.
     if (typeof input === "string") {
-      try { input = JSON.parse(input); } catch { entry.input = null; notify(); return fail(`${name} needs a JSON object as input`); }
+      try { input = JSON.parse(input); } catch {
+        const coerced = coerceInput && coerceInput(name, input);
+        if (!coerced) { entry.input = null; notify(); return fail(`${name} needs a JSON object as input`); }
+        input = coerced;
+      }
     }
     if (input == null) input = {};
     entry.input = redact(structuredCloneSafe(input), name);
@@ -124,6 +129,7 @@ export function createGuard(options = {}) {
     get tools() { return tools; },
     get log() { return log; },
     onLog: (fn) => listeners.push(fn),
+    notify,
   };
 }
 

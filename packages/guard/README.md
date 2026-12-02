@@ -39,6 +39,8 @@ await guard.run("start_checkout");   // or call directly, e.g. from a demo conso
 | R14 | Errors are short and specific. Through the browser adapter they come back as `{error}` |
 | R17 | Log entries hold tool, rule, approval and outcome. Inputs pass through your `redact(input, toolName)` first |
 
+Some clients send plain text instead of an object. JSON text is parsed. For other text, pass `coerceInput(toolName, text)` to `createGuard()` to build an input (for example `{query: text}`), or the call is rejected.
+
 ## What it can't enforce
 
 These depend on what your tool's `execute()` does: R4 (agents never pay), R7 (only the person's own data), R8 (return the minimum), R9 (no secrets), R13 (live data only). R1 (launch read-only first) is up to you.

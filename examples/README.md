@@ -16,7 +16,7 @@ Static demo sites published to GitHub Pages from this folder by `.github/workflo
 
 - `data/products.json`: 30 fictional products with specs, sizes and stock at 3 pickup stores.
 - `shared/store.js`: the store UI and a small store API that both the UI and the tools use.
-- `with/webmcp-tools.js`: tool definitions, rules (read-only, reversible, consequential), the on-page confirmation prompt, the log, and registration with the browser. API details that depend on the WebMCP draft are in its "Spec adapter" section.
+- `with/webmcp-tools.js`: the 7 tool definitions. Rules, the confirmation prompt, the log and browser registration come from [`packages/guard`](../packages/guard/), reached through the `with/guard` symlink (the Pages workflow swaps in a real copy). API details that depend on the WebMCP draft are in `guard/adapter.js`.
 - `with/agent-console.js`: a demo console that runs scripted agent tasks with the same tools, so the demo works in any browser.
 
 ## WebMCP in the browser
