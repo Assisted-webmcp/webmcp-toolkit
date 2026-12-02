@@ -21,9 +21,9 @@
     "cart": "{items:[{name, quantity, line_total}], items_count, subtotal, shipping_estimate, total, currency, coupons}"
   },
   "rules": [
-    "R1",
-    "R2",
-    "R8",
-    "R13"
+    "REQ-1",
+    "REQ-2",
+    "REQ-8",
+    "REQ-13"
   ]
 }

@@ -39,12 +39,12 @@
     "variation_id": "number or null"
   },
   "rules": [
-    "R1",
-    "R2",
-    "R8",
-    "R11",
-    "R13",
-    "R14"
+    "REQ-1",
+    "REQ-2",
+    "REQ-8",
+    "REQ-11",
+    "REQ-13",
+    "REQ-14"
   ],
   "examples": [
     {

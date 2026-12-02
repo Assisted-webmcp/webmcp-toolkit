@@ -1,6 +1,6 @@
-// Small input validator for the JSON Schema subset the rules ask for (R11):
+// Small input validator for the JSON Schema subset the rules ask for (REQ-11):
 // type, enum, minimum/maximum, minItems/maxItems, required, additionalProperties:false.
-// Returns a list of short, specific problems (R14). Empty list means valid.
+// Returns a list of short, specific problems (REQ-14). Empty list means valid.
 
 export function validate(schema, value, path = "input") {
   const errors = [];

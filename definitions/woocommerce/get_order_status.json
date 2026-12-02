@@ -36,19 +36,19 @@
     "params": {
       "billing_email": "{billing_email}"
     },
-    "notes": "Check the order endpoint and its guest-verification parameters against the store's WooCommerce version. Remove addresses and phone before returning (R8)."
+    "notes": "Check the order endpoint and its guest-verification parameters against the store's WooCommerce version. Remove addresses and phone before returning (REQ-8)."
   },
   "output": {
     "order": "{number, status, date_created, items:[{name, quantity}], total, currency, tracking_if_available}"
   },
   "rules": [
-    "R1",
-    "R2",
-    "R7",
-    "R8",
-    "R11",
-    "R12",
-    "R14"
+    "REQ-1",
+    "REQ-2",
+    "REQ-7",
+    "REQ-8",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14"
   ],
   "examples": [
     {

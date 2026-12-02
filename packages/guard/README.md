@@ -29,21 +29,21 @@ await guard.run("start_checkout");   // or call directly, e.g. from a demo conso
 
 | Rule | What the guard does |
 | --- | --- |
-| R2 | `risk` is required: `read-only`, `reversible` or `consequential` |
-| R3 | Consequential tools pause for confirmation. Uses the browser's `requestUserInteraction` if offered, otherwise the on-page dialog (`confirmUI`) |
-| R5 | A decline returns `{status: "declined", message: "...Do not retry..."}` and `execute` never runs |
-| R6 | Every call adds an entry to `guard.log` and fires `guard.onLog(fn)`, so the page can show what the agent did |
-| R10 | A description is required |
-| R11 | The schema must set `additionalProperties: false`. Inputs are checked for type, enum, min/max, required and unknown fields |
-| R12 | `maxCallsPerMinute` per session (default 30, `0` for no limit) |
-| R14 | Errors are short and specific. Through the browser adapter they come back as `{error}` |
-| R17 | Log entries hold tool, rule, approval and outcome. Inputs pass through your `redact(input, toolName)` first |
+| REQ-2 | `risk` is required: `read-only`, `reversible` or `consequential` |
+| REQ-3 | Consequential tools pause for confirmation. Uses the browser's `requestUserInteraction` if offered, otherwise the on-page dialog (`confirmUI`) |
+| REQ-5 | A decline returns `{status: "declined", message: "...Do not retry..."}` and `execute` never runs |
+| REQ-6 | Every call adds an entry to `guard.log` and fires `guard.onLog(fn)`, so the page can show what the agent did |
+| REQ-10 | A description is required |
+| REQ-11 | The schema must set `additionalProperties: false`. Inputs are checked for type, enum, min/max, required and unknown fields |
+| REQ-12 | `maxCallsPerMinute` per session (default 30, `0` for no limit) |
+| REQ-14 | Errors are short and specific. Through the browser adapter they come back as `{error}` |
+| REQ-17 | Log entries hold tool, rule, approval and outcome. Inputs pass through your `redact(input, toolName)` first |
 
 Some clients send plain text instead of an object. JSON text is parsed. For other text, pass `coerceInput(toolName, text)` to `createGuard()` to build an input (for example `{query: text}`), or the call is rejected.
 
 ## What it can't enforce
 
-These depend on what your tool's `execute()` does: R4 (agents never pay), R7 (only the person's own data), R8 (return the minimum), R9 (no secrets), R13 (live data only). R1 (launch read-only first) is up to you.
+These depend on what your tool's `execute()` does: REQ-4 (agents never pay), REQ-7 (only the person's own data), REQ-8 (return the minimum), REQ-9 (no secrets), REQ-13 (live data only). REQ-1 (launch read-only first) is up to you.
 
 ## Files
 

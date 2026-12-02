@@ -16,13 +16,13 @@ The format is in [`_schema/definition.schema.json`](_schema/definition.schema.js
 | [`add_to_cart`](woocommerce/add_to_cart.json) | reversible | Add an item to the shopper's cart | `POST /wc/store/v1/cart/add-item` |
 | [`start_checkout`](woocommerce/start_checkout.json) | consequential, needs confirmation | Open checkout after the shopper approves | Page navigation only |
 
-The tools run in the store's own pages with the shopper's own session, so they need no API keys (rule R9). No tool takes payment or places an order (rule R4).
+The tools run in the store's own pages with the shopper's own session, so they need no API keys (rule REQ-9). No tool takes payment or places an order (rule REQ-4).
 
 **Before use:** Store API details vary between WooCommerce versions, especially the order endpoint's guest-verification parameters and whether `category` takes a slug or an ID. Check against the store's version.
 
 ## Adding a definition
 
-1. Copy an existing file and change it. Keep `name` in snake_case and describe what, when and what comes back (rule R10).
+1. Copy an existing file and change it. Keep `name` in snake_case and describe what, when and what comes back (rule REQ-10).
 2. Set `risk`. Consequential tools must include `confirmation`.
 3. List the rule IDs the tool follows.
 4. Validate it: `npx ajv-cli validate --spec=draft2020 -c ajv-formats -s definitions/_schema/definition.schema.json -d "definitions/**/*.json"` (skip the `_schema` folder).

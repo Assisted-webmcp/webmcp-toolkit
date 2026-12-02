@@ -71,14 +71,14 @@
     "count": "number of matches returned"
   },
   "rules": [
-    "R1",
-    "R2",
-    "R8",
-    "R10",
-    "R11",
-    "R12",
-    "R13",
-    "R14"
+    "REQ-1",
+    "REQ-2",
+    "REQ-8",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-13",
+    "REQ-14"
   ],
   "examples": [
     {
