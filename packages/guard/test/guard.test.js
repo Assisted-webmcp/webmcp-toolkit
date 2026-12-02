@@ -1,0 +1,127 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createGuard } from "../src/guard.js";
+import { validate } from "../src/validate.js";
+
+const schema = (props = {}, extra = {}) => ({ type: "object", properties: props, additionalProperties: false, ...extra });
+const base = (over = {}) => ({ name: "t", description: "d", risk: "read-only", inputSchema: schema(), execute: () => ({ ok: true }), ...over });
+const checkout = (over = {}) => base({ name: "go", risk: "consequential", confirmation: () => ({ title: "Go?", body: "Really?" }), ...over });
+
+test("registration requires risk, description, strict schema (R2, R10, R11)", () => {
+  const g = createGuard();
+  assert.throws(() => g.registerGuardedTool(base({ risk: undefined })), /risk must be one of/);
+  assert.throws(() => g.registerGuardedTool(base({ description: "" })), /description/);
+  assert.throws(() => g.registerGuardedTool(base({ inputSchema: { type: "object", properties: {} } })), /additionalProperties: false/);
+});
+
+test("consequential tools need a confirmation function (R3)", () => {
+  const g = createGuard();
+  assert.throws(() => g.registerGuardedTool(base({ risk: "consequential" })), /confirmation/);
+});
+
+test("duplicate names are rejected", () => {
+  const g = createGuard();
+  g.registerGuardedTool(base());
+  assert.throws(() => g.registerGuardedTool(base()), /already registered/);
+});
+
+test("read-only and reversible tools run without a prompt", async () => {
+  let asked = 0;
+  const g = createGuard({ confirmUI: async () => { asked++; return true; } });
+  g.registerGuardedTool(base());
+  g.registerGuardedTool(base({ name: "r", risk: "reversible" }));
+  assert.deepEqual(await g.run("t", {}), { ok: true });
+  assert.deepEqual(await g.run("r", {}), { ok: true });
+  assert.equal(asked, 0);
+});
+
+test("consequential tool runs only after approval", async () => {
+  let ran = 0;
+  const g = createGuard({ confirmUI: async (m) => { assert.equal(m.title, "Go?"); return true; } });
+  g.registerGuardedTool(checkout({ execute: () => { ran++; return { status: "at_checkout" }; } }));
+  assert.deepEqual(await g.run("go", {}), { status: "at_checkout" });
+  assert.equal(ran, 1);
+  assert.equal(g.log[0].approval, "approved");
+});
+
+test("declined action never runs and says do not retry (R5)", async () => {
+  let ran = 0;
+  const g = createGuard({ confirmUI: async () => false });
+  g.registerGuardedTool(checkout({ execute: () => { ran++; return {}; } }));
+  const r = await g.run("go", {});
+  assert.equal(r.status, "declined");
+  assert.match(r.message, /Do not retry/);
+  assert.equal(ran, 0);
+  assert.equal(g.log[0].outcome, "declined");
+});
+
+test("uses the browser's requestUserInteraction when offered (R3)", async () => {
+  let used = false;
+  const g = createGuard({ confirmUI: async () => true });
+  g.registerGuardedTool(checkout());
+  await g.run("go", {}, "browser agent", { requestUserInteraction: async (fn) => { used = true; return fn(); } });
+  assert.equal(used, true);
+});
+
+test("no confirmation prompt available means the action does not run", async () => {
+  const g = createGuard({ confirmUI: null });
+  let ran = 0;
+  g.registerGuardedTool(checkout({ execute: () => { ran++; return {}; } }));
+  await assert.rejects(() => g.run("go", {}), /No confirmation prompt/);
+  assert.equal(ran, 0);
+});
+
+test("inputs are validated with short messages (R11, R14)", async () => {
+  const g = createGuard();
+  g.registerGuardedTool(base({ inputSchema: schema({ size: { type: "string", enum: ["S", "M"] }, qty: { type: "integer", minimum: 1, maximum: 3 } }, { required: ["size"] }) }));
+  await assert.rejects(() => g.run("t", { size: "XL" }), /input.size must be one of: S, M/);
+  await assert.rejects(() => g.run("t", {}), /input.size is required/);
+  await assert.rejects(() => g.run("t", { size: "S", qty: 9 }), /at most 3/);
+  await assert.rejects(() => g.run("t", { size: "S", extra: 1 }), /not a known field/);
+});
+
+test("JSON text input is accepted; bad text is a clear error", async () => {
+  const g = createGuard();
+  g.registerGuardedTool(base({ inputSchema: schema({ a: { type: "number" } }) }));
+  assert.deepEqual(await g.run("t", '{"a":1}'), { ok: true });
+  await assert.rejects(() => g.run("t", "nope"), /needs a JSON object/);
+});
+
+test("errors are shaped, not thrown, for the browser (R14)", async () => {
+  const g = createGuard();
+  g.registerGuardedTool(base({ execute: () => { throw new Error("Cart is empty"); } }));
+  assert.deepEqual(await g.run("t", {}, "browser agent", undefined, { shapeErrors: true }), { error: "Cart is empty" });
+  assert.deepEqual(await g.run("nope", {}, "x", undefined, { shapeErrors: true }), { error: "Unknown tool nope. Available: t" });
+});
+
+test("rate limit applies per minute (R12)", async () => {
+  let t = 0;
+  const g = createGuard({ maxCallsPerMinute: 2, now: () => t });
+  g.registerGuardedTool(base());
+  await g.run("t", {}); await g.run("t", {});
+  await assert.rejects(() => g.run("t", {}), /Too many calls/);
+  t = 61_000;
+  assert.deepEqual(await g.run("t", {}), { ok: true });
+});
+
+test("log records tool, rule, outcome and redacted input (R6, R17)", async () => {
+  const g = createGuard({ redact: (i) => ({ ...i, email: "[removed]" }) });
+  g.registerGuardedTool(base({ inputSchema: schema({ email: { type: "string" } }) }));
+  const seen = [];
+  g.onLog((l) => seen.push(l.length));
+  await g.run("t", { email: "a@b.co" }, "demo console");
+  const e = g.log[0];
+  assert.equal(e.tool, "t");
+  assert.equal(e.source, "demo console");
+  assert.equal(e.rule, "Read-only: allowed");
+  assert.equal(e.outcome, "ok");
+  assert.deepEqual(e.input, { email: "[removed]" });
+  assert.ok(seen.length >= 1);
+});
+
+test("validate handles arrays and nested types", () => {
+  const s = { type: "array", items: { type: "string" }, minItems: 2, maxItems: 3 };
+  assert.deepEqual(validate(s, ["a"]), ["input needs at least 2 items"]);
+  assert.deepEqual(validate(s, ["a", 1]), ["input[1] must be text"]);
+  assert.deepEqual(validate(s, ["a", "b"]), []);
+});

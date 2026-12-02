@@ -1,0 +1,18 @@
+{
+  "name": "@assisted-webmcp/guard",
+  "version": "0.1.0",
+  "description": "registerGuardedTool() wrapper that enforces the WebMCP rules: risk levels, shopper confirmation, declined-stays-declined, rate limits and logging.",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "main": "src/guard.js",
+  "exports": {
+    ".": "./src/guard.js",
+    "./confirm": "./src/confirm.js",
+    "./adapter": "./src/adapter.js"
+  },
+  "files": ["src"],
+  "scripts": {
+    "test": "node --test test/"
+  }
+}
