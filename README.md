@@ -11,8 +11,8 @@ From [Assisted WebMCP](https://github.com/Assisted-webmcp).
 | Folder | What it is |
 | --- | --- |
 | [`examples/`](examples/) | Live demos, each built with and without WebMCP: an [outdoor store](https://assisted-webmcp.github.io/webmcp-toolkit/outdoor-store/) (shopping) and a [boutique stays site](https://assisted-webmcp.github.io/webmcp-toolkit/travel-stays/) (travel). [All examples](https://assisted-webmcp.github.io/webmcp-toolkit/) |
-| [`definitions/`](definitions/) | Ready-made tool definitions, starting with WooCommerce: search, product details, stock, cart, order status and checkout |
-| [`rules/RULES.md`](rules/RULES.md) | 17 rules for safe, useful tools: read-only first, confirmation for risky actions, agents never pay, only the person's own data |
+| [`definitions/`](definitions/) | Ready-made tool definitions, starting with WooCommerce: search, product details, stock, cart, order status and checkout. [`tasks/`](definitions/tasks/) describes common tasks independent of platform |
+| [`rules/RULES.md`](rules/RULES.md) | 22 rules for safe, useful tools: read-only first, confirmation for risky actions, agents never pay, only the person's own data |
 | [`packages/guard/`](packages/guard/) | A small JavaScript wrapper that enforces the rules around each tool: risk levels, on-page confirmation, input checks, rate limits and a log. Not on npm yet. `guard-server` and `cli` are placeholders |
 
 ## How it works

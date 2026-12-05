@@ -64,6 +64,10 @@
       "type": "boolean",
       "description": "Only for the signed-in person, or with proof of identity (rule REQ-7)."
     },
+    "personalData": {
+      "type": "boolean",
+      "description": "Reads or changes account or personal data. Applies at any risk level."
+    },
     "inputSchema": {
       "type": "object",
       "description": "JSON Schema for the tool's input (rule REQ-11)."

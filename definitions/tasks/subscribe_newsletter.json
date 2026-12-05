@@ -1,0 +1,60 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "subscribe_newsletter",
+  "version": "0.1.0",
+  "label": "Subscribe to the newsletter",
+  "description": "Sign an email address up for the site's mailing list.",
+  "industries": [
+    "any"
+  ],
+  "risk": "consequential",
+  "personalData": true,
+  "signals": {
+    "positive": [
+      "A form with an email field and a subscribe or sign-up control",
+      "Text next to the form that says what will be sent"
+    ],
+    "negative": [
+      "Account registration or sign-in form",
+      "Contact form with a message field",
+      "Search box",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "The email field and its subscribe control are on a page.",
+  "tool": {
+    "name": "subscribe_newsletter",
+    "description": "Sign the person up for the site's newsletter. The person must approve on the page first. Returns whether the sign-up was sent or declined.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "email"
+      ],
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "The person's email address"
+        }
+      }
+    },
+    "confirmation": {
+      "title": "Subscribe to the newsletter?",
+      "message": "An AI agent wants to sign up {email} for emails from this site."
+    },
+    "returns": "status: 'sent' or 'declined'"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-3",
+    "REQ-5",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21"
+  ]
+}

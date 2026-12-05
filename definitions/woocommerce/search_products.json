@@ -2,7 +2,7 @@
   "$schema": "../_schema/definition.schema.json",
   "name": "search_products",
   "title": "Search products",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "specDraft": "2026-11-23",
   "platform": "woocommerce",
   "risk": "read-only",
@@ -64,10 +64,10 @@
       "order": "desc for price_high, else asc",
       "per_page": 10
     },
-    "notes": "Store API prices are in minor units (cents): convert with prices.currency_minor_unit. Some versions need the category ID rather than its slug."
+    "notes": "Store API prices are in minor units (cents): return them as they are, with the currency code. Some versions need the category ID rather than its slug."
   },
   "output": {
-    "results": "[{id, name, price, regular_price, currency, on_sale, in_stock, rating, permalink, short_description}]",
+    "results": "[{id, name, price, regular_price, currency, on_sale, in_stock, rating, permalink, short_description}] Amounts are integers in minor units (REQ-20).",
     "count": "number of matches returned"
   },
   "rules": [
@@ -78,7 +78,8 @@
     "REQ-11",
     "REQ-12",
     "REQ-13",
-    "REQ-14"
+    "REQ-14",
+    "REQ-20"
   ],
   "examples": [
     {

@@ -21,3 +21,8 @@ jobs:
           npx -y -p ajv-cli@5 -p ajv-formats@3 ajv validate --spec=draft2020 -c ajv-formats \
             -s definitions/_schema/definition.schema.json \
             -d "definitions/woocommerce/*.json"
+      - name: Validate tasks against the task schema
+        run: |
+          npx -y -p ajv-cli@5 -p ajv-formats@3 ajv validate --spec=draft2020 -c ajv-formats \
+            -s definitions/_schema/task.schema.json \
+            -d "definitions/tasks/*.json"
