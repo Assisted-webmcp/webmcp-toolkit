@@ -1,0 +1,70 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "start_trial",
+  "version": "0.1.0",
+  "label": "Start a free trial",
+  "description": "Begin a free trial of a product.",
+  "industries": [
+    "saas"
+  ],
+  "risk": "consequential",
+  "personalData": true,
+  "signals": {
+    "positive": [
+      "A free trial or sign-up control that says it is a trial"
+    ],
+    "negative": [
+      "Sign-in form for existing accounts",
+      "Pricing table with no trial",
+      "Demo request form",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A way to start a free trial is on a page.",
+  "tool": {
+    "name": "start_trial",
+    "description": "Start a free trial with the person's details after they approve. The person sets any password themselves. Returns whether the trial started or still needs them.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "email"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "The person's name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "The person's email"
+        },
+        "plan": {
+          "type": "string",
+          "description": "A plan the site offers a trial for"
+        }
+      }
+    },
+    "confirmation": {
+      "title": "Start a trial?",
+      "message": "An AI agent wants to start a trial for {email}."
+    },
+    "returns": "status: 'started', 'awaiting_password' or 'declined'"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-3",
+    "REQ-4",
+    "REQ-5",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21",
+    "REQ-23"
+  ]
+}

@@ -30,6 +30,8 @@ Files in [`tasks/`](tasks/) describe something a person can do on a website, wha
 | [`book_appointment`](tasks/book_appointment.json) | consequential |  |
 | [`get_pricing`](tasks/get_pricing.json) | read-only |  |
 | [`reschedule_booking`](tasks/reschedule_booking.json) | consequential | yes |
+| [`search_docs`](tasks/search_docs.json) | read-only |  |
+| [`start_trial`](tasks/start_trial.json) | consequential | yes |
 | [`check_availability`](tasks/check_availability.json) | read-only |  |
 | [`find_locations`](tasks/find_locations.json) | read-only |  |
 | [`search_products`](tasks/search_products.json) | read-only |  |

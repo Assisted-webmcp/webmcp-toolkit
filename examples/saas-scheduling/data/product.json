@@ -1,0 +1,15 @@
+{
+  "product": { "name": "Tidewheel", "note": "A fictional scheduling product. No account is created and nothing is sent." },
+  "plans": [
+    { "id": "solo", "name": "Solo", "price": 0, "per": "month", "features": ["1 calendar", "Booking page"] },
+    { "id": "team", "name": "Team", "price": 12, "per": "user per month", "features": ["Shared calendars", "Reminders", "14-day free trial"] },
+    { "id": "business", "name": "Business", "price": 24, "per": "user per month", "features": ["Roles and permissions", "Priority support", "14-day free trial"] }
+  ],
+  "docs": [
+    { "id": "connect-calendar", "title": "Connect your calendar", "body": "Open Settings, then Calendars, and choose your provider. Busy times then block your booking page." },
+    { "id": "booking-page", "title": "Set up a booking page", "body": "Choose a meeting length, your working hours and a link name, then share the link." },
+    { "id": "reminders", "title": "Send reminders", "body": "On Team and Business, turn on email reminders under Notifications. Choose 1 or 24 hours before." },
+    { "id": "time-zones", "title": "Time zones", "body": "Visitors see times in their own time zone. You see them in yours." },
+    { "id": "cancel-plan", "title": "Cancel your plan", "body": "Open Billing and choose Cancel plan. You keep access until the end of the paid month." }
+  ]
+}
