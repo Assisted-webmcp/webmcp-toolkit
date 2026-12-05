@@ -36,6 +36,22 @@ const diff = (key) => ({
   changed: Object.keys(b[key]).filter((k) => k in a[key] && !same(a[key][k], b[key][k])).sort(),
 });
 
+// Field-by-field differences, e.g. "tool.description" or "signals.positive".
+const show = (v) => (v === undefined ? "(none)" : JSON.stringify(v));
+function fields(x, y, path = "") {
+  if (same(x, y)) return [];
+  const object = (v) => v && typeof v === "object" && !Array.isArray(v);
+  if (object(x) && object(y)) return [...new Set([...Object.keys(x), ...Object.keys(y)])].flatMap((k) => fields(x[k], y[k], path ? `${path}.${k}` : k));
+  if (Array.isArray(x) && Array.isArray(y)) {
+    const has = (list, v) => list.some((i) => same(i, v));
+    const added = y.filter((v) => !has(x, v)), removed = x.filter((v) => !has(y, v));
+    const parts = [added.length && `added ${added.map(show).join(", ")}`, removed.length && `removed ${removed.map(show).join(", ")}`].filter(Boolean);
+    return [`\`${path}\`: ${parts.join("; ") || "reordered"}`];
+  }
+  return [`\`${path}\`: ${show(x)} → ${show(y)}`];
+}
+const details = (x, y) => fields(x, y).filter((f) => !f.startsWith("`version`")).map((f) => `\n  - ${f}`).join("");
+
 // Changelog rows newer than the "from" release.
 const rows = [];
 for (const section of b.changelog.split(/^## /m).slice(1)) {
@@ -81,17 +97,7 @@ if (tasks.added.length + tasks.changed.length + tasks.removed.length) {
   say("## Tasks", "", "A task matters to you only if your site offers it.", "");
   bullets([
     ...tasks.added.map((id) => `**New** ${code(id)} (${b.tasks[id].risk}; ${b.tasks[id].industries.join(", ")}): ${b.tasks[id].description}`),
-    ...tasks.changed.map((id) => {
-      const x = a.tasks[id], y = b.tasks[id], notes = [];
-      if (x.risk !== y.risk) notes.push(`risk ${x.risk} → ${y.risk}`);
-      const more = y.industries.filter((i) => !x.industries.includes(i));
-      if (more.length) notes.push(`now also applies to ${more.join(", ")}`);
-      const inputs = (t) => Object.keys(t.tool?.inputSchema?.properties || {});
-      const added = inputs(y).filter((i) => !inputs(x).includes(i)), gone = inputs(x).filter((i) => !inputs(y).includes(i));
-      if (added.length) notes.push(`new inputs ${added.map(code).join(", ")}`);
-      if (gone.length) notes.push(`removed inputs ${gone.map(code).join(", ")}`);
-      return `**Changed** ${code(id)} ${x.version} → ${y.version}${notes.length ? ": " + notes.join("; ") : ": wording or signals"}`;
-    }),
+    ...tasks.changed.map((id) => `**Changed** ${code(id)} ${a.tasks[id].version} → ${b.tasks[id].version}${details(a.tasks[id], b.tasks[id])}`),
     ...tasks.removed.map((id) => `**Removed** ${code(id)}`),
   ]);
 }
@@ -103,6 +109,8 @@ const names = (title, d, extra) => {
   bullets(list.map(([label, l]) => `**${label}:** ${l.map(code).join(", ")}`));
 };
 names("Platform definitions", defs);
+for (const id of defs.changed) say(`- ${code(id)} ${a.definitions[id].version} → ${b.definitions[id].version}${details(a.definitions[id], b.definitions[id])}`);
+if (defs.changed.length) say("");
 names("Industries", industries);
 names("False-positive traps", traps, "These stop a scanner reporting things your site doesn't do.");
 names("Example sites", examples);

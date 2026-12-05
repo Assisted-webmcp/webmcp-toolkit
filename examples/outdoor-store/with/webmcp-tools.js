@@ -145,7 +145,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "subscribe_and_save",
       risk: "consequential",
-      description: "Set up repeat delivery of a trail supply, when the shopper asks. They must say how often and approve on the page. Nothing is paid. Needs an id from list_supplies.",
+      description: "Set up repeat delivery of a trail supply, when the shopper asks. They must say how often and approve on the page. Nothing is paid. Needs an id from list_supplies. Ask how often if the person didn't say.",
       inputSchema: { type: "object", properties: { id: { type: "string" }, frequency: { type: "string", enum: ["monthly", "every-2-months", "every-3-months"] } }, required: ["id", "frequency"], additionalProperties: false },
       confirmation: ({ input }) => {
         const s = store.extras.supplies().find((x) => x.id === input.id);
@@ -157,7 +157,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "buy_gift_card",
       risk: "consequential",
-      description: "Choose a gift card of $25, $50 or $100 (amount in cents) and open it for the shopper, who must approve. The agent never pays.",
+      description: "Choose a gift card of $25, $50 or $100 (amount in cents) and open it for the shopper, who must approve. The agent never pays. Ask which amount if the person didn't say.",
       inputSchema: { type: "object", properties: { amount: { type: "integer", enum: [2500, 5000, 10000] }, currency: { type: "string", enum: ["USD"] }, recipient_email: { type: "string", format: "email" } }, required: ["amount", "currency"], additionalProperties: false },
       confirmation: ({ input }) => ({ title: "Buy a gift card?", body: `An AI agent wants to start buying a $${input.amount / 100} gift card${input.recipient_email ? " for " + input.recipient_email : ""}. You pay yourself.` }),
       execute: ({ amount, recipient_email }) => { store.extras.chooseGiftCard(amount / 100, recipient_email); store.go("#/gift-cards"); return { status: "at_checkout", message: "The gift card is chosen. Nothing has been paid or sent." }; },
@@ -173,7 +173,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "switch_region",
       risk: "reversible",
-      description: "Change the ship-to country when the shopper asks. Prices stay in US dollars. Shown on the page.",
+      description: "Change the ship-to country when the shopper asks. Prices stay in US dollars. Shown on the page. Ask which region if the person didn't say.",
       inputSchema: { type: "object", properties: { region: { type: "string", enum: ["us", "ca"] } }, required: ["region"], additionalProperties: false },
       execute: ({ region }) => store.extras.setRegion(region),
     },
