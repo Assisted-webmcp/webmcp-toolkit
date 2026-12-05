@@ -23,9 +23,9 @@ Each [release](https://github.com/Assisted-webmcp/webmcp-toolkit/releases) has `
 
 ```sh
 mkdir webmcp-standard && cd webmcp-standard
-gh release download standard-v0.3.0 -R Assisted-webmcp/webmcp-toolkit
+gh release download standard-v0.4.0 -R Assisted-webmcp/webmcp-toolkit
 shasum -a 256 -c SHA256SUMS
-tar -xzf webmcp-standard-0.3.0.tar.gz
+tar -xzf webmcp-standard-0.4.0.tar.gz
 ```
 
 To publish a release, raise `VERSION`, update [CHANGELOG.md](CHANGELOG.md), run `node scripts/build-standard.mjs`, and merge to `main`.
