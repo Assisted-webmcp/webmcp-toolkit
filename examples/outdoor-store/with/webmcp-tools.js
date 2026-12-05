@@ -10,6 +10,8 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
 (function () {
   const store = window.DemoStore;
   const guard = createGuard({
+    // REQ-17: keep email addresses out of the log.
+    redact: (input) => Object.fromEntries(Object.entries(input || {}).map(([k, v]) => [k, /email/.test(k) ? "[removed]" : v])),
     // Some clients send plain text instead of an object. For search, treat it as the query.
     coerceInput: (tool, text) => (tool === "search_products" ? { query: text } : undefined),
   });
@@ -104,6 +106,70 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
         return { status: "at_checkout", message: "Checkout is open. The shopper will place the order themselves. No order or confirmation has been sent." };
       },
     },
+    {
+      name: "manage_wishlist",
+      risk: "reversible",
+      description: "Save a product to the shopper's wishlist or remove it, when they ask. Shown on the page.",
+      inputSchema: { type: "object", properties: { id: { type: "string" }, action: { type: "string", enum: ["add", "remove"] } }, required: ["id", "action"], additionalProperties: false },
+      execute: ({ id, action }) => { const r = store.extras.manageWishlist(id, action); store.go("#/wishlist"); return r; },
+    },
+    {
+      name: "take_quiz",
+      risk: "read-only",
+      description: "The gear finder quiz, for shoppers unsure what to buy. Call with no answers to get the first question, ask the shopper, then call again with all answers so far, in order. Never answer for them.",
+      inputSchema: { type: "object", properties: { answers: { type: "array", items: { type: "string" }, maxItems: 2 } }, additionalProperties: false },
+      execute: ({ answers = [] }) => { const r = store.extras.quiz(answers); store.go("#/quiz"); return r.done ? { done: true, recommendations: r.recommendations.map(summary) } : r; },
+    },
+    {
+      name: "list_supplies",
+      risk: "read-only",
+      description: "List the trail supplies that can be sent on repeat, with prices and how often.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      execute: () => ({ supplies: store.extras.supplies().map((s) => ({ id: s.id, name: s.name, price_usd: s.price, frequencies: s.frequencies })) }),
+    },
+    {
+      name: "subscribe_and_save",
+      risk: "consequential",
+      description: "Set up repeat delivery of a trail supply, when the shopper asks. They must say how often and approve on the page. Nothing is paid. Needs an id from list_supplies.",
+      inputSchema: { type: "object", properties: { id: { type: "string" }, frequency: { type: "string", enum: ["monthly", "every-2-months", "every-3-months"] } }, required: ["id", "frequency"], additionalProperties: false },
+      confirmation: ({ input }) => {
+        const s = store.extras.supplies().find((x) => x.id === input.id);
+        if (!s) throw new Error("No supply with id " + input.id);
+        return { title: "Start a repeat delivery?", body: `An AI agent wants to set up ${s.name}, $${s.price}, ${input.frequency}. Nothing is paid yet.` };
+      },
+      execute: ({ id, frequency }) => { store.extras.subscribeAndSave(id, frequency); store.go("#/supplies"); return { status: "added", message: "Added. Nothing has been paid." }; },
+    },
+    {
+      name: "buy_gift_card",
+      risk: "consequential",
+      description: "Choose a gift card of $25, $50 or $100 (amount in cents) and open it for the shopper, who must approve. The agent never pays.",
+      inputSchema: { type: "object", properties: { amount: { type: "integer", enum: [2500, 5000, 10000] }, currency: { type: "string", enum: ["USD"] }, recipient_email: { type: "string", format: "email" } }, required: ["amount", "currency"], additionalProperties: false },
+      confirmation: ({ input }) => ({ title: "Buy a gift card?", body: `An AI agent wants to start buying a $${input.amount / 100} gift card${input.recipient_email ? " for " + input.recipient_email : ""}. You pay yourself.` }),
+      execute: ({ amount, recipient_email }) => { store.extras.chooseGiftCard(amount / 100, recipient_email); store.go("#/gift-cards"); return { status: "at_checkout", message: "The gift card is chosen. Nothing has been paid or sent." }; },
+    },
+    {
+      name: "redeem_gift_card",
+      risk: "consequential",
+      description: "Open the gift card field after the shopper approves, so they can type the code themselves. Never ask for or enter the code.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      confirmation: () => ({ title: "Redeem a gift card?", body: "An AI agent wants to open the gift card field. You type the code yourself." }),
+      execute: () => { store.extras.openGiftCardField(); return { status: "field_opened" }; },
+    },
+    {
+      name: "switch_region",
+      risk: "reversible",
+      description: "Change the ship-to country when the shopper asks. Prices stay in US dollars. Shown on the page.",
+      inputSchema: { type: "object", properties: { region: { type: "string", enum: ["us", "ca"] } }, required: ["region"], additionalProperties: false },
+      execute: ({ region }) => store.extras.setRegion(region),
+    },
+    {
+      name: "subscribe_newsletter",
+      risk: "consequential",
+      description: "Sign the shopper's email up for the newsletter, when they ask. They must approve on the page.",
+      inputSchema: { type: "object", properties: { email: { type: "string", format: "email", maxLength: 254 } }, required: ["email"], additionalProperties: false },
+      confirmation: ({ input }) => ({ title: "Subscribe to the newsletter?", body: `An AI agent wants to sign up ${input.email}.` }),
+      execute: ({ email }) => store.extras.subscribe(email),
+    },
   ];
 
   // REQ-20: tool results carry money as integer minor units (cents) plus a currency code.
@@ -125,7 +191,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
 
   tools.forEach((t) => guard.registerGuardedTool({
     ...t,
-    description: ["search_products", "get_product", "compare_products", "add_to_cart", "view_cart"].includes(t.name) ? t.description + MONEY_NOTE : t.description,
+    description: ["search_products", "get_product", "compare_products", "add_to_cart", "view_cart", "take_quiz", "list_supplies"].includes(t.name) ? t.description + MONEY_NOTE : t.description,
     execute: async (input) => toMinorUnits(await t.execute(input)),
   }));
 

@@ -4,7 +4,7 @@ Static demo sites published to GitHub Pages from this folder by `.github/workflo
 
 | Example | What it shows |
 | --- | --- |
-| `outdoor-store/` | A fictional outdoor-gear store in two versions: `without/` (no tools) and `with/` (7 WebMCP tools, rules, confirmation prompt, log) |
+| `outdoor-store/` | A fictional outdoor-gear store in two versions: `without/` (no tools) and `with/` (15 WebMCP tools including store extras, rules, confirmation prompt, log) |
 | `travel-stays/` | A fictional boutique-stays site in two versions: `without/` (no tools) and `with/` (9 WebMCP tools: dates and live availability, holds, an approved checkout, and approved cancellations of the traveler's own booking) |
 | `restaurant-ordering/` | A fictional soup-and-sandwich chain in two versions: `without/` (no tools) and `with/` (11 WebMCP tools: menu, locations, pickup or delivery, ordering and reordering, and approved checkout, catering request and newsletter sign-up) |
 
@@ -18,7 +18,7 @@ Static demo sites published to GitHub Pages from this folder by `.github/workflo
 
 - `data/products.json`: 30 fictional products with specs, sizes and stock at 3 pickup stores.
 - `shared/store.js`: the store UI and a small store API that both the UI and the tools use.
-- `with/webmcp-tools.js`: the 7 tool definitions. Rules, the confirmation prompt, the log and browser registration come from [`packages/guard`](../packages/guard/), reached through the `with/guard` symlink (the Pages workflow swaps in a real copy). API details that depend on the WebMCP draft are in `guard/adapter.js`.
+- `with/webmcp-tools.js`: the 15 tool definitions. Rules, the confirmation prompt, the log and browser registration come from [`packages/guard`](../packages/guard/), reached through the `with/guard` symlink (the Pages workflow swaps in a real copy). API details that depend on the WebMCP draft are in `guard/adapter.js`.
 - `with/agent-console.js`: a demo console that runs scripted agent tasks with the same tools, so the demo works in any browser.
 
 ## WebMCP in the browser

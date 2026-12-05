@@ -1,6 +1,6 @@
 # Outdoor store demo (Ridgeline Demo Outfitters)
 
-A fictional outdoor-gear store built twice: once without WebMCP and once with 7 WebMCP tools that AI agents in the browser can call, under rules the store sets. Nothing is for sale, no payment is taken, and all products, brands and stores are made up.
+A fictional outdoor-gear store built twice: once without WebMCP and once with 15 WebMCP tools that AI agents in the browser can call, under rules the store sets. Nothing is for sale, no payment is taken, and all products, brands and stores are made up.
 
 ## Links
 
@@ -25,15 +25,17 @@ A fictional outdoor-gear store built twice: once without WebMCP and once with 7 
 
 1. Open the **With WebMCP** page and press **Agent console** (bottom right).
 2. Read the status line:
-   - **"WebMCP: on. 7 tools registered"**: the browser exposes WebMCP, and browser agents and extensions can call the tools.
+   - **"WebMCP: on. 15 tools registered"**: the browser exposes WebMCP, and browser agents and extensions can call the tools.
    - **"not available in this browser"**: WebMCP is off. The console tasks still work. See [WebMCP in Chrome](#webmcp-in-chrome).
-3. On the **Tasks** tab, run all three tasks and check the results:
+3. On the **Tasks** tab, run all five tasks and check the results:
 
    | Task | Tool calls | Expected result |
    | --- | --- | --- |
    | Find a 2-person backpacking tent under 2 kg I can pick up in Seattle | `search_products` → `check_store_stock` | Alder 2 Backpacking Tent, 1.59 kg, $349, ready in 2 hours |
    | Add the lightest 20°F sleeping bag, size Regular, to my cart | `search_products` → `add_to_cart` | Ridge 20 Down Quilt (640 g) in the cart |
    | Check out for me | `view_cart` → `start_checkout` | Confirmation prompt appears. **Approve** opens Checkout, **Decline** stops. |
+   | Help me pick a light tent with the quiz and save it | `take_quiz` → `manage_wishlist` | A tent is suggested and saved to the wishlist |
+   | Get a $50 gift card for a friend | `buy_gift_card` | Approval prompt. **Approve** opens Gift cards with $50 chosen. Nothing is paid |
 
 4. Open the **Log** tab. Each call shows its time, source (`demo console` or `browser agent`), rule and outcome. The checkout entry shows "Shopper approved" or "Shopper declined".
 5. Optional: open the **Without WebMCP** page. It's the same store with no agent console and no tools.
@@ -53,6 +55,14 @@ Tool results give money as integer cents with `"currency": "USD"` (`34900` is $3
 | `add_to_cart` | reversible: runs, shown on page | `id` (`size`, `qty` 1 to 3) | Adds to the cart. If the product has several sizes and none is given, returns them so the agent can ask (REQ-23). |
 | `view_cart` | read-only | none | Cart lines, subtotal and pickup store |
 | `start_checkout` | consequential: shopper must approve | none | Asks the shopper on the page, then opens checkout. Never pays or places the order. |
+| `manage_wishlist` | reversible | `id`, `action` | Saves or removes a product |
+| `take_quiz` | read-only | none (`answers`) | Next question, or three recommendations |
+| `list_supplies` | read-only | none | Supplies available on repeat |
+| `subscribe_and_save` | consequential | `id`, `frequency` | Sets up a repeat delivery after approval. Nothing is paid |
+| `buy_gift_card` | consequential | `amount` (2500, 5000 or 10000), `currency` | Chooses a gift card after approval. Never pays |
+| `redeem_gift_card` | consequential | none | Opens the code field. The shopper types the code; it is never a tool input |
+| `switch_region` | reversible | `region` (`us`, `ca`) | Changes the ship-to country. Prices stay in USD |
+| `subscribe_newsletter` | consequential | `email` | Signs up after approval |
 
 The tools are defined in `with/webmcp-tools.js`. The code that depends on the WebMCP draft API is in the "Spec adapter" section at the bottom of that file.
 
@@ -160,6 +170,7 @@ There's no build step. Edit the files and reload.
 outdoor-store/
   index.html              intro page linking both versions
   data/products.json      30 products, 3 pickup stores, categories
+  shared/extras.js        newsletter, gift cards, quiz, supplies, wishlist, ship-to
   shared/store.js         store UI + store API (search with plain-English parsing, cart, stock)
   shared/styles.css       styles for both versions
   without/index.html      store, no tools

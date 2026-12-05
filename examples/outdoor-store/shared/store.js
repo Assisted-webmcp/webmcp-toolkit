@@ -103,7 +103,10 @@
       return order;
     },
     go(hash) { location.hash = hash; },
+    emit,
   };
+  const ex = window.DemoExtras(api);
+  api.extras = ex.extras;
   window.DemoStore = api;
 
   // ---------- UI ----------
@@ -117,6 +120,7 @@
         <a class="logo" href="#/">Ridgeline <span>Demo Outfitters</span></a>
         <form class="site-search" id="searchForm"><input id="q" type="search" placeholder="Search tents, bags, boots…" value="${esc(state.filters.query || "")}" aria-label="Search products"></form>
         <label class="loc">Pickup store <select id="loc" aria-label="Pickup store">${d.locations.map((l) => `<option value="${l.id}" ${l.id === state.location ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label>
+        ${ex.links()}
         <a class="cart-link" href="#/cart" id="cartLink">Cart<span class="cart-count">${c.items}</span></a>
       </div></header>`;
   }
@@ -161,7 +165,7 @@
         <p>${esc(p.description)}</p>
         <table class="specs">${specs.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>
         <label class="form-row">Size<select id="size">${p.sizes.map((s) => `<option>${esc(s)}</option>`).join("")}</select></label>
-        <button class="btn" id="add">Add to cart</button>
+        <button class="btn" id="add">Add to cart</button> ${ex.productActions(p)}
         <h3>Pickup availability</h3>
         <ul class="stock-list">${stock.map((s) => `<li><span>${esc(s.name)}</span><span class="${s.total ? "in" : "out"}">${s.total ? s.total + " in stock · " + esc(s.pickup) : "Out of stock"}</span></li>`).join("")}</ul>
       </div></div>`;
@@ -198,9 +202,10 @@
     else if (h === "#/cart") body = cartView();
     else if (h === "#/checkout") body = checkoutView();
     else if (h.startsWith("#/order/")) body = orderView(h.slice(8));
-    else body = catalog();
-    $("#app").innerHTML = header() + `<main>${body}</main>`;
+    else body = ex.view(h) || catalog();
+    $("#app").innerHTML = header() + `<main>${body}</main>` + ex.footer();
     wire();
+    ex.wire();
   }
 
   function wire() {
