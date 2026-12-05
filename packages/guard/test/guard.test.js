@@ -133,3 +133,15 @@ test("coerceInput can turn plain text into an input object", async () => {
   assert.deepEqual(await g.run("t", "tents"), { q: "tents" });
   await assert.rejects(() => g.run("u", "tents"), /needs a JSON object/);
 });
+
+test("text length, pattern and format are enforced (REQ-11)", () => {
+  assert.deepEqual(validate({ type: "string", maxLength: 3 }, "abcd"), ["input allows at most 3 characters"]);
+  assert.deepEqual(validate({ type: "string", maxLength: 2 }, "\u{1F3D5}\u{1F3D5}"), []);
+  assert.deepEqual(validate({ type: "string", minLength: 2 }, "a"), ["input needs at least 2 characters"]);
+  assert.deepEqual(validate({ type: "string", pattern: "^HP-\\d+$" }, "XX-1"), ["input is not in the expected format"]);
+  assert.deepEqual(validate({ type: "string", pattern: "^HP-\\d+$" }, "HP-1"), []);
+  assert.deepEqual(validate({ type: "string", format: "email" }, "nope"), ["input must be an email address"]);
+  assert.deepEqual(validate({ type: "string", format: "email" }, "a@example.com"), []);
+  assert.deepEqual(validate({ type: "string", format: "date" }, "2026-02-30"), ["input must be a date like 2026-01-31"]);
+  assert.deepEqual(validate({ type: "string", format: "date" }, "2026-02-28"), []);
+});

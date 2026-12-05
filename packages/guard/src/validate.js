@@ -1,5 +1,6 @@
 // Small input validator for the JSON Schema subset the rules ask for (REQ-11):
-// type, enum, minimum/maximum, minItems/maxItems, required, additionalProperties:false.
+// type, enum, minimum/maximum, minLength/maxLength, pattern, format (email, date),
+// minItems/maxItems, required, additionalProperties:false.
 // Returns a list of short, specific problems (REQ-14). Empty list means valid.
 
 export function validate(schema, value, path = "input") {
@@ -36,7 +37,13 @@ export function validate(schema, value, path = "input") {
       break;
     }
     case "string":
-      if (typeof value !== "string") errors.push(`${path} must be text`);
+      if (typeof value !== "string") { errors.push(`${path} must be text`); return errors; }
+      // JSON Schema counts characters, not UTF-16 units.
+      if (schema.minLength != null && [...value].length < schema.minLength) errors.push(`${path} needs at least ${schema.minLength} characters`);
+      if (schema.maxLength != null && [...value].length > schema.maxLength) errors.push(`${path} allows at most ${schema.maxLength} characters`);
+      else if (schema.pattern != null && !new RegExp(schema.pattern, "u").test(value)) errors.push(`${path} is not in the expected format`);
+      if (schema.format === "email" && !/^[^\s@]+@[^\s@]+$/.test(value)) errors.push(`${path} must be an email address`);
+      if (schema.format === "date" && !isDate(value)) errors.push(`${path} must be a date like 2026-01-31`);
       break;
     case "number":
     case "integer": {
@@ -51,4 +58,11 @@ export function validate(schema, value, path = "input") {
       break;
   }
   return errors;
+}
+
+// A real calendar date in YYYY-MM-DD form.
+function isDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const d = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(value);
 }
