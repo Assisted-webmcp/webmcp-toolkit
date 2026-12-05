@@ -11,7 +11,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
   const store = window.DemoStore;
   const guard = createGuard({
     // REQ-17: keep email addresses out of the log.
-    redact: (input) => Object.fromEntries(Object.entries(input || {}).map(([k, v]) => [k, /email/.test(k) ? "[removed]" : v])),
+    redact: (input) => Object.fromEntries(Object.entries(input || {}).map(([k, v]) => [k, /email|^name$/.test(k) ? "[removed]" : v])),
     // Some clients send plain text instead of an object. For search, treat it as the query.
     coerceInput: (tool, text) => (tool === "search_products" ? { query: text } : undefined),
   });
@@ -91,17 +91,18 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "start_checkout",
       risk: "consequential",
-      description: "Take the shopper to checkout with their cart. The shopper must approve this on the page. The agent never enters payment or places the order: the shopper does that.",
-      inputSchema: { type: "object", properties: {}, additionalProperties: false },
-      confirmation: () => {
+      description: "Take the shopper to checkout with their cart. The shopper must approve this on the page. Pass name only if the shopper gave it, to fill in the pickup name. The agent never enters payment or places the order: the shopper does that.",
+      inputSchema: { type: "object", properties: { name: { type: "string", maxLength: 100 } }, additionalProperties: false },
+      confirmation: ({ input }) => {
         const c = store.cart();
         if (!c.items) throw new Error("Cart is empty");
         return {
           title: "Go to checkout?",
-          body: `An AI agent wants to take you to checkout with ${c.items} item(s), $${c.subtotal}, for pickup. You'll place the order yourself.`,
+          body: `An AI agent wants to take you to checkout with ${c.items} item(s), $${c.subtotal}, for pickup. ${input.name ? "It will fill in the name " + input.name + ". " : ""}You'll place the order yourself.`,
         };
       },
-      execute: () => {
+      execute: (input) => {
+        store.prefill(input);
         store.go("#/checkout");
         return { status: "at_checkout", message: "Checkout is open. The shopper will place the order themselves. No order or confirmation has been sent." };
       },

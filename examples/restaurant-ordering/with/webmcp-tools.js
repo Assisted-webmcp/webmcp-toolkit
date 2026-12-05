@@ -87,14 +87,14 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "start_checkout",
       risk: "consequential",
-      description: "Take the person to checkout with their order. They must approve on the page. The agent never enters payment, name or address, and never places the order.",
-      inputSchema: object(),
-      confirmation: () => {
+      description: "Take the person to checkout with their order. They must approve on the page. Pass name and email only if they gave them, to fill in the form. The agent never enters payment or an address, and never places the order.",
+      inputSchema: object({ name: { type: "string", maxLength: 100 }, email }),
+      confirmation: ({ input }) => {
         const o = store.order();
         if (!o.items) throw new Error("The order is empty");
-        return { title: "Go to checkout?", body: `An AI agent wants to take you to checkout with ${o.items} item(s), $${o.subtotal.toFixed(2)}, for ${o.order_type} at ${o.location}. You'll place the order yourself.` };
+        return { title: "Go to checkout?", body: `An AI agent wants to take you to checkout with ${o.items} item(s), $${o.subtotal.toFixed(2)}, for ${o.order_type} at ${o.location}. ${input.name || input.email ? "It will fill in: " + [input.name, input.email].filter(Boolean).join(", ") + ". " : ""}You'll check your details and place the order yourself.` };
       },
-      execute: () => { store.go("#/checkout"); return { status: "at_checkout", message: "Checkout is open. The person enters their name and email and places the order. No order or confirmation has been sent." }; },
+      execute: (input) => { store.prefill(input); store.go("#/checkout"); return { status: "at_checkout", message: "Checkout is open. The person checks or enters their details and places the order. No order or confirmation has been sent." }; },
     },
     {
       name: "request_catering",

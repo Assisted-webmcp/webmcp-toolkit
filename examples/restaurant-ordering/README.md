@@ -64,7 +64,7 @@ Tool results give money as integer cents with `"currency": "USD"` (`850` is $8.5
 | `view_order` | read-only | none | Lines, subtotal, order type and location |
 | `get_order_status` | read-only, own orders only | `order_number`, `email` | Status and items. No names or addresses |
 | `reorder` | reversible, own orders only | `order_number`, `email` | Adds a past order's items |
-| `start_checkout` | consequential: person must approve | none | Opens checkout. Never pays or places the order |
+| `start_checkout` | consequential: person must approve | none (`name`, `email`) | Opens checkout with any details you gave filled in. Never pays or places the order |
 | `request_catering` | consequential | `name`, `email`, `message` | Sends a catering request (`guests` 10 to 500, `event_date`) |
 | `subscribe_newsletter` | consequential | `email` | Signs up for the weekly soup list |
 

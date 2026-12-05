@@ -3,7 +3,7 @@
 (function () {
   const ICONS = { tents: "⛺", "sleeping-bags": "🛌", "sleeping-pads": "🟫", backpacks: "🎒", jackets: "🧥", footwear: "🥾", cooking: "🔥" };
   const listeners = {};
-  const state = { data: null, cart: [], orders: [], location: "seattle", filters: {} };
+  const state = { data: null, contact: {}, cart: [], orders: [], location: "seattle", filters: {} };
 
   const emit = (evt, detail) => (listeners[evt] || []).forEach((fn) => fn(detail));
   const money = (n) => "$" + Number(n).toFixed(0);
@@ -102,6 +102,8 @@
       state.orders.push(order); state.cart = []; emit("change"); emit("order", order);
       return order;
     },
+    // Contact details the person gave only fill in the checkout form. They still place the order.
+    prefill(contact) { state.contact = { ...contact }; },
     go(hash) { location.hash = hash; },
     emit,
   };
@@ -185,7 +187,7 @@
     return `<div class="panel"><h2>Checkout</h2>
       <p>${c.items} item(s) · ${money(c.subtotal)} · Pickup at ${esc(locName(state.location))}</p>
       <div class="notice">Demo checkout: no payment is taken and nothing ships.</div>
-      <div class="form-row"><label for="cname">Name for pickup</label><input id="cname" autocomplete="off" placeholder="Your name"></div>
+      <div class="form-row"><label for="cname">Name for pickup</label><input id="cname" autocomplete="off" placeholder="Your name" value="${esc(state.contact.name || "")}"></div>
       <button class="btn" id="place">Place demo order</button></div>`;
   }
 
