@@ -8,6 +8,7 @@ Static demo sites published to GitHub Pages from this folder by `.github/workflo
 | `travel-stays/` | A fictional boutique-stays site in two versions: `without/` (no tools) and `with/` (9 WebMCP tools: dates and live availability, holds, an approved checkout, and approved cancellations of the traveler's own booking) |
 | `restaurant-ordering/` | A fictional soup-and-sandwich chain in two versions: `without/` (no tools) and `with/` (11 WebMCP tools: menu, locations, pickup or delivery, ordering and reordering, and approved checkout, catering request and newsletter sign-up) |
 | `hair-salon/` | A fictional salon in two versions: `without/` and `with/` (7 WebMCP tools: services, free times, and approved booking, rescheduling and cancellation) |
+| `ice-cream-shop/` | A fictional local shop with no online ordering, in two versions: `without/` and `with/` (4 WebMCP tools: flavours, shops, approved contact and catering) |
 
 ## Adding an example
 

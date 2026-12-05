@@ -1,0 +1,18 @@
+{
+  "shop": { "name": "Little Fjord Creamery", "note": "A fictional ice cream shop. Nothing is sold or sent." },
+  "locations": [
+    { "id": "harbor", "name": "Harbor Window", "address": "3 Example Pier, Astoria, OR 97103", "hours": "Daily 12:00 to 21:00", "phone": "(503) 555-0117" },
+    { "id": "oldtown", "name": "Old Town Parlor", "address": "88 Sample Street, Astoria, OR 97103", "hours": "Wednesday to Sunday 13:00 to 20:00", "phone": "(503) 555-0188" }
+  ],
+  "prices": [ { "name": "Single scoop", "price": 4.5 }, { "name": "Double scoop", "price": 6.5 }, { "name": "Pint, from the shop freezer", "price": 11 } ],
+  "flavours": [
+    { "name": "Vanilla Bean", "tags": ["gluten-free"], "at": ["harbor", "oldtown"] },
+    { "name": "Dark Chocolate", "tags": ["gluten-free"], "at": ["harbor", "oldtown"] },
+    { "name": "Salted Caramel", "tags": ["gluten-free"], "at": ["harbor"] },
+    { "name": "Marionberry Swirl", "tags": ["gluten-free"], "at": ["harbor", "oldtown"] },
+    { "name": "Brown Butter Cookie", "tags": [], "at": ["oldtown"] },
+    { "name": "Lemon Sorbet", "tags": ["vegan", "gluten-free"], "at": ["harbor", "oldtown"] },
+    { "name": "Coconut Lime", "tags": ["vegan", "gluten-free"], "at": ["oldtown"] },
+    { "name": "Pistachio", "tags": ["gluten-free", "contains-nuts"], "at": ["harbor"] }
+  ]
+}

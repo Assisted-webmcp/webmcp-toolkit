@@ -16,6 +16,7 @@ The standard is the rules, definitions and schemas in this repo, released togeth
 | changed | Outdoor store example gains store extras; its `expected.json` now requires them | may lower scores |
 | added | `book_appointment`, `reschedule_booking`, `get_pricing` tasks; `cancel_booking` 0.2.0 covers local businesses | may lower scores |
 | added | Hair salon example; traps `shop_shelf_not_store`, `phone_only_not_contact_form` | none |
+| added | Ice cream shop example; trap `delivery_app_mention_not_ordering`; `request_catering` 0.2.0 covers local businesses | may lower scores |
 | added | `browse_menu` task | may lower scores |
 | added | Traps `catering_form_not_contact`, `gift_wording_not_gift_card` | none |
 | added | Restaurant ordering example with `expected.json` | none |

@@ -1,11 +1,12 @@
 {
   "$schema": "../_schema/task.schema.json",
   "id": "request_catering",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "label": "Request catering",
   "description": "Send a catering inquiry.",
   "industries": [
-    "restaurant_food_ordering"
+    "restaurant_food_ordering",
+    "local_business"
   ],
   "risk": "consequential",
   "personalData": true,
