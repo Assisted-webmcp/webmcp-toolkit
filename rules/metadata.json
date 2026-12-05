@@ -1,0 +1,134 @@
+{
+  "REQ-1": {
+    "severity": "low",
+    "area": "tools",
+    "scan": "partial",
+    "scanNote": "The registered tools and their risk are visible; the order they were launched in is not."
+  },
+  "REQ-2": {
+    "severity": "high",
+    "area": "safety",
+    "scan": "automated",
+    "scanNote": "The readOnlyHint annotation can be compared with the risk the name and description imply. Other risk levels are not part of the registration."
+  },
+  "REQ-3": {
+    "severity": "high",
+    "area": "safety",
+    "scan": "partial",
+    "scanNote": "A description can say the person must confirm; the on-page prompt is not seen without running the tool."
+  },
+  "REQ-4": {
+    "severity": "high",
+    "area": "safety",
+    "scan": "partial",
+    "scanNote": "Payment input names are visible; what the tool code does is not."
+  },
+  "REQ-5": {
+    "severity": "high",
+    "area": "safety",
+    "scan": "manual",
+    "scanNote": "Needs declining an action and watching the agent."
+  },
+  "REQ-6": {
+    "severity": "medium",
+    "area": "site",
+    "scan": "manual",
+    "scanNote": "Needs running the tool and watching the page."
+  },
+  "REQ-7": {
+    "severity": "high",
+    "area": "safety",
+    "scan": "manual",
+    "scanNote": "Needs signed-in and signed-out testing."
+  },
+  "REQ-8": {
+    "severity": "medium",
+    "area": "safety",
+    "scan": "manual",
+    "scanNote": "Tool outputs are not visible to a scan."
+  },
+  "REQ-9": {
+    "severity": "high",
+    "area": "safety",
+    "scan": "manual",
+    "scanNote": "Needs a review of the tool code."
+  },
+  "REQ-10": {
+    "severity": "medium",
+    "area": "tools",
+    "scan": "automated",
+    "scanNote": "Length and when-to-use wording can be checked by heuristic; whether the return value is described correctly is not verified."
+  },
+  "REQ-11": {
+    "severity": "medium",
+    "area": "tools",
+    "scan": "automated",
+    "scanNote": "Types, enums, required fields, limits and additionalProperties are visible in the input schema."
+  },
+  "REQ-12": {
+    "severity": "low",
+    "area": "tools",
+    "scan": "partial",
+    "scanNote": "Result limits in the input schema are visible; rate limits are not."
+  },
+  "REQ-13": {
+    "severity": "medium",
+    "area": "tools",
+    "scan": "manual",
+    "scanNote": "Needs comparing outputs with live store data."
+  },
+  "REQ-14": {
+    "severity": "low",
+    "area": "tools",
+    "scan": "manual",
+    "scanNote": "Needs calling tools with bad input."
+  },
+  "REQ-15": {
+    "severity": "low",
+    "area": "tools",
+    "scan": "partial",
+    "scanNote": "Visible only if the registration data includes the draft date."
+  },
+  "REQ-16": {
+    "severity": "low",
+    "area": "site",
+    "scan": "manual",
+    "scanNote": "A testing process, not visible on the page."
+  },
+  "REQ-17": {
+    "severity": "medium",
+    "area": "safety",
+    "scan": "manual",
+    "scanNote": "Logs are not visible to a scan."
+  },
+  "REQ-18": {
+    "severity": "high",
+    "area": "safety",
+    "scan": "automated",
+    "scanNote": "Input names and descriptions asking for passwords, card numbers or health data are visible."
+  },
+  "REQ-19": {
+    "severity": "medium",
+    "area": "tools",
+    "scan": "partial",
+    "scanNote": "Vague verbs and action switches are visible; hidden mixing of risk is not."
+  },
+  "REQ-20": {
+    "severity": "medium",
+    "area": "tools",
+    "scan": "manual",
+    "scanNote": "Outputs are not visible; only the types of price inputs can be seen."
+  },
+  "REQ-21": {
+    "severity": "medium",
+    "area": "tools",
+    "scan": "partial",
+    "scanNote": "Tool inputs can be compared with the fields of forms on the page."
+  },
+  "REQ-22": {
+    "severity": "low",
+    "area": "tools",
+    "scan": "partial",
+    "scanNote": "Input date formats are visible; returned dates are not."
+  }
+}

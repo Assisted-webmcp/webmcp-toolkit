@@ -2,7 +2,7 @@ name: Validate definitions
 
 on:
   pull_request:
-    paths: ["definitions/**", "examples/**", "scripts/**", ".github/workflows/validate.yml"]
+    paths: ["definitions/**", "examples/**", "scripts/**", "rules/**", "standard.json", "VERSION", ".github/workflows/validate.yml"]
   workflow_dispatch:
 
 permissions:
@@ -32,3 +32,4 @@ jobs:
             -s definitions/_schema/expected.schema.json \
             -d "examples/*/expected.json"
           node scripts/check-expected.mjs
+          node scripts/build-standard.mjs --check

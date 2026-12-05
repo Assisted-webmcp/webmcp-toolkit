@@ -15,6 +15,21 @@ From [Assisted WebMCP](https://github.com/Assisted-webmcp).
 | [`rules/RULES.md`](rules/RULES.md) | 22 rules for safe, useful tools: read-only first, confirmation for risky actions, agents never pay, only the person's own data |
 | [`packages/guard/`](packages/guard/) | A small JavaScript wrapper that enforces the rules around each tool: risk levels, on-page confirmation, input checks, rate limits and a log. Not on npm yet. `guard-server` and `cli` are placeholders |
 
+## Releases
+
+The rules and definitions are released together as `standard-vX.Y.Z`. **Pin a release, not `main`:** `main` can be ahead of the latest release while still showing its version number.
+
+Each [release](https://github.com/Assisted-webmcp/webmcp-toolkit/releases) has `standard.json` (the machine-readable list, with the commit), a `.tar.gz` with the rules, definitions and schemas, and `SHA256SUMS`:
+
+```sh
+mkdir webmcp-standard && cd webmcp-standard
+gh release download standard-v0.3.0 -R Assisted-webmcp/webmcp-toolkit
+shasum -a 256 -c SHA256SUMS
+tar -xzf webmcp-standard-0.3.0.tar.gz
+```
+
+To publish a release, raise `VERSION`, update [CHANGELOG.md](CHANGELOG.md), run `node scripts/build-standard.mjs`, and merge to `main`.
+
 ## How it works
 
 1. A site registers tools: small functions with a name, a description and an input schema.

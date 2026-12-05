@@ -1,0 +1,31 @@
+name: Request from the scanner
+description: Something the standard is missing or should change
+labels: [from-scanner]
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Don't name third-party sites or quote their pages.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [Missing rule, Missing task or industry, Change to an existing one, Example needed]
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The pattern, how many sites show it, and a private scan id.
+    validations: { required: true }
+  - type: textarea
+    id: wording
+    attributes:
+      label: Proposed wording
+      description: Rule text, or a draft definition that passes the schema.
+    validations: { required: true }
+  - type: textarea
+    id: impact
+    attributes:
+      label: Scanner impact
+      description: What would be checked and which scores could change.
+    validations: { required: true }
