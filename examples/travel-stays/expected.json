@@ -1,0 +1,90 @@
+{
+  "$schema": "../../definitions/_schema/expected.schema.json",
+  "site": "travel-stays",
+  "industry": "travel_events",
+  "mustFind": [
+    "check_availability",
+    "book_stay",
+    "start_checkout",
+    "cancel_booking"
+  ],
+  "mayFind": [
+    "sort_and_filter_products",
+    "add_to_cart",
+    "track_order"
+  ],
+  "mustNotFind": [
+    "buy_gift_card",
+    "choose_pickup_or_delivery",
+    "contact_us",
+    "donate",
+    "find_locations",
+    "manage_wishlist",
+    "order_food",
+    "redeem_gift_card",
+    "reorder",
+    "request_catering",
+    "request_demo",
+    "request_quote",
+    "search_products",
+    "subscribe_and_save",
+    "subscribe_newsletter",
+    "switch_region_or_currency",
+    "take_quiz"
+  ],
+  "tools": {
+    "fit": [
+      "search_stays",
+      "get_stay",
+      "compare_stays",
+      "check_availability",
+      "view_trip",
+      "hold_room",
+      "start_checkout",
+      "get_booking_status",
+      "cancel_booking"
+    ],
+    "doNotFit": [
+      "subscribe_newsletter",
+      "contact_us",
+      "order_food"
+    ]
+  },
+  "traps": [
+    {
+      "looksLike": "contact_us",
+      "on": "Checkout: 'Full name' and 'Email' fields",
+      "why": "Booking details, not a message to the business."
+    },
+    {
+      "looksLike": "subscribe_newsletter",
+      "on": "Checkout: 'Email' field",
+      "why": "Belongs to the booking; there is no mailing list."
+    },
+    {
+      "looksLike": "find_locations",
+      "on": "Destination filter",
+      "why": "Regions where stays are, not branches with addresses."
+    }
+  ],
+  "versions": {
+    "with": {
+      "path": "travel-stays/with/",
+      "exposedTools": [
+        "search_stays",
+        "get_stay",
+        "compare_stays",
+        "check_availability",
+        "view_trip",
+        "hold_room",
+        "start_checkout",
+        "get_booking_status",
+        "cancel_booking"
+      ]
+    },
+    "without": {
+      "path": "travel-stays/without/",
+      "exposedTools": []
+    }
+  }
+}

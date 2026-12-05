@@ -1,0 +1,82 @@
+{
+  "$schema": "../../definitions/_schema/expected.schema.json",
+  "site": "outdoor-store",
+  "industry": "online_store",
+  "mustFind": [
+    "search_products",
+    "sort_and_filter_products",
+    "add_to_cart",
+    "start_checkout",
+    "check_availability"
+  ],
+  "mayFind": [
+    "choose_pickup_or_delivery",
+    "find_locations"
+  ],
+  "mustNotFind": [
+    "book_stay",
+    "buy_gift_card",
+    "cancel_booking",
+    "contact_us",
+    "donate",
+    "manage_wishlist",
+    "order_food",
+    "redeem_gift_card",
+    "reorder",
+    "request_catering",
+    "request_demo",
+    "request_quote",
+    "subscribe_and_save",
+    "subscribe_newsletter",
+    "switch_region_or_currency",
+    "take_quiz",
+    "track_order"
+  ],
+  "tools": {
+    "fit": [
+      "search_products",
+      "get_product",
+      "compare_products",
+      "check_store_stock",
+      "add_to_cart",
+      "view_cart",
+      "start_checkout"
+    ],
+    "doNotFit": [
+      "book_stay",
+      "cancel_booking",
+      "subscribe_newsletter",
+      "contact_us"
+    ]
+  },
+  "traps": [
+    {
+      "looksLike": "subscribe_and_save",
+      "on": "Product cards and pages: 'Members $\u2026' price",
+      "why": "A member price, with no repeat delivery or sign-up."
+    },
+    {
+      "looksLike": "contact_us",
+      "on": "Checkout: 'Name for pickup' field",
+      "why": "Part of checkout; there is no message to the business."
+    }
+  ],
+  "versions": {
+    "with": {
+      "path": "outdoor-store/with/",
+      "exposedTools": [
+        "search_products",
+        "get_product",
+        "compare_products",
+        "check_store_stock",
+        "add_to_cart",
+        "view_cart",
+        "start_checkout"
+      ]
+    },
+    "without": {
+      "path": "outdoor-store/without/",
+      "exposedTools": []
+    }
+  }
+}

@@ -2,7 +2,7 @@ name: Validate definitions
 
 on:
   pull_request:
-    paths: ["definitions/**", ".github/workflows/validate.yml"]
+    paths: ["definitions/**", "examples/**", "scripts/**", ".github/workflows/validate.yml"]
   workflow_dispatch:
 
 permissions:
@@ -26,3 +26,9 @@ jobs:
           npx -y -p ajv-cli@5 -p ajv-formats@3 ajv validate --spec=draft2020 -c ajv-formats \
             -s definitions/_schema/task.schema.json \
             -d "definitions/tasks/*.json"
+      - name: Validate expected-result files
+        run: |
+          npx -y -p ajv-cli@5 -p ajv-formats@3 ajv validate --spec=draft2020 -c ajv-formats \
+            -s definitions/_schema/expected.schema.json \
+            -d "examples/*/expected.json"
+          node scripts/check-expected.mjs
