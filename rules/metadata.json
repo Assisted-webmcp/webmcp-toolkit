@@ -130,5 +130,11 @@
     "area": "tools",
     "scan": "partial",
     "scanNote": "Input date formats are visible; returned dates are not."
+  },
+  "REQ-23": {
+    "severity": "medium",
+    "area": "tools",
+    "scan": "partial",
+    "scanNote": "Required inputs and wording that tells the agent to ask are visible; whether the agent asked, or a default is applied silently, is not."
   }
 }

@@ -176,12 +176,20 @@
       "area": "tools",
       "scan": "partial",
       "scanNote": "Input date formats are visible; returned dates are not."
+    },
+    {
+      "id": "REQ-23",
+      "title": "Ask, don't guess",
+      "severity": "medium",
+      "area": "tools",
+      "scan": "partial",
+      "scanNote": "Required inputs and wording that tells the agent to ask are visible; whether the agent asked, or a default is applied silently, is not."
     }
   ],
   "tasks": [
     {
       "id": "add_to_cart",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "risk": "reversible"
     },
     {
@@ -236,7 +244,7 @@
     },
     {
       "id": "order_food",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "risk": "reversible"
     },
     {
@@ -314,7 +322,7 @@
     {
       "platform": "woocommerce",
       "id": "add_to_cart",
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "platform": "woocommerce",

@@ -21,12 +21,14 @@
     const item = find(id);
     if (item.sold_out) throw new Error(`${item.name} is sold out today`);
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QTY) throw new Error(`Quantity must be 1 to ${MAX_QTY}`);
-    const pick = (value, allowed, label) => {
+    const pick = (value, allowed, label, describe = (x) => x) => {
       if (!allowed) { if (value) throw new Error(`${item.name} has no ${label} choice`); return undefined; }
       if (value && !allowed.includes(value)) throw new Error(`${label} must be one of: ${allowed.join(", ")}`);
-      return value || allowed[0];
+      // REQ-23: never pick for the person. Name the options so the agent can ask.
+      if (!value) throw new Error(`Which ${label} for ${item.name}? Ask the person: ${allowed.map(describe).join(", ")}`);
+      return value;
     };
-    const s = pick(size, item.sizes && item.sizes.map((x) => x.id), "size");
+    const s = pick(size, item.sizes && item.sizes.map((x) => x.id), "size", (id) => `${id} (${money(item.price + item.sizes.find((x) => x.id === id).add)})`);
     const b = pick(bread, item.breads, "bread");
     for (const a of addons) if (!(item.addons || []).includes(a)) throw new Error(`${item.name} add-ons: ${(item.addons || []).join(", ") || "none"}`);
     const extra = (s ? item.sizes.find((x) => x.id === s).add : 0) + addons.reduce((n, a) => n + state.data.addons.find((x) => x.id === a).add, 0);

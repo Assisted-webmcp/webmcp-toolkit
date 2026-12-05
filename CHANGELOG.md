@@ -11,6 +11,8 @@ The standard is the rules, definitions and schemas in this repo, released togeth
 
 | Change | What | Score impact |
 | --- | --- | --- |
+| added | REQ-23, ask don't guess | may lower scores |
+| changed | `add_to_cart` definition 0.3.0; `add_to_cart` and `order_food` tasks 0.2.0 follow REQ-23 | may lower scores |
 | added | `browse_menu` task | may lower scores |
 | added | Traps `catering_form_not_contact`, `gift_wording_not_gift_card` | none |
 | added | Restaurant ordering example with `expected.json` | none |

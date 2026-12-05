@@ -1,6 +1,6 @@
 # WebMCP rules for site owners
 
-Version 0.2 · Targets WebMCP draft of 23 November 2026
+Version 0.3 · Targets WebMCP draft of 23 November 2026
 
 These rules keep AI agents useful on your site without letting them do things your customers didn't intend. Every tool definition in this repo declares which rules it follows. The scanner checks sites against them.
 
@@ -59,6 +59,8 @@ Newsletter sign-up and rescheduling a booking are `consequential`: they send or 
 **REQ-21. Follow the site's own fields.** Take input names, fixed choices and required inputs from the site's real form. Don't invent options.
 
 **REQ-22. ISO 8601 dates.** Dates are `YYYY-MM-DD`; add a time and offset when the time matters.
+
+**REQ-23. Ask, don't guess.** When a required choice is missing, or several items fit and nothing the person said decides between them, the agent asks the person. The site returns the options and never silently picks a required one, and the page shows what was chosen.
 
 ## 5. Keep it working
 

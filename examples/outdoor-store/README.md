@@ -50,7 +50,7 @@ Tool results give money as integer cents with `"currency": "USD"` (`34900` is $3
 | `get_product` | read-only | `id` | Full details for one product, and opens its page |
 | `compare_products` | read-only | `ids` (2 to 4) | Side-by-side summary |
 | `check_store_stock` | read-only | `id` (`location` optional) | Stock by size at each pickup store, and when it's ready. Not for searching. |
-| `add_to_cart` | reversible: runs, shown on page | `id`, `size` (`qty` 1 to 3) | Adds to the cart. Size must be one the product has. |
+| `add_to_cart` | reversible: runs, shown on page | `id` (`size`, `qty` 1 to 3) | Adds to the cart. If the product has several sizes and none is given, returns them so the agent can ask (REQ-23). |
 | `view_cart` | read-only | none | Cart lines, subtotal and pickup store |
 | `start_checkout` | consequential: shopper must approve | none | Asks the shopper on the page, then opens checkout. Never pays or places the order. |
 

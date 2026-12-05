@@ -60,7 +60,7 @@ Tool results give money as integer cents with `"currency": "USD"` (`850` is $8.5
 | `get_menu_item` | read-only | `id` | Details, sizes, breads and add-ons, and opens the item |
 | `find_locations` | read-only | none (`near` optional) | Addresses, hours, pickup and delivery. Matches text, no distances |
 | `set_order_type` | reversible: runs, shown on page | `order_type` (`location_id` optional) | Pickup or delivery, and location |
-| `add_to_order` | reversible | `id` | Adds an item with `quantity` (1 to 10), `size`, `bread`, `addons` |
+| `add_to_order` | reversible | `id` | Adds an item with `quantity` (1 to 10), `size`, `bread`, `addons`. A missing size or bread is returned as a question (REQ-23) |
 | `view_order` | read-only | none | Lines, subtotal, order type and location |
 | `get_order_status` | read-only, own orders only | `order_number`, `email` | Status and items. No names or addresses |
 | `reorder` | reversible, own orders only | `order_number`, `email` | Adds a past order's items |
@@ -94,7 +94,8 @@ Inputs that should return a short error:
 | Tool | Input | Error |
 | --- | --- | --- |
 | `add_to_order` | `{"id": "soup-chowder"}` | `Smoked Corn Chowder is sold out today` |
-| `add_to_order` | `{"id": "soup-lentil", "bread": "rye"}` | `Lemony Red Lentil Soup has no bread choice` |
+| `add_to_order` | `{"id": "soup-lentil", "size": "cup", "bread": "rye"}` | `Lemony Red Lentil Soup has no bread choice` |
+| `add_to_order` | `{"id": "soup-lentil", "quantity": 2}` | `Which size for Lemony Red Lentil Soup? Ask the person: cup ($5.75), bowl ($8.25)` |
 | `set_order_type` | `{"order_type": "delivery", "location_id": "hillside"}` | `Hillside does not offer delivery` |
 | `get_order_status` | wrong email | `No order matches that number and email` |
 | `start_checkout` | `{}` with an empty order | `The order is empty` |

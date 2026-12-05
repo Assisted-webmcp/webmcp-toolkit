@@ -35,7 +35,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "search_stays",
       risk: "read-only",
-      description: "Find or browse the site's cabins, cottages, hotels and B&Bs, e.g. 'find a pet-friendly cabin on the coast for next weekend'. Start here: other tools need a stay id from this. You can pass plain English in query ('hot tub near tahoe for 4 people dec 12-14 under $300 a night') and it is turned into filters, or set the filters directly: destination, type, guests, price per night, dates, pets, free cancellation and amenities. When dates are given, only stays free on every night are returned, with the total price. Returns up to 8 matches and the filters it applied. Also updates the page to show the same results.",
+      description: "Find or browse the site's cabins, cottages, hotels and B&Bs, e.g. 'find a pet-friendly cabin on the coast for next weekend'. Start here: other tools need a stay id from this. You can pass plain English in query ('hot tub near tahoe for 4 people dec 12-14 under $300 a night') and it is turned into filters, or set the filters directly: destination, type, guests, price per night, dates, pets, free cancellation and amenities. When dates are given, only stays free on every night are returned, with the total price. Returns up to 8 matches and the filters it applied. Also updates the page to show the same results. If more than one fits and nothing the person said decides between them, ask which one; don't choose for them.",
       inputSchema: {
         type: "object",
         properties: {
@@ -117,7 +117,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "hold_room",
       risk: "reversible",
-      description: "Hold a stay for given dates and guests in the traveler's trip. Only when the traveler asks to hold, save or book something, never to find stays or check dates. Needs an id from search_stays and dates that check_availability showed as free. A hold is not a booking: nothing is charged, the traveler sees it in their trip and can remove it.",
+      description: "Hold a stay for given dates and guests in the traveler's trip. Only when the traveler asks to hold, save or book something, never to find stays or check dates. Needs an id from search_stays and dates that check_availability showed as free. A hold is not a booking: nothing is charged, the traveler sees it in their trip and can remove it. If more than one fits and nothing the person said decides between them, ask which one; don't choose for them.",
       inputSchema: {
         type: "object",
         properties: { id: { type: "string" }, check_in: dateProp("Check-in date"), check_out: dateProp("Check-out date"), guests: { type: "integer", minimum: 1, maximum: 8 } },
@@ -142,7 +142,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
       },
       execute: () => {
         store.go("#/checkout");
-        return { status: "at_checkout", message: "Checkout is open. The traveler will enter their details and book themselves." };
+        return { status: "at_checkout", message: "Checkout is open. The traveler will enter their details and book themselves. Nothing is booked and no confirmation has been sent." };
       },
     },
     {

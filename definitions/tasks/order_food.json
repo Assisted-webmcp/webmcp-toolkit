@@ -1,7 +1,7 @@
 {
   "$schema": "../_schema/task.schema.json",
   "id": "order_food",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "label": "Build a food order",
   "description": "Add menu items to an order, without paying.",
   "industries": [
@@ -22,7 +22,7 @@
   "evidence": "Menu items have a control that adds them to an order.",
   "tool": {
     "name": "order_food",
-    "description": "Add menu items to the person's order. It never pays or places the order: the person checks out themselves. Returns the order summary.",
+    "description": "Add menu items to the person's order. It never pays or places the order: the person checks out themselves. Returns the order summary. If a required choice such as size is missing, or several items fit, ask the person.",
     "inputSchema": {
       "type": "object",
       "additionalProperties": false,
@@ -65,6 +65,7 @@
     "REQ-18",
     "REQ-19",
     "REQ-20",
-    "REQ-21"
+    "REQ-21",
+    "REQ-23"
   ]
 }
