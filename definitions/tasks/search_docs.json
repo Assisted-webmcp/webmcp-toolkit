@@ -1,0 +1,51 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "search_docs",
+  "version": "0.1.0",
+  "label": "Search the help docs",
+  "description": "Find help articles about a product.",
+  "industries": [
+    "saas"
+  ],
+  "risk": "read-only",
+  "signals": {
+    "positive": [
+      "A help centre or documentation section with articles or search"
+    ],
+    "negative": [
+      "Blog or news posts",
+      "Store product search",
+      "Site navigation",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "Help articles or documentation pages exist.",
+  "tool": {
+    "name": "search_docs",
+    "description": "Search the product's help articles by keywords. Use it when the person asks how to do something. Returns matching titles and links.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "query"
+      ],
+      "properties": {
+        "query": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Keywords"
+        }
+      }
+    },
+    "returns": "matching articles with title and link"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-8",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-21"
+  ]
+}

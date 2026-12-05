@@ -31,8 +31,10 @@
     "request_demo",
     "request_quote",
     "reschedule_booking",
+    "search_docs",
     "search_products",
     "search_stays",
+    "start_trial",
     "subscribe_and_save",
     "switch_region_or_currency",
     "take_quiz"

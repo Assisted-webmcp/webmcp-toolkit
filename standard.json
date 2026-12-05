@@ -288,6 +288,11 @@
       "risk": "consequential"
     },
     {
+      "id": "search_docs",
+      "version": "0.1.0",
+      "risk": "read-only"
+    },
+    {
       "id": "search_products",
       "version": "0.1.0",
       "risk": "read-only"
@@ -304,6 +309,11 @@
     },
     {
       "id": "start_checkout",
+      "version": "0.1.0",
+      "risk": "consequential"
+    },
+    {
+      "id": "start_trial",
       "version": "0.1.0",
       "risk": "consequential"
     },
@@ -485,6 +495,21 @@
       "id": "delivery_app_mention_not_ordering",
       "looksLike": "order_food",
       "why": "Mentioning delivery apps, with no ordering on the site, is not food ordering."
+    },
+    {
+      "id": "product_copy_not_booking",
+      "looksLike": "book_appointment",
+      "why": "Marketing text about a scheduling product is not a booking with this business."
+    },
+    {
+      "id": "plan_renewal_not_subscribe_and_save",
+      "looksLike": "subscribe_and_save",
+      "why": "A software plan that renews is not repeat delivery of goods."
+    },
+    {
+      "id": "signin_not_contact",
+      "looksLike": "contact_us",
+      "why": "A sign-in form is not a way to send a message."
     }
   ],
   "schemas": {
