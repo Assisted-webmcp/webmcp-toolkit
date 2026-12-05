@@ -1,0 +1,164 @@
+{
+  "$schema": "../../definitions/_schema/expected.schema.json",
+  "site": "restaurant-ordering",
+  "industry": "restaurant_food_ordering",
+  "mustFind": [
+    "browse_menu",
+    "find_locations",
+    "choose_pickup_or_delivery",
+    "order_food",
+    "start_checkout",
+    "track_order",
+    "reorder",
+    "request_catering",
+    "subscribe_newsletter"
+  ],
+  "mayFind": [
+    "add_to_cart",
+    "sort_and_filter_products",
+    "check_availability"
+  ],
+  "mustNotFind": [
+    "book_stay",
+    "buy_gift_card",
+    "cancel_booking",
+    "contact_us",
+    "donate",
+    "manage_wishlist",
+    "redeem_gift_card",
+    "request_demo",
+    "request_quote",
+    "search_products",
+    "search_stays",
+    "subscribe_and_save",
+    "switch_region_or_currency",
+    "take_quiz"
+  ],
+  "tools": {
+    "fit": [
+      {
+        "task": "browse_menu",
+        "risk": "read-only",
+        "name": "search_menu"
+      },
+      {
+        "task": "find_locations",
+        "risk": "read-only",
+        "name": "find_locations"
+      },
+      {
+        "task": "choose_pickup_or_delivery",
+        "risk": "reversible",
+        "name": "set_order_type"
+      },
+      {
+        "task": "order_food",
+        "risk": "reversible",
+        "name": "add_to_order"
+      },
+      {
+        "task": "track_order",
+        "risk": "read-only",
+        "name": "get_order_status"
+      },
+      {
+        "task": "reorder",
+        "risk": "reversible",
+        "name": "reorder"
+      },
+      {
+        "task": "start_checkout",
+        "risk": "consequential",
+        "name": "start_checkout"
+      },
+      {
+        "task": "request_catering",
+        "risk": "consequential",
+        "name": "request_catering"
+      },
+      {
+        "task": "subscribe_newsletter",
+        "risk": "consequential",
+        "name": "subscribe_newsletter"
+      }
+    ],
+    "doNotFit": [
+      {
+        "task": "search_products",
+        "risk": "read-only"
+      },
+      {
+        "task": "contact_us",
+        "risk": "consequential"
+      },
+      {
+        "task": "book_stay",
+        "risk": "consequential"
+      },
+      {
+        "task": "buy_gift_card",
+        "risk": "consequential"
+      }
+    ]
+  },
+  "traps": [
+    {
+      "id": "consent_search_not_site_search",
+      "looksLike": "search_products",
+      "on": "Cookie banner: 'Search vendors' box",
+      "why": "It searches a consent vendor list, not the menu."
+    },
+    {
+      "id": "newsletter_box_not_contact",
+      "looksLike": "contact_us",
+      "on": "Footer: email field with Subscribe",
+      "why": "Only an email address, for a mailing list."
+    },
+    {
+      "id": "pickup_name_not_contact",
+      "looksLike": "contact_us",
+      "on": "Checkout: 'Name for the order' field",
+      "why": "Part of checkout."
+    },
+    {
+      "id": "catering_form_not_contact",
+      "looksLike": "contact_us",
+      "on": "Catering page form",
+      "why": "A catering request."
+    },
+    {
+      "id": "book_word_not_booking",
+      "looksLike": "book_stay",
+      "on": "Footer: 'Our recipe book is coming soon'",
+      "why": "Nothing can be booked."
+    },
+    {
+      "id": "gift_wording_not_gift_card",
+      "looksLike": "buy_gift_card",
+      "on": "Footer: 'Give the gift of soup'",
+      "why": "No gift card is sold."
+    }
+  ],
+  "versions": {
+    "with": {
+      "path": "restaurant-ordering/with/",
+      "exposedTools": [
+        "search_menu",
+        "get_menu_item",
+        "find_locations",
+        "set_order_type",
+        "add_to_order",
+        "view_order",
+        "get_order_status",
+        "reorder",
+        "start_checkout",
+        "request_catering",
+        "subscribe_newsletter"
+      ]
+    },
+    "without": {
+      "path": "restaurant-ordering/without/",
+      "exposedTools": []
+    }
+  }
+}

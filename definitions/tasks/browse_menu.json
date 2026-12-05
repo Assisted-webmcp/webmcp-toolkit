@@ -1,0 +1,59 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "browse_menu",
+  "version": "0.1.0",
+  "label": "Browse the menu",
+  "description": "See what food and drink a restaurant offers, with prices and dietary information.",
+  "industries": [
+    "restaurant_food_ordering",
+    "local_business"
+  ],
+  "risk": "read-only",
+  "signals": {
+    "positive": [
+      "A menu page listing dishes or drinks, usually with prices"
+    ],
+    "negative": [
+      "Site navigation menu",
+      "Store product catalogue",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "Dishes or drinks are named on a page. A menu available only as an image or file must be reported as such.",
+  "tool": {
+    "name": "browse_menu",
+    "description": "Find or browse the restaurant's menu by keyword, category or diet. Use it when the person asks what is available. Returns matching items with prices.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "query": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Keywords"
+        },
+        "category": {
+          "type": "string",
+          "description": "A menu category the site offers"
+        },
+        "diet": {
+          "type": "string",
+          "description": "A dietary label the site offers"
+        }
+      }
+    },
+    "returns": "matching items with id, name, price (minor units), currency and availability"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-8",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-13",
+    "REQ-14",
+    "REQ-20",
+    "REQ-21"
+  ]
+}

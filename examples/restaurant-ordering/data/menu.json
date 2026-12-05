@@ -1,0 +1,460 @@
+{
+ "store": {
+  "name": "Copper Ladle Kitchen",
+  "note": "A fictional restaurant. Nothing is cooked, charged or delivered."
+ },
+ "categories": [
+  {
+   "id": "soups",
+   "name": "Soups"
+  },
+  {
+   "id": "sandwiches",
+   "name": "Sandwiches"
+  },
+  {
+   "id": "salads",
+   "name": "Salads"
+  },
+  {
+   "id": "drinks",
+   "name": "Drinks"
+  },
+  {
+   "id": "sweets",
+   "name": "Sweets"
+  }
+ ],
+ "breads": [
+  "sourdough",
+  "rye",
+  "gluten-free"
+ ],
+ "addons": [
+  {
+   "id": "avocado",
+   "name": "Avocado",
+   "add": 1.75
+  },
+  {
+   "id": "cheddar",
+   "name": "Cheddar",
+   "add": 1.25
+  },
+  {
+   "id": "extra-bread",
+   "name": "Side of bread",
+   "add": 1.5
+  }
+ ],
+ "items": [
+  {
+   "id": "soup-tomato-basil",
+   "name": "Tomato Basil Soup",
+   "category": "soups",
+   "price": 5.5,
+   "tags": [
+    "vegetarian",
+    "gluten-free"
+   ],
+   "description": "Roasted tomatoes, basil and a little cream.",
+   "sold_out": false,
+   "sizes": [
+    {
+     "id": "cup",
+     "name": "Cup",
+     "add": 0
+    },
+    {
+     "id": "bowl",
+     "name": "Bowl",
+     "add": 2.5
+    }
+   ],
+   "addons": [
+    "cheddar",
+    "extra-bread"
+   ]
+  },
+  {
+   "id": "soup-lentil",
+   "name": "Lemony Red Lentil Soup",
+   "category": "soups",
+   "price": 5.75,
+   "tags": [
+    "vegetarian",
+    "vegan",
+    "gluten-free"
+   ],
+   "description": "Red lentils, cumin and lemon.",
+   "sold_out": false,
+   "sizes": [
+    {
+     "id": "cup",
+     "name": "Cup",
+     "add": 0
+    },
+    {
+     "id": "bowl",
+     "name": "Bowl",
+     "add": 2.5
+    }
+   ],
+   "addons": [
+    "cheddar",
+    "extra-bread"
+   ]
+  },
+  {
+   "id": "soup-mushroom",
+   "name": "Wild Mushroom Barley",
+   "category": "soups",
+   "price": 6.25,
+   "tags": [
+    "vegetarian",
+    "vegan"
+   ],
+   "description": "Mushrooms, pearl barley and thyme.",
+   "sold_out": false,
+   "sizes": [
+    {
+     "id": "cup",
+     "name": "Cup",
+     "add": 0
+    },
+    {
+     "id": "bowl",
+     "name": "Bowl",
+     "add": 2.5
+    }
+   ],
+   "addons": [
+    "cheddar",
+    "extra-bread"
+   ]
+  },
+  {
+   "id": "soup-chicken",
+   "name": "Chicken and Rice Soup",
+   "category": "soups",
+   "price": 6.5,
+   "tags": [
+    "gluten-free"
+   ],
+   "description": "Slow-cooked chicken, rice and dill.",
+   "sold_out": false,
+   "sizes": [
+    {
+     "id": "cup",
+     "name": "Cup",
+     "add": 0
+    },
+    {
+     "id": "bowl",
+     "name": "Bowl",
+     "add": 2.5
+    }
+   ],
+   "addons": [
+    "cheddar",
+    "extra-bread"
+   ]
+  },
+  {
+   "id": "soup-chowder",
+   "name": "Smoked Corn Chowder",
+   "category": "soups",
+   "price": 6.25,
+   "tags": [
+    "vegetarian"
+   ],
+   "description": "Sweet corn, potato and smoked paprika.",
+   "sold_out": true,
+   "sizes": [
+    {
+     "id": "cup",
+     "name": "Cup",
+     "add": 0
+    },
+    {
+     "id": "bowl",
+     "name": "Bowl",
+     "add": 2.5
+    }
+   ],
+   "addons": [
+    "cheddar",
+    "extra-bread"
+   ]
+  },
+  {
+   "id": "soup-chili",
+   "name": "Beef and Bean Chili",
+   "category": "soups",
+   "price": 7,
+   "tags": [
+    "gluten-free"
+   ],
+   "description": "Mild chili with three beans.",
+   "sold_out": false,
+   "sizes": [
+    {
+     "id": "cup",
+     "name": "Cup",
+     "add": 0
+    },
+    {
+     "id": "bowl",
+     "name": "Bowl",
+     "add": 2.5
+    }
+   ],
+   "addons": [
+    "cheddar",
+    "extra-bread"
+   ]
+  },
+  {
+   "id": "sand-grilled-cheese",
+   "name": "Three Cheese Toastie",
+   "category": "sandwiches",
+   "price": 8.5,
+   "tags": [
+    "vegetarian"
+   ],
+   "description": "Cheddar, gruyere and mozzarella.",
+   "sold_out": false,
+   "breads": [
+    "sourdough",
+    "rye",
+    "gluten-free"
+   ],
+   "addons": [
+    "avocado",
+    "cheddar"
+   ]
+  },
+  {
+   "id": "sand-caprese",
+   "name": "Caprese on Toast",
+   "category": "sandwiches",
+   "price": 9,
+   "tags": [
+    "vegetarian"
+   ],
+   "description": "Mozzarella, tomato and pesto.",
+   "sold_out": false,
+   "breads": [
+    "sourdough",
+    "rye",
+    "gluten-free"
+   ],
+   "addons": [
+    "avocado",
+    "cheddar"
+   ]
+  },
+  {
+   "id": "sand-hummus",
+   "name": "Hummus and Roast Veg",
+   "category": "sandwiches",
+   "price": 8.75,
+   "tags": [
+    "vegetarian",
+    "vegan"
+   ],
+   "description": "Hummus, peppers, zucchini and greens.",
+   "sold_out": false,
+   "breads": [
+    "sourdough",
+    "rye",
+    "gluten-free"
+   ],
+   "addons": [
+    "avocado",
+    "cheddar"
+   ]
+  },
+  {
+   "id": "sand-turkey",
+   "name": "Turkey Cranberry",
+   "category": "sandwiches",
+   "price": 10.25,
+   "tags": [],
+   "description": "Roast turkey, cranberry and greens.",
+   "sold_out": false,
+   "breads": [
+    "sourdough",
+    "rye",
+    "gluten-free"
+   ],
+   "addons": [
+    "avocado",
+    "cheddar"
+   ]
+  },
+  {
+   "id": "sand-pastrami",
+   "name": "Pastrami Melt",
+   "category": "sandwiches",
+   "price": 11.5,
+   "tags": [],
+   "description": "Pastrami, swiss and mustard.",
+   "sold_out": false,
+   "breads": [
+    "sourdough",
+    "rye",
+    "gluten-free"
+   ],
+   "addons": [
+    "avocado",
+    "cheddar"
+   ]
+  },
+  {
+   "id": "sand-tuna",
+   "name": "Lemon Tuna Salad",
+   "category": "sandwiches",
+   "price": 9.75,
+   "tags": [],
+   "description": "Tuna, celery and lemon mayo.",
+   "sold_out": false,
+   "breads": [
+    "sourdough",
+    "rye",
+    "gluten-free"
+   ],
+   "addons": [
+    "avocado",
+    "cheddar"
+   ]
+  },
+  {
+   "id": "salad-greens",
+   "name": "Little Green Salad",
+   "category": "salads",
+   "price": 5,
+   "tags": [
+    "vegetarian",
+    "vegan",
+    "gluten-free"
+   ],
+   "description": "Leaves, cucumber and herb dressing.",
+   "sold_out": false
+  },
+  {
+   "id": "salad-grain",
+   "name": "Harvest Grain Salad",
+   "category": "salads",
+   "price": 9.5,
+   "tags": [
+    "vegetarian"
+   ],
+   "description": "Farro, squash, feta and pumpkin seeds.",
+   "sold_out": false
+  },
+  {
+   "id": "salad-chicken",
+   "name": "Chicken Caesar",
+   "category": "salads",
+   "price": 10.5,
+   "tags": [],
+   "description": "Romaine, chicken, parmesan and croutons.",
+   "sold_out": false
+  },
+  {
+   "id": "drink-lemonade",
+   "name": "Ginger Lemonade",
+   "category": "drinks",
+   "price": 3.5,
+   "tags": [
+    "vegetarian",
+    "vegan",
+    "gluten-free"
+   ],
+   "description": "Made each morning.",
+   "sold_out": false
+  },
+  {
+   "id": "drink-tea",
+   "name": "Iced Black Tea",
+   "category": "drinks",
+   "price": 2.75,
+   "tags": [
+    "vegetarian",
+    "vegan",
+    "gluten-free"
+   ],
+   "description": "Unsweetened.",
+   "sold_out": false
+  },
+  {
+   "id": "drink-water",
+   "name": "Sparkling Water",
+   "category": "drinks",
+   "price": 2.25,
+   "tags": [
+    "vegetarian",
+    "vegan",
+    "gluten-free"
+   ],
+   "description": "A cold can.",
+   "sold_out": false
+  },
+  {
+   "id": "sweet-cookie",
+   "name": "Brown Butter Cookie",
+   "category": "sweets",
+   "price": 3,
+   "tags": [
+    "vegetarian"
+   ],
+   "description": "With sea salt.",
+   "sold_out": false
+  },
+  {
+   "id": "sweet-brownie",
+   "name": "Dark Chocolate Brownie",
+   "category": "sweets",
+   "price": 3.75,
+   "tags": [
+    "vegetarian",
+    "gluten-free"
+   ],
+   "description": "Dense and fudgy.",
+   "sold_out": false
+  }
+ ],
+ "locations": [
+  {
+   "id": "riverside",
+   "name": "Riverside",
+   "address": "12 Example Quay, Portland, OR",
+   "postal_code": "97201",
+   "hours": "Daily 11:00 to 21:00",
+   "pickup": true,
+   "delivery": true,
+   "pickup_wait": "ready in 20 minutes"
+  },
+  {
+   "id": "hillside",
+   "name": "Hillside",
+   "address": "480 Sample Avenue, Portland, OR",
+   "postal_code": "97210",
+   "hours": "Mon to Sat 11:00 to 20:00",
+   "pickup": true,
+   "delivery": false,
+   "pickup_wait": "ready in 20 minutes"
+  },
+  {
+   "id": "market",
+   "name": "Market Hall",
+   "address": "7 Placeholder Street, Vancouver, WA",
+   "postal_code": "98660",
+   "hours": "Mon to Fri 10:30 to 16:00",
+   "pickup": true,
+   "delivery": true,
+   "pickup_wait": "ready in 20 minutes"
+  }
+ ]
+}

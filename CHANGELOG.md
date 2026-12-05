@@ -7,6 +7,14 @@ The standard is the rules, definitions and schemas in this repo, released togeth
 - Tags are never moved or deleted.
 - Changes merged since the last release are listed under **Unreleased** until `VERSION` is raised.
 
+## Unreleased
+
+| Change | What | Score impact |
+| --- | --- | --- |
+| added | `browse_menu` task | may lower scores |
+| added | Traps `catering_form_not_contact`, `gift_wording_not_gift_card` | none |
+| added | Restaurant ordering example with `expected.json` | none |
+
 ## 0.3.0
 
 First bundled release. Score impact is compared with rules v0.1.
