@@ -4,7 +4,7 @@
   const ICONS = { soups: "🍲", sandwiches: "🥪", salads: "🥗", drinks: "🥤", sweets: "🍪" };
   const MAX_QTY = 10;
   const listeners = {};
-  const state = { data: null, filters: {}, type: "pickup", location: "riverside", lines: [], orders: [], catering: [], subscribers: [], cookiesOk: false, lookup: null };
+  const state = { data: null, contact: {}, filters: {}, type: "pickup", location: "riverside", lines: [], orders: [], catering: [], subscribers: [], cookiesOk: false, lookup: null };
 
   const emit = (evt, detail) => (listeners[evt] || []).forEach((fn) => fn(detail));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -114,6 +114,8 @@
       state.subscribers.push(email); emit("change");
       return { status: "sent" };
     },
+    // Contact details the person gave only fill in the checkout form. They still place the order.
+    prefill(contact) { state.contact = { ...contact }; },
     go(hash) { location.hash = hash; },
   };
   window.DemoStore = api;
@@ -160,11 +162,11 @@
     return `<div class="panel"><h2>Your order</h2>${choose}${o.lines.map((l, n) => `<div class="cart-row"><span>${esc(l.name)} × ${l.quantity}<br><span class="meta">${esc(lineText(l))}</span></span><span>${money(l.line_total)} <button class="btn secondary" data-rm="${n}" aria-label="Remove">✕</button></span></div>`).join("") || "<p>Your order is empty.</p>"}
       ${o.items ? `<p><strong>Subtotal ${money(o.subtotal)}</strong></p><a class="btn" href="#/checkout" style="text-decoration:none;display:inline-block">Go to checkout</a>` : ""}</div>`;
   }
-  const field = (id, label, type = "text") => `<div class="form-row"><label for="${id}">${label}</label><input id="${id}" type="${type}" autocomplete="off"></div>`;
+  const field = (id, label, type = "text", value = "") => `<div class="form-row"><label for="${id}">${label}</label><input id="${id}" type="${type}" value="${esc(value)}" autocomplete="off"></div>`;
   function checkoutView() {
     const o = api.order(); if (!o.items) return orderView();
     return `<div class="panel"><h2>Checkout</h2><p>${o.items} item(s) · ${money(o.subtotal)} · ${esc(o.order_type)} · ${esc(o.location)}</p><div class="notice">Demo checkout: no payment is taken and no food is made.</div>
-      ${field("cname", "Name for the order")}${field("cemail", "Email for your receipt", "email")}${o.order_type === "delivery" ? field("caddr", "Delivery address") : ""}
+      ${field("cname", "Name for the order", "text", state.contact.name || "")}${field("cemail", "Email for your receipt", "email", state.contact.email || "")}${o.order_type === "delivery" ? field("caddr", "Delivery address") : ""}
       <button class="btn" id="place">Place demo order</button> <span class="out" id="msg" role="status"></span></div>`;
   }
   function ordersView() {
