@@ -34,7 +34,7 @@ await guard.run("start_checkout");   // or call directly, e.g. from a demo conso
 | REQ-5 | A decline returns `{status: "declined", message: "...Do not retry..."}` and `execute` never runs |
 | REQ-6 | Every call adds an entry to `guard.log` and fires `guard.onLog(fn)`, so the page can show what the agent did |
 | REQ-10 | A description is required |
-| REQ-11 | The schema must set `additionalProperties: false`. Inputs are checked for type, enum, min/max, required and unknown fields |
+| REQ-11 | The schema must set `additionalProperties: false`. Inputs are checked for type, enum, min/max, text length, pattern, `email` and `date` formats, required and unknown fields |
 | REQ-12 | `maxCallsPerMinute` per session (default 30, `0` for no limit) |
 | REQ-14 | Errors are short and specific. Through the browser adapter they come back as `{error}` |
 | REQ-17 | Log entries hold tool, rule, approval and outcome. Inputs pass through your `redact(input, toolName)` first |
