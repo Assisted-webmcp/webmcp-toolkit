@@ -1,0 +1,22 @@
+# Changelog
+
+The standard is the rules, definitions and schemas in this repo, released together as `standard-vX.Y.Z`.
+
+- **MAJOR:** a rule removed, or changed so that sites that passed may now fail. **MINOR:** a new rule, task or industry. **PATCH:** wording only.
+- Before 1.0, a minor release may include breaking changes, marked `breaking: true`.
+- Tags are never moved or deleted.
+
+## 0.3.0
+
+First bundled release. Score impact is compared with rules v0.1.
+
+| Change | What | Score impact |
+| --- | --- | --- |
+| added | REQ-18 to REQ-22 | may lower scores |
+| changed | REQ-2: newsletter sign-up and rescheduling are consequential (`breaking: true`) | may lower scores |
+| changed | Definitions `search_products`, `get_product`, `view_cart`, `add_to_cart`, `get_order_status` 0.2.0: money in minor units (`breaking: true`) | may lower scores |
+| added | `personalData` flag on definitions | none |
+| added | 25 task definitions | may lower scores |
+| added | Industry ids and trap list | none |
+| added | `expected.json` for the outdoor store and travel demos | none |
+| added | `standard.json`, with severity, area and scan status for each rule | none |

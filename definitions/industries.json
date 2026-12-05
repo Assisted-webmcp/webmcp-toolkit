@@ -1,0 +1,50 @@
+[
+  {
+    "id": "online_store",
+    "label": "Online store"
+  },
+  {
+    "id": "restaurant_food_ordering",
+    "label": "Restaurant or food ordering"
+  },
+  {
+    "id": "local_business",
+    "label": "Local business"
+  },
+  {
+    "id": "saas",
+    "label": "Software as a service"
+  },
+  {
+    "id": "content_media",
+    "label": "Content and media"
+  },
+  {
+    "id": "lead_gen_services",
+    "label": "Lead-generation services"
+  },
+  {
+    "id": "marketplace",
+    "label": "Marketplace or directory"
+  },
+  {
+    "id": "travel_events",
+    "label": "Travel and events"
+  },
+  {
+    "id": "education",
+    "label": "Education"
+  },
+  {
+    "id": "nonprofit",
+    "label": "Nonprofit"
+  },
+  {
+    "id": "real_estate",
+    "label": "Real estate"
+  },
+  {
+    "id": "other",
+    "label": "Anything else"
+  }
+]

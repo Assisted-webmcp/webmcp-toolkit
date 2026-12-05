@@ -15,6 +15,10 @@ From [Assisted WebMCP](https://github.com/Assisted-webmcp).
 | [`rules/RULES.md`](rules/RULES.md) | 22 rules for safe, useful tools: read-only first, confirmation for risky actions, agents never pay, only the person's own data |
 | [`packages/guard/`](packages/guard/) | A small JavaScript wrapper that enforces the rules around each tool: risk levels, on-page confirmation, input checks, rate limits and a log. Not on npm yet. `guard-server` and `cli` are placeholders |
 
+## Releases
+
+The rules and definitions are released together, with a machine-readable [`standard.json`](standard.json). See [CHANGELOG.md](CHANGELOG.md).
+
 ## How it works
 
 1. A site registers tools: small functions with a name, a description and an input schema.
