@@ -54,6 +54,23 @@
         say("agent", r.status === "declined" ? "OK, I won't go to checkout." : "Checkout is open. Place the order yourself when you're ready. I can't pay for you.");
       },
     },
+    {
+      title: "Help me pick a light tent with the quiz and save it",
+      run: async () => {
+        await call("take_quiz", {});
+        const r = await call("take_quiz", { answers: ["tents", "low weight"] });
+        const pick = r.recommendations[0];
+        await call("manage_wishlist", { id: pick.id, action: "add" });
+        say("agent", `The quiz suggests ${pick.name} (${dollars(pick.price)}). I saved it to your wishlist.`);
+      },
+    },
+    {
+      title: "Get a $50 gift card for a friend",
+      run: async () => {
+        const r = await call("buy_gift_card", { amount: 5000, currency: "USD" });
+        say("agent", r.status === "declined" ? "OK, no gift card." : "The $50 gift card is chosen. Pay for it yourself; nothing has been charged.");
+      },
+    },
   ];
 
   async function runTask(i) {

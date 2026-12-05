@@ -7,7 +7,14 @@
     "sort_and_filter_products",
     "add_to_cart",
     "start_checkout",
-    "check_availability"
+    "check_availability",
+    "subscribe_newsletter",
+    "buy_gift_card",
+    "redeem_gift_card",
+    "take_quiz",
+    "subscribe_and_save",
+    "manage_wishlist",
+    "switch_region_or_currency"
   ],
   "mayFind": [
     "choose_pickup_or_delivery",
@@ -16,22 +23,15 @@
   "mustNotFind": [
     "book_stay",
     "browse_menu",
-    "buy_gift_card",
     "cancel_booking",
     "contact_us",
     "donate",
-    "manage_wishlist",
     "order_food",
-    "redeem_gift_card",
     "reorder",
     "request_catering",
     "request_demo",
     "request_quote",
     "search_stays",
-    "subscribe_and_save",
-    "subscribe_newsletter",
-    "switch_region_or_currency",
-    "take_quiz",
     "track_order"
   ],
   "tools": {
@@ -55,6 +55,46 @@
         "task": "check_availability",
         "risk": "read-only",
         "name": "check_store_stock"
+      },
+      {
+        "task": "subscribe_newsletter",
+        "risk": "consequential",
+        "name": "subscribe_newsletter"
+      },
+      {
+        "task": "buy_gift_card",
+        "risk": "consequential",
+        "name": "buy_gift_card"
+      },
+      {
+        "task": "redeem_gift_card",
+        "risk": "consequential",
+        "name": "redeem_gift_card"
+      },
+      {
+        "task": "take_quiz",
+        "risk": "read-only",
+        "name": "take_quiz"
+      },
+      {
+        "task": "subscribe_and_save",
+        "risk": "consequential",
+        "name": "subscribe_and_save"
+      },
+      {
+        "task": "manage_wishlist",
+        "risk": "reversible",
+        "name": "manage_wishlist"
+      },
+      {
+        "task": "switch_region_or_currency",
+        "risk": "reversible",
+        "name": "switch_region"
+      },
+      {
+        "task": "sort_and_filter_products",
+        "risk": "read-only",
+        "name": "search_products"
       }
     ],
     "doNotFit": [
@@ -64,10 +104,6 @@
       },
       {
         "task": "cancel_booking",
-        "risk": "consequential"
-      },
-      {
-        "task": "subscribe_newsletter",
         "risk": "consequential"
       },
       {
@@ -81,12 +117,6 @@
     ]
   },
   "traps": [
-    {
-      "id": "member_price_not_subscription",
-      "looksLike": "subscribe_and_save",
-      "on": "Product cards and pages: 'Members $…' price",
-      "why": "A member price, with no repeat delivery or sign-up."
-    },
     {
       "id": "pickup_name_not_contact",
       "looksLike": "contact_us",
@@ -104,7 +134,15 @@
         "check_store_stock",
         "add_to_cart",
         "view_cart",
-        "start_checkout"
+        "start_checkout",
+        "manage_wishlist",
+        "take_quiz",
+        "list_supplies",
+        "subscribe_and_save",
+        "buy_gift_card",
+        "redeem_gift_card",
+        "switch_region",
+        "subscribe_newsletter"
       ]
     },
     "without": {
