@@ -4,6 +4,7 @@
   const T = window.DemoTools, S = window.DemoStore;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const dollars = (cents) => "$" + (cents / 100).toFixed(cents % 100 ? 2 : 0); // tool results are in cents
   let tab = "tasks", busy = false, transcript = [];
 
   const btn = document.createElement("button");
@@ -32,7 +33,7 @@
         if (top.length > 1) await call("compare_products", { ids: top.map((p) => p.id) });
         const pick = top[0];
         const s = await call("check_store_stock", { id: pick.id, location: "seattle" });
-        say("agent", `${pick.name} (${(pick.weight_g / 1000).toFixed(2)} kg, $${pick.price_usd}) is in stock in Seattle: ${s.stores[0].pickup.toLowerCase()}.`);
+        say("agent", `${pick.name} (${(pick.weight_g / 1000).toFixed(2)} kg, ${dollars(pick.price)}) is in stock in Seattle: ${s.stores[0].pickup.toLowerCase()}.`);
       },
     },
     {

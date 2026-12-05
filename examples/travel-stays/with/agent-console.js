@@ -4,6 +4,7 @@
   const T = window.DemoTools, S = window.DemoStore;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const dollars = (cents) => "$" + (cents / 100).toFixed(cents % 100 ? 2 : 0); // tool results are in cents
   let tab = "tasks", busy = false, transcript = [];
 
   const btn = document.createElement("button");
@@ -41,7 +42,7 @@
         const r = await call("search_stays", { destination: "coast", type: "cabin", pet_friendly: true, guests: 2, max_price: 250, check_in: w.check_in, check_out: w.check_out, sort: "rating" });
         const top = r.results[0];
         const q = await call("check_availability", { id: top.id, check_in: w.check_in, check_out: w.check_out, guests: 2 });
-        say("agent", `${top.name} (★ ${top.rating}) is free ${S.fmt(w.check_in)} to ${S.fmt(w.check_out)}: $${q.total_usd} with fees and taxes. ${q.cancellation}`);
+        say("agent", `${top.name} (★ ${top.rating}) is free ${S.fmt(w.check_in)} to ${S.fmt(w.check_out)}: ${dollars(q.total)} with fees and taxes. ${q.cancellation}`);
       },
     },
     {
@@ -74,9 +75,9 @@
       run: async () => {
         const b = await call("get_booking_status", { code: "HP-48213", last_name: "Rivera" });
         if (b.status === "Cancelled") return say("agent", "That booking is already cancelled.");
-        say("agent", `Found ${b.stay}, ${S.fmt(b.check_in)} to ${S.fmt(b.check_out)}, $${b.total_usd}. Asking you to approve the cancellation.`);
+        say("agent", `Found ${b.stay}, ${S.fmt(b.check_in)} to ${S.fmt(b.check_out)}, ${dollars(b.total)}. Asking you to approve the cancellation.`);
         const r = await call("cancel_booking", { code: "HP-48213", last_name: "Rivera" });
-        say("agent", r.status === "declined" ? "OK, I won't cancel it. The booking stays as it is." : `Cancelled. Refund: $${r.refund_usd}. ${r.refund_note}`);
+        say("agent", r.status === "declined" ? "OK, I won't cancel it. The booking stays as it is." : `Cancelled. Refund: ${dollars(r.refund)}. ${r.refund_note}`);
       },
     },
   ];

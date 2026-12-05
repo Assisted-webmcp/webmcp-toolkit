@@ -106,7 +106,28 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     },
   ];
 
-  tools.forEach((t) => guard.registerGuardedTool(t));
+  // REQ-20: tool results carry money as integer minor units (cents) plus a currency code.
+  // The site itself works in dollars, so convert here, on the way out to the agent.
+  const MONEY_KEY = /_usd$|^(unit_price|line_total|subtotal)$/;
+  const toMinorUnits = (v) => {
+    if (Array.isArray(v)) return v.map(toMinorUnits);
+    if (!v || typeof v !== "object") return v;
+    const out = {};
+    let money = false;
+    for (const [k, x] of Object.entries(v)) {
+      if (MONEY_KEY.test(k) && typeof x === "number") { out[k.replace(/_usd$/, "")] = Math.round(x * 100); money = true; }
+      else out[k] = toMinorUnits(x);
+    }
+    if (money) out.currency = "USD";
+    return out;
+  };
+  const MONEY_NOTE = " Money in results is in cents with a currency code (34900 USD is $349.00).";
+
+  tools.forEach((t) => guard.registerGuardedTool({
+    ...t,
+    description: ["search_products", "get_product", "compare_products", "add_to_cart", "view_cart"].includes(t.name) ? t.description + MONEY_NOTE : t.description,
+    execute: async (input) => toMinorUnits(await t.execute(input)),
+  }));
 
   // ---------- Register with the browser if WebMCP is available ----------
   let registered = false;

@@ -52,6 +52,8 @@ The only expected console error is a 404 for `/favicon.ico`.
 
 ## Tools
 
+Tool results give money as integer cents with `"currency": "USD"` (`34900` is $349.00), following rule REQ-20. Price filters you pass in, and everything shown on the page, are in dollars.
+
 | Tool | Risk rule | Required input | What it does |
 | --- | --- | --- | --- |
 | `search_stays` | read-only: runs straight away | none | Finds stays by plain English or filters. With dates, returns only stays free on every night, with totals. Shows the results on the page. |
