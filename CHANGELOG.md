@@ -14,6 +14,8 @@ The standard is the rules, definitions and schemas in this repo, released togeth
 | added | REQ-23, ask don't guess | may lower scores |
 | changed | `add_to_cart` definition 0.3.0; `add_to_cart` and `order_food` tasks 0.2.0 follow REQ-23 | may lower scores |
 | changed | Outdoor store example gains store extras; its `expected.json` now requires them | may lower scores |
+| added | `book_appointment`, `reschedule_booking`, `get_pricing` tasks; `cancel_booking` 0.2.0 covers local businesses | may lower scores |
+| added | Hair salon example; traps `shop_shelf_not_store`, `phone_only_not_contact_form` | none |
 | added | `browse_menu` task | may lower scores |
 | added | Traps `catering_form_not_contact`, `gift_wording_not_gift_card` | none |
 | added | Restaurant ordering example with `expected.json` | none |

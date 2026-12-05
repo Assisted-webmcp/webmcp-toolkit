@@ -1,11 +1,12 @@
 {
   "$schema": "../_schema/task.schema.json",
   "id": "cancel_booking",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "label": "Cancel a booking",
   "description": "Cancel the person's own booking.",
   "industries": [
-    "travel_events"
+    "travel_events",
+    "local_business"
   ],
   "risk": "consequential",
   "personalData": true,

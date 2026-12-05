@@ -48,5 +48,15 @@
     "id": "gift_wording_not_gift_card",
     "looksLike": "buy_gift_card",
     "why": "Gift wording with no gift card to buy is not a gift card."
+  },
+  {
+    "id": "shop_shelf_not_store",
+    "looksLike": "add_to_cart",
+    "why": "Products listed with prices but sold only in person cannot be added to a cart."
+  },
+  {
+    "id": "phone_only_not_contact_form",
+    "looksLike": "contact_us",
+    "why": "A phone number alone is not a way to send a message from the page."
   }
 ]

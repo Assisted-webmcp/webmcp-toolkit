@@ -1,0 +1,13 @@
+{
+  "salon": { "name": "Juniper & Comb", "note": "A fictional salon. Nothing is booked or charged.", "address": "21 Example Lane, Portland, OR 97205", "phone": "(503) 555-0142", "hours": "Tuesday to Saturday, 10:00 to 18:00" },
+  "services": [
+    { "id": "cut-short", "name": "Short Cut", "minutes": 30, "price": 45 },
+    { "id": "cut-long", "name": "Long Cut and Finish", "minutes": 60, "price": 70 },
+    { "id": "colour-root", "name": "Root Colour", "minutes": 90, "price": 95 },
+    { "id": "colour-full", "name": "Full Colour", "minutes": 120, "price": 140 },
+    { "id": "blowdry", "name": "Wash and Blow-dry", "minutes": 45, "price": 40 },
+    { "id": "beard", "name": "Beard Trim", "minutes": 20, "price": 25 }
+  ],
+  "stylists": [ { "id": "ana", "name": "Ana" }, { "id": "ben", "name": "Ben" }, { "id": "mira", "name": "Mira" } ],
+  "shelf": [ { "name": "Sea Salt Spray", "price": 18 }, { "name": "Curl Cream", "price": 22 } ]
+}

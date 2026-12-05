@@ -15,12 +15,14 @@
     "track_order"
   ],
   "mustNotFind": [
+    "book_appointment",
     "browse_menu",
     "buy_gift_card",
     "choose_pickup_or_delivery",
     "contact_us",
     "donate",
     "find_locations",
+    "get_pricing",
     "manage_wishlist",
     "order_food",
     "redeem_gift_card",
@@ -28,6 +30,7 @@
     "request_catering",
     "request_demo",
     "request_quote",
+    "reschedule_booking",
     "search_products",
     "subscribe_and_save",
     "subscribe_newsletter",

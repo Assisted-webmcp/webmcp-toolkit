@@ -27,7 +27,7 @@ jobs:
       # The demos import the guard through a symlink. Pages can't publish symlinks, so swap in a real copy.
       - name: Copy guard into the demo
         run: |
-          for dir in examples/outdoor-store/with examples/travel-stays/with examples/restaurant-ordering/with; do
+          for dir in examples/outdoor-store/with examples/travel-stays/with examples/restaurant-ordering/with examples/hair-salon/with; do
             rm "$dir/guard"
             cp -r packages/guard/src "$dir/guard"
           done

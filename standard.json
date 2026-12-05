@@ -193,6 +193,11 @@
       "risk": "reversible"
     },
     {
+      "id": "book_appointment",
+      "version": "0.1.0",
+      "risk": "consequential"
+    },
+    {
       "id": "book_stay",
       "version": "0.1.0",
       "risk": "consequential"
@@ -209,7 +214,7 @@
     },
     {
       "id": "cancel_booking",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "risk": "consequential"
     },
     {
@@ -234,6 +239,11 @@
     },
     {
       "id": "find_locations",
+      "version": "0.1.0",
+      "risk": "read-only"
+    },
+    {
+      "id": "get_pricing",
       "version": "0.1.0",
       "risk": "read-only"
     },
@@ -269,6 +279,11 @@
     },
     {
       "id": "request_quote",
+      "version": "0.1.0",
+      "risk": "consequential"
+    },
+    {
+      "id": "reschedule_booking",
       "version": "0.1.0",
       "risk": "consequential"
     },
@@ -455,6 +470,16 @@
       "id": "gift_wording_not_gift_card",
       "looksLike": "buy_gift_card",
       "why": "Gift wording with no gift card to buy is not a gift card."
+    },
+    {
+      "id": "shop_shelf_not_store",
+      "looksLike": "add_to_cart",
+      "why": "Products listed with prices but sold only in person cannot be added to a cart."
+    },
+    {
+      "id": "phone_only_not_contact_form",
+      "looksLike": "contact_us",
+      "why": "A phone number alone is not a way to send a message from the page."
     }
   ],
   "schemas": {

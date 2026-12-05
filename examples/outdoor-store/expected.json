@@ -21,16 +21,19 @@
     "find_locations"
   ],
   "mustNotFind": [
+    "book_appointment",
     "book_stay",
     "browse_menu",
     "cancel_booking",
     "contact_us",
     "donate",
+    "get_pricing",
     "order_food",
     "reorder",
     "request_catering",
     "request_demo",
     "request_quote",
+    "reschedule_booking",
     "search_stays",
     "track_order"
   ],

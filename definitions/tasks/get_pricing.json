@@ -1,0 +1,55 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "get_pricing",
+  "version": "0.1.0",
+  "label": "Look up prices",
+  "description": "Find what a service or plan costs.",
+  "industries": [
+    "local_business",
+    "saas",
+    "lead_gen_services"
+  ],
+  "risk": "read-only",
+  "signals": {
+    "positive": [
+      "A price list or pricing page for services or plans"
+    ],
+    "negative": [
+      "Product prices in a store catalogue",
+      "Menu prices",
+      "'Contact us for a quote' with no prices",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "Prices for named services or plans are on a page.",
+  "tool": {
+    "name": "get_pricing",
+    "description": "List the services or plans with their prices. Use it when the person asks what something costs. Returns names and prices.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Keywords",
+          "maxLength": 100
+        }
+      }
+    },
+    "returns": "items with name, price (minor units) and currency"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-8",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-13",
+    "REQ-14",
+    "REQ-18",
+    "REQ-20",
+    "REQ-21",
+    "REQ-23"
+  ]
+}
