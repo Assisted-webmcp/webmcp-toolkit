@@ -32,8 +32,8 @@ Each demo has an `expected.json` saying what a scan of it should report, so a sc
 | --- | --- |
 | `industry` | The industry a scan should report |
 | `mustFind`, `mayFind`, `mustNotFind` | Task ids from [`definitions/tasks/`](../definitions/tasks/). Every task is in exactly one list; `mayFind` is neither rewarded nor penalized |
-| `tools.fit`, `tools.doNotFit` | Tool names that suit the site, and names that should not be suggested |
-| `traps` | Things that look like a task but aren't: what, where and why |
+| `tools.fit`, `tools.doNotFit` | Entries by task id and risk (with the demo's tool name where it has one) that suit the site, or should not be suggested. Tools with no matching task appear only in `versions` |
+| `traps` | Things that look like a task but aren't: what, where and why, each with an id from [`traps.json`](../definitions/traps.json) |
 | `versions` | The path of the `with` and `without` pages, and the tools each already exposes |
 
 The first three lists and the traps apply to both versions.

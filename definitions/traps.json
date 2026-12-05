@@ -1,0 +1,42 @@
+[
+  {
+    "id": "member_price_not_subscription",
+    "looksLike": "subscribe_and_save",
+    "why": "A member price with no repeat delivery or sign-up."
+  },
+  {
+    "id": "pickup_name_not_contact",
+    "looksLike": "contact_us",
+    "why": "A name field for collecting an order is part of checkout, not a message to the business."
+  },
+  {
+    "id": "booking_details_not_contact",
+    "looksLike": "contact_us",
+    "why": "Name and email fields for a booking are not a message to the business."
+  },
+  {
+    "id": "checkout_email_not_newsletter",
+    "looksLike": "subscribe_newsletter",
+    "why": "An email field inside checkout belongs to the order or booking."
+  },
+  {
+    "id": "destination_filter_not_locations",
+    "looksLike": "find_locations",
+    "why": "Regions used to filter listings are not branches with addresses."
+  },
+  {
+    "id": "consent_search_not_site_search",
+    "looksLike": "search_products",
+    "why": "A search box inside a cookie or consent banner is not site search."
+  },
+  {
+    "id": "newsletter_box_not_contact",
+    "looksLike": "contact_us",
+    "why": "A single email field with a subscribe control is not a contact form."
+  },
+  {
+    "id": "book_word_not_booking",
+    "looksLike": "book_stay",
+    "why": "The word 'book' in page text, with no date or booking control, is not a booking."
+  }
+]

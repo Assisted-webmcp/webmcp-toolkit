@@ -26,6 +26,7 @@
     "request_catering",
     "request_demo",
     "request_quote",
+    "search_stays",
     "subscribe_and_save",
     "subscribe_newsletter",
     "switch_region_or_currency",
@@ -34,28 +35,59 @@
   ],
   "tools": {
     "fit": [
-      "search_products",
-      "get_product",
-      "compare_products",
-      "check_store_stock",
-      "add_to_cart",
-      "view_cart",
-      "start_checkout"
+      {
+        "task": "search_products",
+        "risk": "read-only",
+        "name": "search_products"
+      },
+      {
+        "task": "add_to_cart",
+        "risk": "reversible",
+        "name": "add_to_cart"
+      },
+      {
+        "task": "start_checkout",
+        "risk": "consequential",
+        "name": "start_checkout"
+      },
+      {
+        "task": "check_availability",
+        "risk": "read-only",
+        "name": "check_store_stock"
+      }
     ],
     "doNotFit": [
-      "book_stay",
-      "cancel_booking",
-      "subscribe_newsletter",
-      "contact_us"
+      {
+        "task": "book_stay",
+        "risk": "consequential"
+      },
+      {
+        "task": "cancel_booking",
+        "risk": "consequential"
+      },
+      {
+        "task": "subscribe_newsletter",
+        "risk": "consequential"
+      },
+      {
+        "task": "contact_us",
+        "risk": "consequential"
+      },
+      {
+        "task": "search_stays",
+        "risk": "read-only"
+      }
     ]
   },
   "traps": [
     {
+      "id": "member_price_not_subscription",
       "looksLike": "subscribe_and_save",
-      "on": "Product cards and pages: 'Members $\u2026' price",
+      "on": "Product cards and pages: 'Members $…' price",
       "why": "A member price, with no repeat delivery or sign-up."
     },
     {
+      "id": "pickup_name_not_contact",
       "looksLike": "contact_us",
       "on": "Checkout: 'Name for pickup' field",
       "why": "Part of checkout; there is no message to the business."

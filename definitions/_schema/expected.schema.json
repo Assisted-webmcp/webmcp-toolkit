@@ -60,18 +60,54 @@
       "properties": {
         "fit": {
           "type": "array",
-          "uniqueItems": true,
           "items": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9_]*$"
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "task",
+              "risk"
+            ],
+            "properties": {
+              "task": {
+                "type": "string"
+              },
+              "risk": {
+                "enum": [
+                  "read-only",
+                  "reversible",
+                  "consequential"
+                ]
+              },
+              "name": {
+                "type": "string"
+              }
+            }
           }
         },
         "doNotFit": {
           "type": "array",
-          "uniqueItems": true,
           "items": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9_]*$"
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "task",
+              "risk"
+            ],
+            "properties": {
+              "task": {
+                "type": "string"
+              },
+              "risk": {
+                "enum": [
+                  "read-only",
+                  "reversible",
+                  "consequential"
+                ]
+              },
+              "name": {
+                "type": "string"
+              }
+            }
           }
         }
       }
@@ -82,11 +118,16 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
+          "id",
           "looksLike",
           "on",
           "why"
         ],
         "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
           "looksLike": {
             "type": "string",
             "minLength": 1

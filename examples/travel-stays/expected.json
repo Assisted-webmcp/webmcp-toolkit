@@ -3,6 +3,7 @@
   "site": "travel-stays",
   "industry": "travel_events",
   "mustFind": [
+    "search_stays",
     "check_availability",
     "book_stay",
     "start_checkout",
@@ -34,34 +35,71 @@
   ],
   "tools": {
     "fit": [
-      "search_stays",
-      "get_stay",
-      "compare_stays",
-      "check_availability",
-      "view_trip",
-      "hold_room",
-      "start_checkout",
-      "get_booking_status",
-      "cancel_booking"
+      {
+        "task": "search_stays",
+        "risk": "read-only",
+        "name": "search_stays"
+      },
+      {
+        "task": "check_availability",
+        "risk": "read-only",
+        "name": "check_availability"
+      },
+      {
+        "task": "add_to_cart",
+        "risk": "reversible",
+        "name": "hold_room"
+      },
+      {
+        "task": "start_checkout",
+        "risk": "consequential",
+        "name": "start_checkout"
+      },
+      {
+        "task": "cancel_booking",
+        "risk": "consequential",
+        "name": "cancel_booking"
+      },
+      {
+        "task": "track_order",
+        "risk": "read-only",
+        "name": "get_booking_status"
+      }
     ],
     "doNotFit": [
-      "subscribe_newsletter",
-      "contact_us",
-      "order_food"
+      {
+        "task": "subscribe_newsletter",
+        "risk": "consequential"
+      },
+      {
+        "task": "contact_us",
+        "risk": "consequential"
+      },
+      {
+        "task": "order_food",
+        "risk": "reversible"
+      },
+      {
+        "task": "search_products",
+        "risk": "read-only"
+      }
     ]
   },
   "traps": [
     {
+      "id": "booking_details_not_contact",
       "looksLike": "contact_us",
       "on": "Checkout: 'Full name' and 'Email' fields",
       "why": "Booking details, not a message to the business."
     },
     {
+      "id": "checkout_email_not_newsletter",
       "looksLike": "subscribe_newsletter",
       "on": "Checkout: 'Email' field",
       "why": "Belongs to the booking; there is no mailing list."
     },
     {
+      "id": "destination_filter_not_locations",
       "looksLike": "find_locations",
       "on": "Destination filter",
       "why": "Regions where stays are, not branches with addresses."
