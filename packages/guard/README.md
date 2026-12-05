@@ -21,7 +21,7 @@ guard.registerGuardedTool({
   execute: async () => ({ status: "at_checkout" }),
 });
 
-registerWithBrowser(guard);          // registers with navigator.modelContext if it exists
+await registerWithBrowser(guard);    // registers with document.modelContext if it exists; resolves to the accepted names
 await guard.run("start_checkout");   // or call directly, e.g. from a demo console
 ```
 

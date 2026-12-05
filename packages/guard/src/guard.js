@@ -21,11 +21,15 @@ export const RISKS = {
   consequential: "Consequential: shopper must confirm",
 };
 
+const CANCELLED = { status: "cancelled", message: "The call was cancelled. Nothing was done." };
+// The draft allows 1 to 128 ASCII letters, digits, "_", "-" and "."
+const NAME = /^[A-Za-z0-9_.-]{1,128}$/;
+
 const DECLINED = { status: "declined", message: "The shopper declined. Do not retry unless they ask." };
 
 /**
  * @param {object} [options]
- * @param {(msg:{title:string, body:string}) => Promise<boolean>} [options.confirmUI]  Your own prompt. Defaults to the on-page dialog in a browser.
+ * @param {(msg:{title:string, body:string}, opts:{signal?:AbortSignal}) => Promise<boolean>} [options.confirmUI]  Your own prompt. Defaults to the on-page dialog in a browser.
  * @param {number} [options.maxCallsPerMinute=30]  REQ-12. Use 0 for no limit.
  * @param {(input:any, tool:string) => any} [options.redact]  REQ-17. Remove personal data before inputs are logged.
  * @param {(tool:string, text:string) => object|undefined} [options.coerceInput]  Turn non-JSON text into an input object, e.g. plain text into {query}. Return undefined to reject.
@@ -44,6 +48,7 @@ export function createGuard(options = {}) {
   function registerGuardedTool(tool) {
     const problems = [];
     if (!tool || typeof tool.name !== "string" || !tool.name) problems.push("name is required");
+    else if (!NAME.test(tool.name)) problems.push("name must be 1 to 128 letters, digits, _, - or .");
     if (!tool || !RISKS[tool.risk]) problems.push(`risk must be one of: ${Object.keys(RISKS).join(", ")} (REQ-2)`);
     if (!tool || typeof tool.description !== "string" || !tool.description) problems.push("description is required (REQ-10)");
     if (!tool || typeof tool.execute !== "function") problems.push("execute must be a function");
@@ -61,7 +66,7 @@ export function createGuard(options = {}) {
    * @param {string} name
    * @param {any} input  An object, or JSON text.
    * @param {string} [source]  Shown in the log, e.g. "browser agent".
-   * @param {{requestUserInteraction?: Function}} [client]  The browser's per-call client, if it has one.
+   * @param {{signal?: AbortSignal, requestUserInteraction?: Function}} [client]  What the browser passes with a call.
    * @param {{shapeErrors?: boolean}} [opts]  With shapeErrors, errors come back as {error} instead of being thrown (for the browser).
    */
   async function run(name, input = {}, source = "unknown", client, opts = {}) {
@@ -103,18 +108,28 @@ export function createGuard(options = {}) {
     const problems = validate(tool.inputSchema, input);
     if (problems.length) return fail(problems.join("; "));
 
+    const signal = client?.signal;
+    const cancel = () => { entry.outcome = "cancelled"; entry.result = CANCELLED; notify(); return CANCELLED; };
+    if (signal?.aborted) return cancel();
+
     try {
       // REQ-3, REQ-5
       if (tool.risk === "consequential") {
         const msg = tool.confirmation({ input });
         entry.outcome = "waiting for shopper"; notify();
-        const ask = confirmUI ? () => confirmUI(msg) : null;
+        const ask = confirmUI ? () => confirmUI(msg, { signal }) : null;
         if (!ask) throw new Error("No confirmation prompt available. Pass confirmUI to createGuard().");
-        const ok = client && typeof client.requestUserInteraction === "function" ? await client.requestUserInteraction(ask) : await ask();
+        const answer = client && typeof client.requestUserInteraction === "function" ? client.requestUserInteraction(ask) : ask();
+        // Don't wait on a prompt for a call that has been cancelled.
+        let onAbort;
+        const aborted = signal ? new Promise((resolve) => { onAbort = () => resolve(false); signal.addEventListener("abort", onAbort); }) : null;
+        const ok = await (aborted ? Promise.race([answer, aborted]) : answer);
+        signal?.removeEventListener("abort", onAbort);
+        if (signal?.aborted) return cancel();
         entry.approval = ok ? "approved" : "declined"; notify();
         if (!ok) { entry.outcome = "declined"; entry.result = DECLINED; notify(); return DECLINED; }
       }
-      const result = await tool.execute(input);
+      const result = await tool.execute(input, { signal });
       entry.outcome = result && result.status === "declined" ? "declined" : "ok";
       entry.result = result; notify();
       return result;
