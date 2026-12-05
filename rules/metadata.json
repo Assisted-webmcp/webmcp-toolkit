@@ -15,7 +15,7 @@
     "severity": "high",
     "area": "safety",
     "scan": "partial",
-    "scanNote": "A description can say the person must confirm; the on-page prompt is not seen without running the tool."
+    "scanNote": "The consequentialHint annotation is visible, and a description can say the person must confirm. The on-page prompt, cancellation and server checks are not seen without running the tool."
   },
   "REQ-4": {
     "severity": "high",
@@ -135,12 +135,12 @@
     "severity": "medium",
     "area": "tools",
     "scan": "partial",
-    "scanNote": "Required inputs and wording that tells the agent to ask are visible; whether the agent asked, or a default is applied silently, is not."
+    "scanNote": "Visible for choice inputs (such as size, colour, date, time, location, guests, service): a JSON Schema default on one is a silent default, and for a required one the tool or input description should say to ask. Whether the agent asked is not visible."
   },
   "REQ-24": {
     "severity": "high",
     "area": "safety",
     "scan": "partial",
-    "scanNote": "The untrustedContentHint annotation and tool names that suggest other people's text are visible; what a tool actually returns is not."
+    "scanNote": "The untrustedContentHint annotation is visible. Read tools whose names mention reviews, comments, messages, listings, feedback, questions or posts likely return other people's text; this list is a hint, not complete. What a tool actually returns is not visible."
   }
 }

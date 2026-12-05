@@ -94,7 +94,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "check_availability",
       risk: "read-only",
-      description: "For one stay you already have the id of, check whether it is free on every night between check-in and check-out, and get the live total (nights, cleaning fee, taxes) and cancellation terms. Always use this before holding a room: prices and availability change with the dates. Not for searching: to find stays free on dates, use search_stays with check_in and check_out.",
+      description: "For one stay you already have the id of, check whether it is free on every night between check-in and check-out, and get the live total (nights, cleaning fee, taxes) and cancellation terms. Always use this before holding a room: prices and availability change with the dates. Not for searching: to find stays free on dates, use search_stays with check_in and check_out. Ask for the dates if the person didn't say.",
       inputSchema: {
         type: "object",
         properties: { id: { type: "string" }, check_in: dateProp("Check-in date"), check_out: dateProp("Check-out date"), guests: { type: "integer", minimum: 1, maximum: 8 } },

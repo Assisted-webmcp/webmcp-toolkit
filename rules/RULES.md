@@ -1,6 +1,6 @@
 # WebMCP rules for site owners
 
-Version 0.4 · Targets WebMCP draft of 4 December 2026
+Version 0.4 · Targets WebMCP draft of 4 December 2026. Annotations these rules rely on: `readOnlyHint`, `consequentialHint`, `untrustedContentHint`
 
 These rules keep AI agents useful on your site without letting them do things your customers didn't intend. Every tool definition in this repo declares which rules it follows. The scanner checks sites against them.
 

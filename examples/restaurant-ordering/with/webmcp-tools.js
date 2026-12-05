@@ -52,7 +52,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "set_order_type",
       risk: "reversible",
-      description: "Set the order to pickup or delivery at a location, when the person says. The delivery address is typed by the person at checkout, never given here. Shows the choice on the page.",
+      description: "Set the order to pickup or delivery at a location, when the person says. The delivery address is typed by the person at checkout, never given here. Shows the choice on the page. Ask pickup or delivery if the person didn't say.",
       inputSchema: object({ order_type: { type: "string", enum: ["pickup", "delivery"] }, location_id: { type: "string", enum: LOCATIONS } }, ["order_type"]),
       execute: ({ order_type, location_id }) => { const o = store.setOrderType(order_type, location_id); store.go("#/order"); return o; },
     },

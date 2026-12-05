@@ -34,7 +34,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "check_availability",
       risk: "read-only",
-      description: "Free start times for one service on one date, and which stylists are free at each. Books and holds nothing. Closed Sundays and Mondays.",
+      description: "Free start times for one service on one date, and which stylists are free at each. Books and holds nothing. Closed Sundays and Mondays. Ask which service and date if the person didn't say.",
       inputSchema: object({ service_id: service, date, stylist: { type: "string", enum: STYLISTS } }, ["service_id", "date"]),
       execute: ({ service_id, date, stylist }) => { const r = store.availability(service_id, date, stylist); store.show("#/book"); return r; },
     },
@@ -56,7 +56,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "reschedule_appointment",
       risk: "consequential",
-      description: "Move the person's own appointment to a new date and time they chose, with the same stylist. They approve on the page first. Use check_availability to find free times.",
+      description: "Move the person's own appointment to a new date and time they chose, with the same stylist. They approve on the page first. Use check_availability to find free times. Ask which new date and time if the person didn't say.",
       inputSchema: object({ ...ref, date, time }, ["code", "last_name", "date", "time"]),
       confirmation: ({ input }) => { const m = store.checkMove(input.code, input.last_name, input.date, input.time); return { title: "Move this appointment?", body: `An AI agent wants to move your ${m.from.service} from ${m.from.date} at ${m.from.time} to ${m.to.date} at ${m.to.time}.` }; },
       execute: ({ code, last_name, date, time }) => { const r = store.reschedule(code, last_name, date, time); store.showAppointment(code, last_name); return r; },
