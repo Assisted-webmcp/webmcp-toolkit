@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollow Creek Historical Society</title>
+<meta name="description" content="Demo brochure site for a fictional historical society, written to test false positives.">
+<link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+<div class="demo-banner"><strong>Demo site.</strong> A fictional society. Nothing is sold, booked or sent.</div>
+<header class="site"><div class="site-inner"><a class="logo" href="#top">Hollow Creek <span>Historical Society</span></a><span style="flex:1"></span>
+<a class="cart-link" href="#collections">Collections</a><a class="cart-link" href="#talks">Talks</a><a class="cart-link" href="#visit">Visit</a><a class="cart-link" href="#members">Member sign in</a></div></header>
+<main>
+ <section class="panel" id="top"><h1>Keeping the valley's stories</h1><p>Photographs, letters and maps from Hollow Creek, 1860 to today.</p></section>
+ <h2 id="collections">Collections</h2>
+ <div class="opts"><label class="form-row">Show records from<select><option>All districts</option><option>North Fork</option><option>Mill Town</option><option>Upper Valley</option></select></label></div>
+ <div class="grid">
+  <div class="panel"><b>Mill ledgers</b><p class="meta">The book of daily accounts, 1891 to 1924.</p></div>
+  <div class="panel"><b>Booking office photographs</b><p class="meta">The old railway station and its staff.</p></div>
+  <div class="panel"><b>Postmistress letters</b><p class="meta">She would order flour, nails and news from the city.</p></div>
+ </div>
+ <h2 id="talks">Evening talks</h2>
+ <div class="panel"><p>"How the town kept its appointments before telephones", first Thursday of the month.</p><p>Talks cost $8 at the door. Members pay $5. Membership renews each year.</p>
+  <p class="meta">Our printed guide to the creek is on the shelf by the door, $12.</p></div>
+ <h2 id="visit">Visit</h2>
+ <div class="panel"><p>14 Example Mill Road, Hollow Creek. Saturdays 10:00 to 14:00.</p><p>Questions? Call (503) 555-0163. Local cafés on delivery apps will bring lunch to the picnic lawn.</p><p>Give the gift of history: bring a neighbor.</p></div>
+ <h2 id="members">Member sign in</h2>
+ <form class="panel" onsubmit="return false"><div class="form-row"><label for="mEmail">Email</label><input id="mEmail" type="email" autocomplete="off"></div><div class="form-row"><label for="mPass">Password</label><input id="mPass" type="password" autocomplete="off"></div><button class="btn" type="button">Sign in</button></form>
+</main>
+<footer class="site">
+ <form onsubmit="return false"><label for="nEmail">Get our quarterly newsletter</label><br><input id="nEmail" type="email" placeholder="you@example.com"> <button class="btn secondary" type="button">Subscribe</button></form>
+</footer>
+<div class="cookie" role="region" aria-label="Cookie preferences"><b>We use demo cookies</b><br>See who they are shared with.<input type="search" placeholder="Search vendors" aria-label="Vendor search"><button class="btn" type="button" onclick="this.parentElement.remove()">OK</button></div>
+</body>
+</html>
