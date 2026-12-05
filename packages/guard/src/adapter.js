@@ -29,7 +29,7 @@ export function registerWithBrowser(guard, modelContext = getModelContext(), { r
           name: t.name,
           description: t.description,
           inputSchema: t.inputSchema,
-          annotations: { readOnlyHint: t.risk === "read-only", consequentialHint: t.risk === "consequential" },
+          annotations: { readOnlyHint: t.risk === "read-only", consequentialHint: t.risk === "consequential", untrustedContentHint: !!t.untrusted },
           // The second argument carries the cancel signal (and, in some builds, requestUserInteraction).
           execute: async (input, options) => asToolResult(await guard.run(t.name, input, "browser agent", options, { shapeErrors: true })),
         });

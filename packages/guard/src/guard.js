@@ -7,6 +7,7 @@
 //   REQ-11 strict inputs: schema must set additionalProperties:false, inputs are checked
 //   REQ-12 per-session rate limit
 //   REQ-14 short, specific errors
+//   REQ-24 a tool with `untrusted: true` is registered with untrustedContentHint (see adapter.js)
 //   REQ-17 log tool, rule, approval and outcome; inputs pass through `redact`
 //
 // Not enforceable here: REQ-4 (agents never pay), REQ-7 (own data only), REQ-8, REQ-9, REQ-13.

@@ -135,6 +135,7 @@
       "exposedTools": [
         "search_products",
         "get_product",
+        "get_reviews",
         "compare_products",
         "check_store_stock",
         "add_to_cart",

@@ -25,6 +25,9 @@ The standard is the rules, definitions and schemas in this repo, released togeth
 | added | False-positive trap site; traps `history_order_word_not_ordering`, `member_price_not_store_checkout`; `expected.json` may omit the `with` version | none |
 | changed | Guard follows the 4 December draft: awaits registration, sets `consequentialHint`, honors cancellation, checks tool names. `registerWithBrowser` now returns a promise | none |
 | changed | `expected.json`: `tools.fit` lists only `mustFind` tasks (travel stays) | none |
+| added | REQ-24, mark untrusted content; rules 0.4 target the 4 December draft; outdoor store `get_reviews` tool | may lower scores |
+| changed | REQ-3: set `consequentialHint`, handle cancellation, server still checks; no longer refers to a browser hook | may lower scores |
+| changed | REQ-2 scan note covers `consequentialHint` | none |
 | added | `browse_menu` task | may lower scores |
 | added | Traps `catering_form_not_contact`, `gift_wording_not_gift_card` | none |
 | added | Restaurant ordering example with `expected.json` | none |

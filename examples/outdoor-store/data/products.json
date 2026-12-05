@@ -80,7 +80,19 @@
    },
    "rating": 4.6,
    "reviews": 49,
-   "description": "Freestanding two-door tent with a roomy vestibule on each side."
+   "description": "Freestanding two-door tent with a roomy vestibule on each side.",
+   "customer_reviews": [
+    {
+     "author": "Sam R.",
+     "rating": 5,
+     "text": "Pitched it in wind on the first night. Stayed dry."
+    },
+    {
+     "author": "Priya K.",
+     "rating": 4,
+     "text": "Light and roomy for one, snug for two."
+    }
+   ]
   },
   {
    "id": "tent-alder-1",
@@ -609,7 +621,19 @@
    },
    "rating": 4.6,
    "reviews": 343,
-   "description": "Packable three-layer rain shell."
+   "description": "Packable three-layer rain shell.",
+   "customer_reviews": [
+    {
+     "author": "Lee M.",
+     "rating": 4,
+     "text": "Packs small. The hood fits over a cap."
+    },
+    {
+     "author": "Jo T.",
+     "rating": 3,
+     "text": "Sleeves run a little long."
+    }
+   ]
   },
   {
    "id": "jacket-puff",
@@ -855,7 +879,19 @@
    },
    "rating": 4.2,
    "reviews": 38,
-   "description": "Grippy, light trail running shoe."
+   "description": "Grippy, light trail running shoe.",
+   "customer_reviews": [
+    {
+     "author": "Ana V.",
+     "rating": 5,
+     "text": "Good grip on wet rock."
+    },
+    {
+     "author": "Chris D.",
+     "rating": 4,
+     "text": "Order half a size up."
+    }
+   ]
   },
   {
    "id": "boot-winter",

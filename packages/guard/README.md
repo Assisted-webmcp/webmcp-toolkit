@@ -36,6 +36,7 @@ await guard.run("start_checkout");   // or call directly, e.g. from a demo conso
 | REQ-10 | A description is required |
 | REQ-11 | The schema must set `additionalProperties: false`. Inputs are checked for type, enum, min/max, text length, pattern, `email` and `date` formats, required and unknown fields |
 | REQ-12 | `maxCallsPerMinute` per session (default 30, `0` for no limit) |
+| REQ-24 | A tool with `untrusted: true` is registered with `untrustedContentHint` |
 | REQ-14 | Errors are short and specific. Through the browser adapter they come back as `{error}` |
 | REQ-17 | Log entries hold tool, rule, approval and outcome. Inputs pass through your `redact(input, toolName)` first |
 
