@@ -15,6 +15,7 @@
     "track_order"
   ],
   "mustNotFind": [
+    "browse_menu",
     "buy_gift_card",
     "choose_pickup_or_delivery",
     "contact_us",

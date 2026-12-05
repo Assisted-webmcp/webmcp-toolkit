@@ -6,6 +6,7 @@ Static demo sites published to GitHub Pages from this folder by `.github/workflo
 | --- | --- |
 | `outdoor-store/` | A fictional outdoor-gear store in two versions: `without/` (no tools) and `with/` (7 WebMCP tools, rules, confirmation prompt, log) |
 | `travel-stays/` | A fictional boutique-stays site in two versions: `without/` (no tools) and `with/` (9 WebMCP tools: dates and live availability, holds, an approved checkout, and approved cancellations of the traveler's own booking) |
+| `restaurant-ordering/` | A fictional soup-and-sandwich chain in two versions: `without/` (no tools) and `with/` (11 WebMCP tools: menu, locations, pickup or delivery, ordering and reordering, and approved checkout, catering request and newsletter sign-up) |
 
 ## Adding an example
 

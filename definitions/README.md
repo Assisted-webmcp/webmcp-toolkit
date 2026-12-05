@@ -26,6 +26,7 @@ Files in [`tasks/`](tasks/) describe something a person can do on a website, wha
 
 | Task | Risk | Personal data |
 | --- | --- | --- |
+| [`browse_menu`](tasks/browse_menu.json) | read-only |  |
 | [`check_availability`](tasks/check_availability.json) | read-only |  |
 | [`find_locations`](tasks/find_locations.json) | read-only |  |
 | [`search_products`](tasks/search_products.json) | read-only |  |

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant Ordering Demo</title>
+<meta name="description" content="The same demo restaurant with and without WebMCP tools for AI agents.">
+<link rel="stylesheet" href="shared/styles.css">
+<style>
+ .wrap{max-width:880px;margin:0 auto;padding:32px 16px}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+ @media(max-width:640px){.two{grid-template-columns:1fr}}
+ .two a{display:block;text-decoration:none;color:var(--ink)}
+ .two h2{margin:0 0 6px;font-size:18px}
+ ol li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <p><a href="../">← All examples</a></p>
+ <h1>Copper Ladle Kitchen</h1>
+ <p>One fictional soup-and-sandwich chain, built twice. The only difference is WebMCP: the second version registers tools that AI agents in the browser can call, under rules the site sets.</p>
+ <div class="two">
+  <a class="panel" href="without/"><h2>Without WebMCP</h2><p class="meta">An agent has to read the menu, pick options and click buttons, like a person would.</p></a>
+  <a class="panel" href="with/"><h2>With WebMCP</h2><p class="meta">11 tools: menu, locations, pickup or delivery, order, reorder, order status, checkout, catering and newsletter. Checkout, catering and newsletter need your approval.</p></a>
+ </div>
+ <p class="meta">All food, places and orders are fictional. Nothing is cooked, charged or delivered.</p>
+</div>
+</body>
+</html>

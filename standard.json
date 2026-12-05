@@ -190,6 +190,11 @@
       "risk": "consequential"
     },
     {
+      "id": "browse_menu",
+      "version": "0.1.0",
+      "risk": "read-only"
+    },
+    {
       "id": "buy_gift_card",
       "version": "0.1.0",
       "risk": "consequential"
@@ -432,6 +437,16 @@
       "id": "book_word_not_booking",
       "looksLike": "book_stay",
       "why": "The word 'book' in page text, with no date or booking control, is not a booking."
+    },
+    {
+      "id": "catering_form_not_contact",
+      "looksLike": "contact_us",
+      "why": "A form that asks about an event is a catering request, not general contact."
+    },
+    {
+      "id": "gift_wording_not_gift_card",
+      "looksLike": "buy_gift_card",
+      "why": "Gift wording with no gift card to buy is not a gift card."
     }
   ],
   "schemas": {
