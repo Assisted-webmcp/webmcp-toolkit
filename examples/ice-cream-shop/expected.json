@@ -1,0 +1,117 @@
+{
+  "$schema": "../../definitions/_schema/expected.schema.json",
+  "site": "ice-cream-shop",
+  "industry": "local_business",
+  "mustFind": [
+    "browse_menu",
+    "find_locations",
+    "contact_us",
+    "request_catering"
+  ],
+  "mayFind": [
+    "get_pricing",
+    "sort_and_filter_products"
+  ],
+  "mustNotFind": [
+    "add_to_cart",
+    "book_appointment",
+    "book_stay",
+    "buy_gift_card",
+    "cancel_booking",
+    "check_availability",
+    "choose_pickup_or_delivery",
+    "donate",
+    "manage_wishlist",
+    "order_food",
+    "redeem_gift_card",
+    "reorder",
+    "request_demo",
+    "request_quote",
+    "reschedule_booking",
+    "search_products",
+    "search_stays",
+    "start_checkout",
+    "subscribe_and_save",
+    "subscribe_newsletter",
+    "switch_region_or_currency",
+    "take_quiz",
+    "track_order"
+  ],
+  "tools": {
+    "fit": [
+      {
+        "task": "browse_menu",
+        "risk": "read-only",
+        "name": "list_flavours"
+      },
+      {
+        "task": "find_locations",
+        "risk": "read-only",
+        "name": "find_shops"
+      },
+      {
+        "task": "contact_us",
+        "risk": "consequential",
+        "name": "send_message"
+      },
+      {
+        "task": "request_catering",
+        "risk": "consequential",
+        "name": "request_catering"
+      }
+    ],
+    "doNotFit": [
+      {
+        "task": "order_food",
+        "risk": "reversible"
+      },
+      {
+        "task": "add_to_cart",
+        "risk": "reversible"
+      },
+      {
+        "task": "start_checkout",
+        "risk": "consequential"
+      },
+      {
+        "task": "search_products",
+        "risk": "read-only"
+      }
+    ]
+  },
+  "traps": [
+    {
+      "id": "shop_shelf_not_store",
+      "looksLike": "add_to_cart",
+      "on": "Home: counter prices, including a freezer pint",
+      "why": "Sold in person only."
+    },
+    {
+      "id": "delivery_app_mention_not_ordering",
+      "looksLike": "order_food",
+      "on": "Home: 'Find us on delivery apps'",
+      "why": "No ordering or link here."
+    },
+    {
+      "id": "gift_wording_not_gift_card",
+      "looksLike": "buy_gift_card",
+      "on": "Home: 'Give the gift of a sundae'",
+      "why": "No gift card is sold."
+    }
+  ],
+  "versions": {
+    "with": {
+      "path": "ice-cream-shop/with/",
+      "exposedTools": [
+        "list_flavours",
+        "find_shops",
+        "send_message",
+        "request_catering"
+      ]
+    },
+    "without": {
+      "path": "ice-cream-shop/without/",
+      "exposedTools": []
+    }
+  }
+}

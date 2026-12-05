@@ -58,5 +58,10 @@
     "id": "phone_only_not_contact_form",
     "looksLike": "contact_us",
     "why": "A phone number alone is not a way to send a message from the page."
+  },
+  {
+    "id": "delivery_app_mention_not_ordering",
+    "looksLike": "order_food",
+    "why": "Mentioning delivery apps, with no ordering on the site, is not food ordering."
   }
 ]
