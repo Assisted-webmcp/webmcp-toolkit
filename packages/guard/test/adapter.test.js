@@ -18,8 +18,16 @@ test("reports only the tools the browser accepted, with hints", async () => {
   const mc = { registerTool: async (t) => { seen[t.name] = t.annotations; if (t.name === "look") throw new Error("no"); } };
   const warn = console.warn; console.warn = () => {};
   try { assert.deepEqual(await registerWithBrowser(guard, mc), ["buy"]); } finally { console.warn = warn; }
-  assert.deepEqual(seen.buy, { readOnlyHint: false, consequentialHint: true });
-  assert.deepEqual(seen.look, { readOnlyHint: true, consequentialHint: false });
+  assert.deepEqual(seen.buy, { readOnlyHint: false, consequentialHint: true, untrustedContentHint: false });
+  assert.deepEqual(seen.look, { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false });
+});
+
+test("marks tools that return other people's text", async () => {
+  const { guard } = make();
+  guard.registerGuardedTool({ name: "reviews", risk: "read-only", untrusted: true, description: "d", inputSchema: schema, execute: () => ({}) });
+  let hints;
+  await registerWithBrowser(guard, { registerTool: async (t) => (hints = t.annotations) });
+  assert.equal(hints.untrustedContentHint, true);
 });
 
 test("waits for ready and tells the browser", async () => {

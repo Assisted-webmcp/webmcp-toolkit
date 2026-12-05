@@ -1,6 +1,6 @@
 # WebMCP rules for site owners
 
-Version 0.3 · Targets WebMCP draft of 23 November 2026
+Version 0.4 · Targets WebMCP draft of 4 December 2026
 
 These rules keep AI agents useful on your site without letting them do things your customers didn't intend. Every tool definition in this repo declares which rules it follows. The scanner checks sites against them.
 
@@ -24,7 +24,7 @@ Newsletter sign-up and rescheduling a booking are `consequential`: they send or 
 
 ## 2. The person stays in control
 
-**REQ-3. Consequential actions need confirmation on the page.** The tool pauses, shows a prompt on your site that says what will happen (items, total, date), and continues only if the person approves. Use the browser's user-interaction hook when it's available, and your own on-page prompt otherwise.
+**REQ-3. Consequential actions need confirmation on the page.** The tool pauses, shows a prompt on your site that says what will happen (items, total, date), and continues only if the person approves. Set `consequentialHint` on the tool, but don't rely on the browser or agent to ask for you. If the call is cancelled, close the prompt and do nothing. The prompt can't prove who clicked it, so your server still applies its own checks.
 
 **REQ-4. Agents never handle payment.** No tool takes card details, chooses a saved payment method or places a paid order. The furthest a tool goes is opening checkout with the cart ready.
 
@@ -41,6 +41,8 @@ Newsletter sign-up and rescheduling a booking are `consequential`: they send or 
 **REQ-9. No secrets in tools.** Tool code runs in the page, so it uses only what the page can already use. Never put API keys, admin tokens or private endpoints in tool code.
 
 **REQ-18. No sensitive inputs.** No tool takes passwords, card numbers or health data as input. Ordinary contact details the person provided (name, email, phone) may fill in a form for them to check and submit. Never invent them.
+
+**REQ-24. Mark untrusted content.** A tool whose result includes text written by someone other than you (reviews, comments, messages, seller listings) sets `untrustedContentHint` and returns that text as data in its own fields, never mixed into instructions to the agent.
 
 ## 4. Make tools easy for agents to use correctly
 

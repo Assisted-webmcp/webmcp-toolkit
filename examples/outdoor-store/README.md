@@ -1,6 +1,6 @@
 # Outdoor store demo (Ridgeline Demo Outfitters)
 
-A fictional outdoor-gear store built twice: once without WebMCP and once with 15 WebMCP tools that AI agents in the browser can call, under rules the store sets. Nothing is for sale, no payment is taken, and all products, brands and stores are made up.
+A fictional outdoor-gear store built twice: once without WebMCP and once with 16 WebMCP tools that AI agents in the browser can call, under rules the store sets. Nothing is for sale, no payment is taken, and all products, brands and stores are made up.
 
 ## Links
 
@@ -25,7 +25,7 @@ A fictional outdoor-gear store built twice: once without WebMCP and once with 15
 
 1. Open the **With WebMCP** page and press **Agent console** (bottom right).
 2. Read the status line:
-   - **"WebMCP: on. 15 tools registered"**: the browser exposes WebMCP, and browser agents and extensions can call the tools.
+   - **"WebMCP: on. 16 tools registered"**: the browser exposes WebMCP, and browser agents and extensions can call the tools.
    - **"not available in this browser"**: WebMCP is off. The console tasks still work. See [WebMCP in Chrome](#webmcp-in-chrome).
 3. On the **Tasks** tab, run all five tasks and check the results:
 
@@ -50,6 +50,7 @@ Tool results give money as integer cents with `"currency": "USD"` (`34900` is $3
 | --- | --- | --- | --- |
 | `search_products` | read-only: runs straight away | none | Finds products by plain English or filters, and shows the results on the page |
 | `get_product` | read-only | `id` | Full details for one product, and opens its page |
+| `get_reviews` | read-only, untrusted content | `id` | Shoppers' reviews. Marked with `untrustedContentHint` (REQ-24). Written reviews exist for `tent-alder-2`, `jacket-squall` and `shoe-trail` |
 | `compare_products` | read-only | `ids` (2 to 4) | Side-by-side summary |
 | `check_store_stock` | read-only | `id` (`location` optional) | Stock by size at each pickup store, and when it's ready. Not for searching. |
 | `add_to_cart` | reversible: runs, shown on page | `id` (`size`, `qty` 1 to 3) | Adds to the cart. If the product has several sizes and none is given, returns them so the agent can ask (REQ-23). |
@@ -85,6 +86,7 @@ Inputs to paste:
 | `search_products` | `{"query": "lightest 20°F sleeping bag"}` | Ridge 20 Down Quilt first |
 | `search_products` | `{"query": "rain jacket under $200"}` | Squall Rain Jacket |
 | `get_product` | `{"id": "tent-trail-3"}` | Trail 3 details, and the page opens it |
+| `get_reviews` | `{"id": "tent-alder-2"}` | Two shopper reviews, and the page opens the tent |
 | `compare_products` | `{"ids": ["tent-alder-1", "tent-trail-3"]}` | Both side by side |
 | `check_store_stock` | `{"id": "tent-trail-3", "location": "denver"}` | 3 in Denver, ready tomorrow |
 | `add_to_cart` | `{"id": "jacket-squall", "size": "M"}` | Cart count goes up |

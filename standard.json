@@ -15,7 +15,7 @@
       "severity": "high",
       "area": "safety",
       "scan": "automated",
-      "scanNote": "The readOnlyHint annotation can be compared with the risk the name and description imply. Other risk levels are not part of the registration."
+      "scanNote": "The readOnlyHint and consequentialHint annotations can be compared with the risk the name and description imply. The reversible level is not part of the registration."
     },
     {
       "id": "REQ-3",
@@ -184,6 +184,14 @@
       "area": "tools",
       "scan": "partial",
       "scanNote": "Required inputs and wording that tells the agent to ask are visible; whether the agent asked, or a default is applied silently, is not."
+    },
+    {
+      "id": "REQ-24",
+      "title": "Mark untrusted content",
+      "severity": "high",
+      "area": "safety",
+      "scan": "partial",
+      "scanNote": "The untrustedContentHint annotation and tool names that suggest other people's text are visible; what a tool actually returns is not."
     }
   ],
   "tasks": [
