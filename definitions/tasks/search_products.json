@@ -3,7 +3,7 @@
   "id": "search_products",
   "version": "0.1.0",
   "label": "Search products",
-  "description": "Find products in the catalogue.",
+  "description": "Find products in a store's catalogue. Places to stay are search_stays.",
   "industries": [
     "online_store"
   ],

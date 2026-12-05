@@ -1,0 +1,67 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "search_stays",
+  "version": "0.1.0",
+  "label": "Search stays",
+  "description": "Find places to stay by destination, dates and guests.",
+  "industries": [
+    "travel_events"
+  ],
+  "risk": "read-only",
+  "signals": {
+    "positive": [
+      "A search or listing of places to stay with destination, date or guest fields"
+    ],
+    "negative": [
+      "Store product search",
+      "Site-wide article or help search",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "Places to stay are listed or searchable.",
+  "tool": {
+    "name": "search_stays",
+    "description": "Search places to stay by destination, dates and number of guests. Use it when the person describes where or when they want to go. Returns matching stays with prices.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "destination": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Where to stay"
+        },
+        "check_in": {
+          "type": "string",
+          "format": "date",
+          "description": "Check-in (YYYY-MM-DD)"
+        },
+        "check_out": {
+          "type": "string",
+          "format": "date",
+          "description": "Check-out (YYYY-MM-DD)"
+        },
+        "guests": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of guests"
+        }
+      }
+    },
+    "returns": "matching stays with id, name, price (minor units) and currency"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-8",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-13",
+    "REQ-14",
+    "REQ-18",
+    "REQ-20",
+    "REQ-21",
+    "REQ-22"
+  ]
+}

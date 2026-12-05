@@ -23,3 +23,17 @@ Static demo sites published to GitHub Pages from this folder by `.github/workflo
 ## WebMCP in the browser
 
 The WebMCP API is a draft and isn't on by default in stable browsers yet. To let a real browser agent use the tools on the published site, register the Pages domain for the Chrome and Edge WebMCP origin trials and paste the tokens into the `<meta http-equiv="origin-trial">` tags in `outdoor-store/with/index.html`. The trials currently end on 30 March 2027. Locally, use a browser build with WebMCP switched on. The demo console works everywhere.
+
+## Expected results
+
+Each demo has an `expected.json` saying what a scan of it should report, so a scanner can be scored against known answers. Format: [`expected.schema.json`](../definitions/_schema/expected.schema.json).
+
+| Field | Meaning |
+| --- | --- |
+| `industry` | The industry a scan should report |
+| `mustFind`, `mayFind`, `mustNotFind` | Task ids from [`definitions/tasks/`](../definitions/tasks/). Every task is in exactly one list; `mayFind` is neither rewarded nor penalized |
+| `tools.fit`, `tools.doNotFit` | Entries by task id and risk (with the demo's tool name where it has one) that suit the site, or should not be suggested. Tools with no matching task appear only in `versions` |
+| `traps` | Things that look like a task but aren't: what, where and why, each with an id from [`traps.json`](../definitions/traps.json) |
+| `versions` | The path of the `with` and `without` pages, and the tools each already exposes |
+
+The first three lists and the traps apply to both versions.

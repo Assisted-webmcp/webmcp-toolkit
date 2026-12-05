@@ -29,6 +29,7 @@ Files in [`tasks/`](tasks/) describe something a person can do on a website, wha
 | [`check_availability`](tasks/check_availability.json) | read-only |  |
 | [`find_locations`](tasks/find_locations.json) | read-only |  |
 | [`search_products`](tasks/search_products.json) | read-only |  |
+| [`search_stays`](tasks/search_stays.json) | read-only |  |
 | [`sort_and_filter_products`](tasks/sort_and_filter_products.json) | read-only |  |
 | [`take_quiz`](tasks/take_quiz.json) | read-only |  |
 | [`track_order`](tasks/track_order.json) | read-only | yes |
