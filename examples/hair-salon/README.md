@@ -27,7 +27,7 @@ A fictional hair salon built twice: once without WebMCP and once with 7 WebMCP t
 
 - **Free times** are generated from a seed for each stylist, date and hour. Results depend on the day you test.
 - **Dates.** Tuesday to Saturday, from tomorrow up to 90 days ahead.
-- **Booking.** The agent picks nothing for you. After you approve, you type your name and phone and confirm.
+- **Booking.** The agent picks nothing for you. After you approve, the form opens with any name and phone you gave the agent filled in. You check them and press Confirm.
 - **Own appointments.** Looking up, moving and cancelling need the booking code and last name. A demo one exists: `JC-3157` / `Rivera`.
 - **Reset.** Reload the page.
 
@@ -56,7 +56,7 @@ The only expected console error is a 404 for `/favicon.ico`.
 | `list_services` | read-only | none | Services, minutes and prices (cents, USD) |
 | `salon_info` | read-only | none | Address, hours, phone |
 | `check_availability` | read-only | `service_id`, `date` (`stylist` optional) | Free times and stylists |
-| `book_appointment` | consequential | `service_id`, `date`, `time`, `stylist` | Opens the details form after approval |
+| `book_appointment` | consequential | `service_id`, `date`, `time`, `stylist` (`first_name`, `last_name`, `phone`) | Opens the details form after approval, filled with what you gave. You confirm |
 | `get_appointment` | read-only, own only | `code`, `last_name` | Service, date, time, stylist, status |
 | `reschedule_appointment` | consequential | `code`, `last_name`, `date`, `time` | Moves it, same stylist |
 | `cancel_appointment` | consequential | `code`, `last_name` | Cancels it |

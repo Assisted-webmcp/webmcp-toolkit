@@ -40,7 +40,7 @@ Newsletter sign-up and rescheduling a booking are `consequential`: they send or 
 
 **REQ-9. No secrets in tools.** Tool code runs in the page, so it uses only what the page can already use. Never put API keys, admin tokens or private endpoints in tool code.
 
-**REQ-18. No sensitive inputs.** No tool takes passwords, card numbers or health data as input.
+**REQ-18. No sensitive inputs.** No tool takes passwords, card numbers or health data as input. Ordinary contact details the person provided (name, email, phone) may fill in a form for them to check and submit. Never invent them.
 
 ## 4. Make tools easy for agents to use correctly
 

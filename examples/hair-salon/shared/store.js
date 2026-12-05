@@ -2,7 +2,7 @@
 // Same file powers both versions. Free times are generated from a seed, so they are stable and never real.
 (function () {
   const listeners = {};
-  const state = { data: null, bookings: [], draft: null, found: null, date: "", service: "cut-short", stylist: "any" };
+  const state = { data: null, bookings: [], draft: null, details: {}, found: null, date: "", service: "cut-short", stylist: "any" };
   const emit = (evt, d) => (listeners[evt] || []).forEach((fn) => fn(d));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = (n) => "$" + n;
@@ -62,12 +62,13 @@
       return { service: service(service_id).name, date, times: TIMES.map((time) => ({ time, stylists: people.filter((p) => free(p.id, date, time)).map((p) => p.id) })).filter((t) => t.stylists.length) };
     },
     // Choose a free time. The person then types their details and confirms.
-    draft(service_id, date, time, stylist) { state.draft = slot(service_id, date, time, stylist); location.hash = "#/book"; render(); return state.draft; },
+    // Details the person gave are only filled into the form. They still press Confirm.
+    draft(service_id, date, time, stylist, details = {}) { state.draft = slot(service_id, date, time, stylist); state.details = details; location.hash = "#/book"; render(); return state.draft; },
     confirm({ first_name, last_name, phone }) {
       if (!state.draft) throw new Error("Choose a time first");
       if (!String(first_name || "").trim() || !String(last_name || "").trim() || !String(phone || "").trim()) throw new Error("Enter your name and phone number");
       const d = state.draft, b = { code: "JC-" + Math.floor(4000 + Math.random() * 5000), last_name: last_name.trim(), status: "Booked", ...slot(d.service, d.date, d.time, d.stylist) };
-      state.bookings.push(b); state.draft = null; emit("change");
+      state.bookings.push(b); state.draft = null; state.details = {}; emit("change");
       return view(b);
     },
     appointment: (code, last_name) => view(find(code, last_name)),
@@ -98,7 +99,7 @@
     if (state.draft) {
       const d = state.draft;
       return `<div class="panel"><h2>Your details</h2><p>${esc(service(d.service).name)} with ${esc(stylistName(d.stylist))}, ${d.date} at ${d.time}</p><div class="notice">Demo: nothing is really booked.</div>
-        ${[["first", "First name"], ["last", "Last name"], ["phone", "Phone"]].map(([id, l]) => `<div class="form-row"><label for="${id}">${l}</label><input id="${id}" autocomplete="off"></div>`).join("")}
+        ${[["first", "First name", "first_name"], ["last", "Last name", "last_name"], ["phone", "Phone", "phone"]].map(([id, l, key]) => `<div class="form-row"><label for="${id}">${l}</label><input id="${id}" value="${esc(state.details[key] || "")}" autocomplete="off"></div>`).join("")}
         <button class="btn" id="confirm">Confirm appointment</button> <button class="btn secondary" id="back">Change time</button> <span class="out" id="msg" role="status"></span></div>`;
     }
     let times = "";

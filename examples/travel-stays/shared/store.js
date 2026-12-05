@@ -4,7 +4,7 @@
 (function () {
   const ICONS = { cabin: "🛖", cottage: "🏡", hotel: "🏨", bnb: "🛏️" };
   const listeners = {};
-  const state = { data: null, trip: [], bookings: [], filters: {}, dates: {} };
+  const state = { data: null, trip: [], contact: {}, bookings: [], filters: {}, dates: {} };
   const MAX_NIGHTS = 14, MAX_HOLDS = 3, MAX_DAYS_AHEAD = 365;
 
   const emit = (evt, detail) => (listeners[evt] || []).forEach((fn) => fn(detail));
@@ -177,6 +177,8 @@
       emit("change"); emit("cancel", b);
       return { code: b.code, status: "cancelled", refund_usd: r.refund_usd, refund_note: r.note };
     },
+    // Contact details the person gave only fill in the checkout form. They still place the booking.
+    prefill(contact) { state.contact = { ...contact }; },
     go(hash) { location.hash = hash; },
   };
   window.DemoStore = api;
@@ -297,8 +299,8 @@
     return `<div class="panel"><h2>Checkout</h2>
       <p>${t.count} stay(s) · ${money(t.total_usd)}</p>
       <div class="notice">Demo checkout: no payment is taken and nothing is booked.</div>
-      <div class="form-row"><label for="cname">Full name</label><input id="cname" autocomplete="off" placeholder="Your name"></div>
-      <div class="form-row"><label for="cemail">Email</label><input id="cemail" type="email" autocomplete="off" placeholder="you@example.com"></div>
+      <div class="form-row"><label for="cname">Full name</label><input id="cname" autocomplete="off" placeholder="Your name" value="${esc(state.contact.name || "")}"></div>
+      <div class="form-row"><label for="cemail">Email</label><input id="cemail" type="email" autocomplete="off" placeholder="you@example.com" value="${esc(state.contact.email || "")}"></div>
       <button class="btn" id="place">Place demo booking</button></div>`;
   }
 

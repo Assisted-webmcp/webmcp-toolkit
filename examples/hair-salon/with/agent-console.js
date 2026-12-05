@@ -49,7 +49,7 @@
       run: async () => {
         const w = firstFree("cut-short", 1);
         const r = await call("book_appointment", { service_id: "cut-short", date: w.date, time: w.time, stylist: "any" });
-        say("agent", r.status === "declined" ? "OK, I won't book it." : "Not booked yet: enter your name and phone on the page and confirm.");
+        say("agent", r.status === "declined" ? "OK, I won't book it." : "Not booked yet: check or add your details on the page and confirm.");
       },
     },
     {
