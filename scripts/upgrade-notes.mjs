@@ -44,7 +44,7 @@ for (const section of b.changelog.split(/^## /m).slice(1)) {
   for (const m of section.matchAll(/^\| (added|changed|removed) \| (.+) \| ([^|]+) \|$/gm)) rows.push({ kind: m[1], what: m[2], impact: m[3].trim() });
 }
 
-const target = to ? b.version : /^## Unreleased\n+\|/m.test(b.changelog) ? "unreleased" : b.version;
+const target = /^## Unreleased\n+\|/m.test(b.changelog) ? "unreleased" : b.version;
 const out = [`# Upgrading the standard: ${a.version} → ${target}`, ""];
 const say = (...lines) => out.push(...lines);
 const bullets = (list) => say(...list.map((x) => `- ${x}`), "");
