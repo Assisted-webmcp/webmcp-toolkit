@@ -22,10 +22,13 @@ for (const demo of fs.readdirSync("examples", { withFileTypes: true }).filter((d
   }
   for (const t of e.traps) if (traps.find((x) => x.id === t.id)?.looksLike !== t.looksLike) problems.push(`${file}: trap ${t.id} is not in definitions/traps.json for ${t.looksLike}`);
   for (const t of e.traps) if (!e.mustNotFind.includes(t.looksLike)) problems.push(`${file}: trap ${t.looksLike} must be in mustNotFind`);
-  const source = fs.readFileSync(`examples/${demo}/with/webmcp-tools.js`, "utf8");
-  const real = [...source.matchAll(/^      name: "(\w+)",$/gm)].map((m) => m[1]).sort();
-  const claimed = [...e.versions.with.exposedTools].sort();
-  if (real.join() !== claimed.join()) problems.push(`${file}: exposedTools differ from the demo's tools: ${real.join(", ")}`);
+  // A demo without a "with" version (the trap site) exposes no tools.
+  if (e.versions.with) {
+    const source = fs.readFileSync(`examples/${demo}/with/webmcp-tools.js`, "utf8");
+    const real = [...source.matchAll(/^      name: "(\w+)",$/gm)].map((m) => m[1]).sort();
+    const claimed = [...e.versions.with.exposedTools].sort();
+    if (real.join() !== claimed.join()) problems.push(`${file}: exposedTools differ from the demo's tools: ${real.join(", ")}`);
+  }
 }
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 console.log("Expected-result files are consistent.");

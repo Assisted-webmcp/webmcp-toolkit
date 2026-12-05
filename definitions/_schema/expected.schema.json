@@ -147,7 +147,6 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "with",
         "without"
       ],
       "properties": {

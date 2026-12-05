@@ -10,6 +10,7 @@ Static demo sites published to GitHub Pages from this folder by `.github/workflo
 | `hair-salon/` | A fictional salon in two versions: `without/` and `with/` (7 WebMCP tools: services, free times, and approved booking, rescheduling and cancellation) |
 | `ice-cream-shop/` | A fictional local shop with no online ordering, in two versions: `without/` and `with/` (4 WebMCP tools: flavours, shops, approved contact and catering) |
 | `saas-scheduling/` | A fictional scheduling product site in two versions: `without/` and `with/` (5 WebMCP tools: pricing, help docs, approved trial and demo request) |
+| `trap-site/` | A fictional brochure site with only a `without/` version, for testing that scanners don't report tasks that aren't there |
 
 ## Adding an example
 

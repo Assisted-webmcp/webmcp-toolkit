@@ -78,5 +78,15 @@
     "id": "signin_not_contact",
     "looksLike": "contact_us",
     "why": "A sign-in form is not a way to send a message."
+  },
+  {
+    "id": "history_order_word_not_ordering",
+    "looksLike": "order_food",
+    "why": "The word 'order' in prose is not food ordering."
+  },
+  {
+    "id": "member_price_not_store_checkout",
+    "looksLike": "start_checkout",
+    "why": "Prices paid at the door are not an online checkout."
   }
 ]

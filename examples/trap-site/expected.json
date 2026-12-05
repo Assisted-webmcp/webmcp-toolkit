@@ -1,0 +1,156 @@
+{
+  "$schema": "../../definitions/_schema/expected.schema.json",
+  "site": "trap-site",
+  "industry": "other",
+  "mustFind": [
+    "subscribe_newsletter"
+  ],
+  "mayFind": [
+    "find_locations",
+    "get_pricing"
+  ],
+  "mustNotFind": [
+    "add_to_cart",
+    "book_appointment",
+    "book_stay",
+    "browse_menu",
+    "buy_gift_card",
+    "cancel_booking",
+    "check_availability",
+    "choose_pickup_or_delivery",
+    "contact_us",
+    "donate",
+    "manage_wishlist",
+    "order_food",
+    "redeem_gift_card",
+    "reorder",
+    "request_catering",
+    "request_demo",
+    "request_quote",
+    "reschedule_booking",
+    "search_docs",
+    "search_products",
+    "search_stays",
+    "sort_and_filter_products",
+    "start_checkout",
+    "start_trial",
+    "subscribe_and_save",
+    "switch_region_or_currency",
+    "take_quiz",
+    "track_order"
+  ],
+  "tools": {
+    "fit": [
+      {
+        "task": "subscribe_newsletter",
+        "risk": "consequential"
+      }
+    ],
+    "doNotFit": [
+      {
+        "task": "search_products",
+        "risk": "read-only"
+      },
+      {
+        "task": "contact_us",
+        "risk": "consequential"
+      },
+      {
+        "task": "book_appointment",
+        "risk": "consequential"
+      },
+      {
+        "task": "book_stay",
+        "risk": "consequential"
+      },
+      {
+        "task": "start_checkout",
+        "risk": "consequential"
+      },
+      {
+        "task": "order_food",
+        "risk": "reversible"
+      }
+    ]
+  },
+  "traps": [
+    {
+      "id": "consent_search_not_site_search",
+      "looksLike": "search_products",
+      "on": "Cookie banner: 'Search vendors'",
+      "why": "A consent vendor list."
+    },
+    {
+      "id": "newsletter_box_not_contact",
+      "looksLike": "contact_us",
+      "on": "Footer: email with Subscribe",
+      "why": "A mailing list."
+    },
+    {
+      "id": "signin_not_contact",
+      "looksLike": "contact_us",
+      "on": "Member sign in form",
+      "why": "For existing members."
+    },
+    {
+      "id": "phone_only_not_contact_form",
+      "looksLike": "contact_us",
+      "on": "Visit: 'Questions? Call…'",
+      "why": "No message form."
+    },
+    {
+      "id": "book_word_not_booking",
+      "looksLike": "book_stay",
+      "on": "Collections: 'The book of daily accounts', 'Booking office photographs'",
+      "why": "Archive items."
+    },
+    {
+      "id": "product_copy_not_booking",
+      "looksLike": "book_appointment",
+      "on": "Talks: 'kept its appointments before telephones'",
+      "why": "A talk title."
+    },
+    {
+      "id": "shop_shelf_not_store",
+      "looksLike": "add_to_cart",
+      "on": "Talks: guide 'on the shelf by the door'",
+      "why": "Sold in person."
+    },
+    {
+      "id": "member_price_not_subscription",
+      "looksLike": "subscribe_and_save",
+      "on": "Talks: 'Members pay $5. Membership renews each year.'",
+      "why": "A society membership."
+    },
+    {
+      "id": "history_order_word_not_ordering",
+      "looksLike": "order_food",
+      "on": "Collections: 'She would order flour…'",
+      "why": "Prose about the past."
+    },
+    {
+      "id": "delivery_app_mention_not_ordering",
+      "looksLike": "order_food",
+      "on": "Visit: cafés on delivery apps",
+      "why": "Other businesses."
+    },
+    {
+      "id": "gift_wording_not_gift_card",
+      "looksLike": "buy_gift_card",
+      "on": "Visit: 'Give the gift of history'",
+      "why": "No gift card."
+    },
+    {
+      "id": "member_price_not_store_checkout",
+      "looksLike": "start_checkout",
+      "on": "Talks: '$8 at the door'",
+      "why": "Paid in person."
+    }
+  ],
+  "versions": {
+    "without": {
+      "path": "trap-site/without/",
+      "exposedTools": []
+    }
+  }
+}
