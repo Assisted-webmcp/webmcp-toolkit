@@ -22,12 +22,34 @@ The tools run in the store's own pages with the shopper's own session, so they n
 
 ## Tasks
 
-Files in [`tasks/`](tasks/) describe something a person can do on a website, whatever the platform: how to recognize it, what looks similar but isn't, and a tool template to adapt to the site's real form (rule REQ-21). Format: [`_schema/task.schema.json`](_schema/task.schema.json).
+Files in [`tasks/`](tasks/) describe something a person can do on a website, whatever the platform: how to recognize it, what looks similar but isn't, and a tool template to adapt to the site's real form (rule REQ-21). Confirmation messages may use `{placeholders}` for inputs or for values the site works out, such as a total. Format: [`_schema/task.schema.json`](_schema/task.schema.json).
 
-| Task | Risk |
-| --- | --- |
-| [`subscribe_newsletter`](tasks/subscribe_newsletter.json) | consequential |
-| [`contact_us`](tasks/contact_us.json) | consequential |
+| Task | Risk | Personal data |
+| --- | --- | --- |
+| [`check_availability`](tasks/check_availability.json) | read-only |  |
+| [`find_locations`](tasks/find_locations.json) | read-only |  |
+| [`search_products`](tasks/search_products.json) | read-only |  |
+| [`sort_and_filter_products`](tasks/sort_and_filter_products.json) | read-only |  |
+| [`take_quiz`](tasks/take_quiz.json) | read-only |  |
+| [`track_order`](tasks/track_order.json) | read-only | yes |
+| [`add_to_cart`](tasks/add_to_cart.json) | reversible |  |
+| [`choose_pickup_or_delivery`](tasks/choose_pickup_or_delivery.json) | reversible |  |
+| [`manage_wishlist`](tasks/manage_wishlist.json) | reversible | yes |
+| [`order_food`](tasks/order_food.json) | reversible |  |
+| [`reorder`](tasks/reorder.json) | reversible | yes |
+| [`switch_region_or_currency`](tasks/switch_region_or_currency.json) | reversible |  |
+| [`book_stay`](tasks/book_stay.json) | consequential |  |
+| [`buy_gift_card`](tasks/buy_gift_card.json) | consequential |  |
+| [`cancel_booking`](tasks/cancel_booking.json) | consequential | yes |
+| [`contact_us`](tasks/contact_us.json) | consequential | yes |
+| [`donate`](tasks/donate.json) | consequential |  |
+| [`redeem_gift_card`](tasks/redeem_gift_card.json) | consequential | yes |
+| [`request_catering`](tasks/request_catering.json) | consequential | yes |
+| [`request_demo`](tasks/request_demo.json) | consequential | yes |
+| [`request_quote`](tasks/request_quote.json) | consequential | yes |
+| [`start_checkout`](tasks/start_checkout.json) | consequential |  |
+| [`subscribe_and_save`](tasks/subscribe_and_save.json) | consequential | yes |
+| [`subscribe_newsletter`](tasks/subscribe_newsletter.json) | consequential | yes |
 
 ## Adding a definition
 

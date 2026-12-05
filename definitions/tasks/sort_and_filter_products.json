@@ -1,0 +1,59 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "sort_and_filter_products",
+  "version": "0.1.0",
+  "label": "Sort and filter products",
+  "description": "Narrow and order a product list.",
+  "industries": [
+    "online_store"
+  ],
+  "risk": "read-only",
+  "signals": {
+    "positive": [
+      "Sort or filter controls on a product listing"
+    ],
+    "negative": [
+      "Navigation menu categories alone",
+      "Cookie preference toggles",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A product listing has sort or filter controls.",
+  "tool": {
+    "name": "sort_and_filter_products",
+    "description": "Sort and filter the product list using the site's own options, and show the result on the page. Returns the matching products.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "sort": {
+          "type": "string",
+          "description": "A sort option offered by the site",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "description": "Filter options offered by the site"
+        }
+      }
+    },
+    "returns": "matching products and the filters applied"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-6",
+    "REQ-8",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21"
+  ]
+}

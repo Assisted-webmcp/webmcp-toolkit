@@ -1,0 +1,50 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "start_checkout",
+  "version": "0.1.0",
+  "label": "Start checkout",
+  "description": "Take the person to checkout with their cart.",
+  "industries": [
+    "online_store",
+    "restaurant_food_ordering"
+  ],
+  "risk": "consequential",
+  "signals": {
+    "positive": [
+      "A checkout control reached from a cart"
+    ],
+    "negative": [
+      "Add-to-cart control",
+      "Pricing page for a subscription",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A cart and a checkout control exist.",
+  "tool": {
+    "name": "start_checkout",
+    "description": "Open checkout with the current cart after the person approves on the page. Never pays or places the order. Returns whether checkout opened.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    },
+    "confirmation": {
+      "title": "Go to checkout?",
+      "message": "An AI agent wants to take you to checkout with {items_count} item(s), {total}."
+    },
+    "returns": "status: 'at_checkout', 'declined' or 'empty_cart'"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-3",
+    "REQ-4",
+    "REQ-5",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "redeem_gift_card",
+  "version": "0.1.0",
+  "label": "Redeem a gift card",
+  "description": "Open the place where the person enters a gift card code.",
+  "industries": [
+    "online_store",
+    "restaurant_food_ordering"
+  ],
+  "risk": "consequential",
+  "personalData": true,
+  "signals": {
+    "positive": [
+      "A gift card code field in cart, checkout or account"
+    ],
+    "negative": [
+      "Discount or promo code field",
+      "Gift card purchase page",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A field for a gift card code is on a page.",
+  "tool": {
+    "name": "redeem_gift_card",
+    "description": "Open the gift card field after the person approves, so they can type the code themselves. The agent never receives or enters the code.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    },
+    "confirmation": {
+      "title": "Redeem a gift card?",
+      "message": "An AI agent wants to open the gift card field. You type the code yourself."
+    },
+    "returns": "status: 'field_opened' or 'declined'"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-3",
+    "REQ-4",
+    "REQ-5",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21"
+  ]
+}

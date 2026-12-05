@@ -1,0 +1,79 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "book_stay",
+  "version": "0.1.0",
+  "label": "Book a stay",
+  "description": "Start a booking for a place to stay on chosen dates.",
+  "industries": [
+    "travel_events"
+  ],
+  "risk": "consequential",
+  "signals": {
+    "positive": [
+      "Check-in and check-out date fields with a book or reserve control"
+    ],
+    "negative": [
+      "The word 'book' in page text with no control",
+      "Store 'book an appointment' copy",
+      "Books sold as products",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A stay can be selected with dates and a book or reserve control.",
+  "tool": {
+    "name": "book_stay",
+    "description": "Start booking a stay for given dates and guests after the person approves. The person enters their details and pays themselves.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "check_in",
+        "check_out",
+        "guests"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stay id",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "check_in": {
+          "type": "string",
+          "description": "Check-in (YYYY-MM-DD)",
+          "format": "date"
+        },
+        "check_out": {
+          "type": "string",
+          "description": "Check-out (YYYY-MM-DD)",
+          "format": "date"
+        },
+        "guests": {
+          "type": "integer",
+          "description": "Number of guests",
+          "minimum": 1
+        }
+      }
+    },
+    "confirmation": {
+      "title": "Start this booking?",
+      "message": "An AI agent wants to start booking {id}, {check_in} to {check_out}, for {guests} guest(s), {formatted_total} in total."
+    },
+    "returns": "status: 'at_checkout' or 'declined', with the total (minor units) and currency"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-3",
+    "REQ-4",
+    "REQ-5",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-20",
+    "REQ-21",
+    "REQ-22"
+  ]
+}

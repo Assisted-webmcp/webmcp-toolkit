@@ -1,0 +1,68 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "cancel_booking",
+  "version": "0.1.0",
+  "label": "Cancel a booking",
+  "description": "Cancel the person's own booking.",
+  "industries": [
+    "travel_events"
+  ],
+  "risk": "consequential",
+  "personalData": true,
+  "signals": {
+    "positive": [
+      "A manage-booking page with a cancel control"
+    ],
+    "negative": [
+      "Cancellation policy text with no control",
+      "Cancel button that closes a dialog",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A way to find an existing booking and cancel it is on a page.",
+  "tool": {
+    "name": "cancel_booking",
+    "description": "Cancel the person's own booking after they approve on the page. Use only when they ask to cancel. Returns the status and any refund.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "last_name"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Booking code",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "last_name": {
+          "type": "string",
+          "description": "Last name on the booking",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      }
+    },
+    "confirmation": {
+      "title": "Cancel this booking?",
+      "message": "An AI agent wants to cancel {stay}, {dates} (booking {code}). You would get back {formatted_refund}."
+    },
+    "returns": "status, refund (minor units) and currency"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-3",
+    "REQ-4",
+    "REQ-5",
+    "REQ-7",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-20",
+    "REQ-21"
+  ]
+}

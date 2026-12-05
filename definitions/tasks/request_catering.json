@@ -1,0 +1,83 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "request_catering",
+  "version": "0.1.0",
+  "label": "Request catering",
+  "description": "Send a catering inquiry.",
+  "industries": [
+    "restaurant_food_ordering"
+  ],
+  "risk": "consequential",
+  "personalData": true,
+  "signals": {
+    "positive": [
+      "A catering form or page that takes event details"
+    ],
+    "negative": [
+      "Regular food order",
+      "General contact form with no catering option",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A way to send a catering inquiry is on a page.",
+  "tool": {
+    "name": "request_catering",
+    "description": "Send a catering inquiry with the event details after the person approves on the page. Returns whether it was sent.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "email",
+        "message"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The person's name",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "The person's email address",
+          "format": "email",
+          "maxLength": 254
+        },
+        "event_date": {
+          "type": "string",
+          "description": "Event date (YYYY-MM-DD)",
+          "format": "date"
+        },
+        "guests": {
+          "type": "integer",
+          "description": "Number of guests",
+          "minimum": 1
+        },
+        "message": {
+          "type": "string",
+          "description": "Details",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      }
+    },
+    "confirmation": {
+      "title": "Send this catering request?",
+      "message": "An AI agent wants to send a catering request from {name} ({email}): {message}"
+    },
+    "returns": "status: 'sent' or 'declined'"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-3",
+    "REQ-5",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21",
+    "REQ-22"
+  ]
+}

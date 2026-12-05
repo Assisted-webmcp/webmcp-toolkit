@@ -1,0 +1,71 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "request_demo",
+  "version": "0.1.0",
+  "label": "Request a demo",
+  "description": "Ask for a product demonstration.",
+  "industries": [
+    "saas"
+  ],
+  "risk": "consequential",
+  "personalData": true,
+  "signals": {
+    "positive": [
+      "A demo request form or scheduling control"
+    ],
+    "negative": [
+      "Self-serve demo video",
+      "Free trial sign-up",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A way to request a demo is on a page.",
+  "tool": {
+    "name": "request_demo",
+    "description": "Request a product demo with the person's details after they approve on the page. Returns whether it was sent.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "email"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The person's name",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "The person's email address",
+          "format": "email",
+          "maxLength": 254
+        },
+        "company": {
+          "type": "string",
+          "description": "Company name",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "confirmation": {
+      "title": "Request a demo?",
+      "message": "An AI agent wants to request a demo for {name} ({email})."
+    },
+    "returns": "status: 'sent' or 'declined'"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-3",
+    "REQ-5",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21"
+  ]
+}

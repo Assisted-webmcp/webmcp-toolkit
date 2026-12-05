@@ -1,0 +1,67 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "check_availability",
+  "version": "0.1.0",
+  "label": "Check availability",
+  "description": "See whether a date, time or item is free.",
+  "industries": [
+    "travel_events",
+    "local_business",
+    "restaurant_food_ordering",
+    "online_store"
+  ],
+  "risk": "read-only",
+  "signals": {
+    "positive": [
+      "A date, time or location picker that shows what is free"
+    ],
+    "negative": [
+      "Opening hours alone",
+      "A date field in a newsletter or account form",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "The page can answer availability for a chosen date, time or place.",
+  "tool": {
+    "name": "check_availability",
+    "description": "Check live availability for a chosen item and dates without holding or booking anything. Returns whether it is free and the price if shown.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Item or service id",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "start_date": {
+          "type": "string",
+          "description": "First date (YYYY-MM-DD)",
+          "format": "date"
+        },
+        "end_date": {
+          "type": "string",
+          "description": "Last date (YYYY-MM-DD)",
+          "format": "date"
+        }
+      }
+    },
+    "returns": "available: true or false, with price (minor units) and currency if shown"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-13",
+    "REQ-14",
+    "REQ-18",
+    "REQ-20",
+    "REQ-21",
+    "REQ-22"
+  ]
+}
