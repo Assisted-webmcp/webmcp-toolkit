@@ -52,11 +52,6 @@
         "name": "check_availability"
       },
       {
-        "task": "add_to_cart",
-        "risk": "reversible",
-        "name": "hold_room"
-      },
-      {
         "task": "start_checkout",
         "risk": "consequential",
         "name": "start_checkout"
@@ -65,11 +60,6 @@
         "task": "cancel_booking",
         "risk": "consequential",
         "name": "cancel_booking"
-      },
-      {
-        "task": "track_order",
-        "risk": "read-only",
-        "name": "get_booking_status"
       }
     ],
     "doNotFit": [
