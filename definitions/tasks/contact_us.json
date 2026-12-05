@@ -1,0 +1,74 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "contact_us",
+  "version": "0.1.0",
+  "label": "Contact the business",
+  "description": "Send a message to the business through its contact form.",
+  "industries": [
+    "any"
+  ],
+  "risk": "consequential",
+  "personalData": true,
+  "signals": {
+    "positive": [
+      "A form with a free-text message field and a send control",
+      "A page or section titled or linked as contact"
+    ],
+    "negative": [
+      "Newsletter form with only an email field",
+      "Product review or blog comment form",
+      "Search box",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A message field and its send control are on a page. A phone number or email address alone is not enough.",
+  "tool": {
+    "name": "contact_us",
+    "description": "Send the person's message to the business through the site's contact form. The person must approve on the page first. Returns whether it was sent or declined.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "email",
+        "message"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "The person's name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "The person's email address"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "What the person wants to say"
+        }
+      }
+    },
+    "confirmation": {
+      "title": "Send this message?",
+      "message": "An AI agent wants to send this from {name} ({email}): {message}"
+    },
+    "returns": "status: 'sent' or 'declined'"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-3",
+    "REQ-5",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21"
+  ]
+}

@@ -2,12 +2,13 @@
   "$schema": "../_schema/definition.schema.json",
   "name": "get_order_status",
   "title": "Get order status",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "specDraft": "2026-11-23",
   "platform": "woocommerce",
   "risk": "read-only",
   "description": "Get the status and tracking of the shopper's own order. Works for the signed-in customer's orders, or with the order number plus the billing email used. Returns status, items and tracking, not addresses or payment details.",
   "requiresSignIn": true,
+  "personalData": true,
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -39,7 +40,7 @@
     "notes": "Check the order endpoint and its guest-verification parameters against the store's WooCommerce version. Remove addresses and phone before returning (REQ-8)."
   },
   "output": {
-    "order": "{number, status, date_created, items:[{name, quantity}], total, currency, tracking_if_available}"
+    "order": "{number, status, date_created, items:[{name, quantity}], total, currency, tracking_if_available} Amounts are integers in minor units (REQ-20)."
   },
   "rules": [
     "REQ-1",
@@ -48,7 +49,8 @@
     "REQ-8",
     "REQ-11",
     "REQ-12",
-    "REQ-14"
+    "REQ-14",
+    "REQ-20"
   ],
   "examples": [
     {

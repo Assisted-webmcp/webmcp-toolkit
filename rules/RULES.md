@@ -1,6 +1,6 @@
 # WebMCP rules for site owners
 
-Version 0.1 · Targets WebMCP draft of 23 November 2026
+Version 0.2 · Targets WebMCP draft of 23 November 2026
 
 These rules keep AI agents useful on your site without letting them do things your customers didn't intend. Every tool definition in this repo declares which rules it follows. The scanner checks sites against them.
 
@@ -17,6 +17,10 @@ Each rule has an ID so definitions, scan reports and the plugin can refer to it.
 | `read-only` | Changes nothing | search, get product, check stock | Runs straight away |
 | `reversible` | Changes something the person can easily undo, and the page shows it | add to cart, set pickup store | Runs, and the page shows the change |
 | `consequential` | Spends money, books, cancels, deletes, sends or submits | checkout, return, booking, sign-up | Pauses for the person to confirm on the page |
+
+Newsletter sign-up and rescheduling a booking are `consequential`: they send or change a commitment.
+
+**REQ-19. One tool, one risk level.** Don't mix actions of different risk in one tool, such as searching and buying.
 
 ## 2. The person stays in control
 
@@ -36,6 +40,8 @@ Each rule has an ID so definitions, scan reports and the plugin can refer to it.
 
 **REQ-9. No secrets in tools.** Tool code runs in the page, so it uses only what the page can already use. Never put API keys, admin tokens or private endpoints in tool code.
 
+**REQ-18. No sensitive inputs.** No tool takes passwords, card numbers or health data as input.
+
 ## 4. Make tools easy for agents to use correctly
 
 **REQ-10. Describe what, when and what comes back.** Every description says what the tool does, when to use it, and what it returns, in plain words. Agents choose tools by their descriptions.
@@ -47,6 +53,12 @@ Each rule has an ID so definitions, scan reports and the plugin can refer to it.
 **REQ-13. Live data only.** Price, stock and order status come live from the store on every call. Never hard-code or cache them in the tool.
 
 **REQ-14. Clear errors.** Return a short, specific error that says what to fix ("Size must be one of: S, M, L"), not a stack trace.
+
+**REQ-20. Unambiguous money.** Amounts returned or charged are integers in the currency's minor unit (cents for USD), with an ISO 4217 currency code. Search price filters may be plain numbers. Show people formatted amounts.
+
+**REQ-21. Follow the site's own fields.** Take input names, fixed choices and required inputs from the site's real form. Don't invent options.
+
+**REQ-22. ISO 8601 dates.** Dates are `YYYY-MM-DD`; add a time and offset when the time matters.
 
 ## 5. Keep it working
 

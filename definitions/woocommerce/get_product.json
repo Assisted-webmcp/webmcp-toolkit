@@ -2,7 +2,7 @@
   "$schema": "../_schema/definition.schema.json",
   "name": "get_product",
   "title": "Get product details",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "specDraft": "2026-11-23",
   "platform": "woocommerce",
   "risk": "read-only",
@@ -26,7 +26,7 @@
     "path": "/wp-json/wc/store/v1/products/{id}"
   },
   "output": {
-    "product": "{id, name, price, regular_price, currency, in_stock, attributes, variations:[{id, attributes, in_stock}], rating, review_count, description_text, permalink}"
+    "product": "{id, name, price, regular_price, currency, in_stock, attributes, variations:[{id, attributes, in_stock}], rating, review_count, description_text, permalink} Amounts are integers in minor units (REQ-20)."
   },
   "rules": [
     "REQ-1",
@@ -35,7 +35,8 @@
     "REQ-10",
     "REQ-11",
     "REQ-13",
-    "REQ-14"
+    "REQ-14",
+    "REQ-20"
   ],
   "examples": [
     {

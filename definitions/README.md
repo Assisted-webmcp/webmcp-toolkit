@@ -4,7 +4,7 @@ Each JSON file defines one WebMCP tool for one platform. A definition says what 
 
 The format is in [`_schema/definition.schema.json`](_schema/definition.schema.json) (JSON Schema 2020-12).
 
-## WooCommerce (v0.1.0, WebMCP draft 2026-11-23)
+## WooCommerce (v0.1.0 to v0.2.0, WebMCP draft 2026-11-23)
 
 | Tool | Risk | What an agent can do | WooCommerce Store API |
 | --- | --- | --- | --- |
@@ -20,9 +20,18 @@ The tools run in the store's own pages with the shopper's own session, so they n
 
 **Before use:** Store API details vary between WooCommerce versions, especially the order endpoint's guest-verification parameters and whether `category` takes a slug or an ID. Check against the store's version.
 
+## Tasks
+
+Files in [`tasks/`](tasks/) describe something a person can do on a website, whatever the platform: how to recognize it, what looks similar but isn't, and a tool template to adapt to the site's real form (rule REQ-21). Format: [`_schema/task.schema.json`](_schema/task.schema.json).
+
+| Task | Risk |
+| --- | --- |
+| [`subscribe_newsletter`](tasks/subscribe_newsletter.json) | consequential |
+| [`contact_us`](tasks/contact_us.json) | consequential |
+
 ## Adding a definition
 
 1. Copy an existing file and change it. Keep `name` in snake_case and describe what, when and what comes back (rule REQ-10).
-2. Set `risk`. Consequential tools must include `confirmation`.
+2. Set `risk`. Consequential tools must include `confirmation`. Set `personalData` if the tool reads or changes account or personal data.
 3. List the rule IDs the tool follows.
 4. Validate it: `npx ajv-cli validate --spec=draft2020 -c ajv-formats -s definitions/_schema/definition.schema.json -d "definitions/**/*.json"` (skip the `_schema` folder).

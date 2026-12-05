@@ -2,7 +2,7 @@
   "$schema": "../_schema/definition.schema.json",
   "name": "add_to_cart",
   "title": "Add to cart",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "specDraft": "2026-11-23",
   "platform": "woocommerce",
   "risk": "reversible",
@@ -51,14 +51,15 @@
     "notes": "Runs in the shopper's own session, so no extra login is needed."
   },
   "output": {
-    "cart": "{items:[{name, quantity, line_total}], items_count, total, currency}"
+    "cart": "{items:[{name, quantity, line_total}], items_count, total, currency} Amounts are integers in minor units (REQ-20)."
   },
   "rules": [
     "REQ-2",
     "REQ-6",
     "REQ-11",
     "REQ-12",
-    "REQ-14"
+    "REQ-14",
+    "REQ-20"
   ],
   "examples": [
     {

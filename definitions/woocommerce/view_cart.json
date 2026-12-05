@@ -2,7 +2,7 @@
   "$schema": "../_schema/definition.schema.json",
   "name": "view_cart",
   "title": "View cart",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "specDraft": "2026-11-23",
   "platform": "woocommerce",
   "risk": "read-only",
@@ -18,12 +18,13 @@
     "path": "/wp-json/wc/store/v1/cart"
   },
   "output": {
-    "cart": "{items:[{name, quantity, line_total}], items_count, subtotal, shipping_estimate, total, currency, coupons}"
+    "cart": "{items:[{name, quantity, line_total}], items_count, subtotal, shipping_estimate, total, currency, coupons} Amounts are integers in minor units (REQ-20)."
   },
   "rules": [
     "REQ-1",
     "REQ-2",
     "REQ-8",
-    "REQ-13"
+    "REQ-13",
+    "REQ-20"
   ]
 }

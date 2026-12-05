@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Assisted-webmcp/webmcp-toolkit/definitions/_schema/task.schema.json",
+  "title": "WebMCP task definition",
+  "description": "One thing a person can do on a website, independent of platform.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "label",
+    "description",
+    "industries",
+    "risk",
+    "signals",
+    "evidence",
+    "tool",
+    "rules"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z]+(_[a-z]+)+$",
+      "description": "Stable verb phrase in snake_case."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "label": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "industries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "description": "Industry ids, or \"any\"."
+    },
+    "risk": {
+      "enum": [
+        "read-only",
+        "reversible",
+        "consequential"
+      ]
+    },
+    "personalData": {
+      "type": "boolean"
+    },
+    "signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "positive",
+        "negative"
+      ],
+      "properties": {
+        "positive": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "negative": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Things that look similar but are not this task."
+        }
+      }
+    },
+    "evidence": {
+      "type": "string",
+      "description": "What must be on the page to say the task exists."
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "description",
+        "inputSchema",
+        "returns"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{2,63}$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 40
+        },
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "type",
+            "additionalProperties"
+          ],
+          "properties": {
+            "type": {
+              "const": "object"
+            },
+            "additionalProperties": {
+              "const": false
+            }
+          }
+        },
+        "confirmation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "message"
+          ],
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          }
+        },
+        "returns": {
+          "type": "string"
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^REQ-\\d+$"
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "risk": {
+        "const": "consequential"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "tool": {
+        "type": "object",
+        "required": [
+          "confirmation"
+        ]
+      }
+    }
+  }
+}
