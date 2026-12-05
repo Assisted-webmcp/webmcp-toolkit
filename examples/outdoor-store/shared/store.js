@@ -168,10 +168,10 @@
         <table class="specs">${specs.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>
         <label class="form-row">Size<select id="size">${p.sizes.map((s) => `<option>${esc(s)}</option>`).join("")}</select></label>
         <button class="btn" id="add">Add to cart</button> ${ex.productActions(p)}
-        ${p.customer_reviews ? `<h3>Customer reviews</h3><p class="meta">A sample of what shoppers wrote.</p>${p.customer_reviews.map((r) => `<p><b>${esc(r.author)}</b> ★ ${r.rating}<br>${esc(r.text)}</p>`).join("")}` : ""}
         <h3>Pickup availability</h3>
         <ul class="stock-list">${stock.map((s) => `<li><span>${esc(s.name)}</span><span class="${s.total ? "in" : "out"}">${s.total ? s.total + " in stock · " + esc(s.pickup) : "Out of stock"}</span></li>`).join("")}</ul>
-      </div></div>`;
+      </div>
+      ${p.customer_reviews ? `<section class="reviews"><h3>Customer reviews</h3><p class="meta">A sample of what shoppers wrote.</p>${p.customer_reviews.map((r) => `<p><b>${esc(r.author)}</b> ★ ${r.rating}<br>${esc(r.text)}</p>`).join("")}</section>` : ""}</div>`;
   }
 
   function cartView() {
