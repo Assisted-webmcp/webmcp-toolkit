@@ -1,0 +1,72 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "buy_gift_card",
+  "version": "0.1.0",
+  "label": "Buy a gift card",
+  "description": "Choose a gift card and add it for purchase.",
+  "industries": [
+    "online_store",
+    "restaurant_food_ordering",
+    "local_business"
+  ],
+  "risk": "consequential",
+  "signals": {
+    "positive": [
+      "A gift card product or page with amounts"
+    ],
+    "negative": [
+      "Gift card balance or redeem field",
+      "Gift wrapping or gift guide",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A gift card can be chosen for purchase.",
+  "tool": {
+    "name": "buy_gift_card",
+    "description": "Choose a gift card amount and open checkout after the person approves. Never pays. Returns whether it was added.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "properties": {
+        "amount": {
+          "type": "integer",
+          "description": "Amount in minor units",
+          "minimum": 1
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 code",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "recipient_email": {
+          "type": "string",
+          "description": "The person's email address",
+          "format": "email",
+          "maxLength": 254
+        }
+      }
+    },
+    "confirmation": {
+      "title": "Buy a gift card?",
+      "message": "An AI agent wants to start buying a gift card for {formatted_amount}."
+    },
+    "returns": "status: 'at_checkout' or 'declined'"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-3",
+    "REQ-4",
+    "REQ-5",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-20",
+    "REQ-21"
+  ]
+}

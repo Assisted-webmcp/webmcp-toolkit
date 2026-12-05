@@ -1,0 +1,57 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "reorder",
+  "version": "0.1.0",
+  "label": "Reorder a past order",
+  "description": "Fill the cart from one of the person's earlier orders.",
+  "industries": [
+    "restaurant_food_ordering",
+    "online_store"
+  ],
+  "risk": "reversible",
+  "personalData": true,
+  "signals": {
+    "positive": [
+      "Order history with a reorder or buy-again control"
+    ],
+    "negative": [
+      "'Order again soon' marketing copy",
+      "Subscription settings",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A reorder control on past orders is on a page.",
+  "tool": {
+    "name": "reorder",
+    "description": "Put the items from one of the person's past orders into the cart. It never pays or places the order. Returns the cart summary.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "order_number"
+      ],
+      "properties": {
+        "order_number": {
+          "type": "string",
+          "description": "Past order number",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      }
+    },
+    "returns": "cart items and total (minor units) with currency"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-4",
+    "REQ-6",
+    "REQ-7",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-20",
+    "REQ-21"
+  ]
+}

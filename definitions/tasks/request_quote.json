@@ -1,0 +1,75 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "request_quote",
+  "version": "0.1.0",
+  "label": "Request a quote",
+  "description": "Ask the business for a price estimate.",
+  "industries": [
+    "lead_gen_services",
+    "local_business",
+    "saas"
+  ],
+  "risk": "consequential",
+  "personalData": true,
+  "signals": {
+    "positive": [
+      "A quote or estimate form"
+    ],
+    "negative": [
+      "Public price list",
+      "Quotations or testimonials",
+      "General contact form with no quote option",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A form for requesting a quote or estimate is on a page.",
+  "tool": {
+    "name": "request_quote",
+    "description": "Request a quote with the person's details after they approve on the page. Returns whether it was sent.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "email",
+        "message"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The person's name",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "The person's email address",
+          "format": "email",
+          "maxLength": 254
+        },
+        "message": {
+          "type": "string",
+          "description": "What they need priced",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      }
+    },
+    "confirmation": {
+      "title": "Request a quote?",
+      "message": "An AI agent wants to request a quote for {name} ({email}): {message}"
+    },
+    "returns": "status: 'sent' or 'declined'"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-3",
+    "REQ-5",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21"
+  ]
+}

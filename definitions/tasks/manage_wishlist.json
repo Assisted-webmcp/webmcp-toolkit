@@ -1,0 +1,63 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "manage_wishlist",
+  "version": "0.1.0",
+  "label": "Save to wishlist",
+  "description": "Add or remove an item on the person's saved list.",
+  "industries": [
+    "online_store"
+  ],
+  "risk": "reversible",
+  "personalData": true,
+  "signals": {
+    "positive": [
+      "A wishlist, favourites or save control on products"
+    ],
+    "negative": [
+      "Add-to-cart control",
+      "Browser bookmark prompt",
+      "Gift registry creation",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A save or wishlist control is on a product.",
+  "tool": {
+    "name": "manage_wishlist",
+    "description": "Add or remove a product on the person's wishlist. Only when they ask to save or unsave it. Returns the updated list.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "action"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Product id",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "action": {
+          "type": "string",
+          "description": "What to do",
+          "enum": [
+            "add",
+            "remove"
+          ]
+        }
+      }
+    },
+    "returns": "wishlist items"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-6",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21"
+  ]
+}

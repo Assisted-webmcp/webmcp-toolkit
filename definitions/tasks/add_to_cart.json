@@ -1,0 +1,59 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "add_to_cart",
+  "version": "0.1.0",
+  "label": "Add to cart",
+  "description": "Put a chosen product in the cart.",
+  "industries": [
+    "online_store"
+  ],
+  "risk": "reversible",
+  "signals": {
+    "positive": [
+      "An add-to-cart control on a product"
+    ],
+    "negative": [
+      "Wishlist or save-for-later control",
+      "Notify-me-when-available control",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A product has an add-to-cart control.",
+  "tool": {
+    "name": "add_to_cart",
+    "description": "Add a product to the person's cart. Only when they ask to add or buy something. Returns the updated cart.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Product id",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "How many",
+          "minimum": 1,
+          "maximum": 5
+        }
+      }
+    },
+    "returns": "cart items and total (minor units) with currency"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-6",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-20",
+    "REQ-21"
+  ]
+}

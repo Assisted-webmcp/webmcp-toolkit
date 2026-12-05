@@ -1,0 +1,61 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "choose_pickup_or_delivery",
+  "version": "0.1.0",
+  "label": "Choose pickup or delivery",
+  "description": "Set how an order will be received.",
+  "industries": [
+    "restaurant_food_ordering",
+    "online_store"
+  ],
+  "risk": "reversible",
+  "signals": {
+    "positive": [
+      "Pickup and delivery choices before or during ordering"
+    ],
+    "negative": [
+      "Shipping policy text",
+      "Store locator alone",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "Both or one of pickup and delivery can be selected.",
+  "tool": {
+    "name": "choose_pickup_or_delivery",
+    "description": "Set whether the order is for pickup or delivery, and which location, when the person says. Returns the choice shown on the page.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "order_type"
+      ],
+      "properties": {
+        "order_type": {
+          "type": "string",
+          "description": "How to receive it",
+          "enum": [
+            "pickup",
+            "delivery"
+          ]
+        },
+        "location_id": {
+          "type": "string",
+          "description": "Pickup location id",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "returns": "order type and location"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-6",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "take_quiz",
+  "version": "0.1.0",
+  "label": "Take the product finder quiz",
+  "description": "Answer guided questions to get a recommendation.",
+  "industries": [
+    "online_store"
+  ],
+  "risk": "read-only",
+  "signals": {
+    "positive": [
+      "A quiz or finder link that asks questions and recommends products"
+    ],
+    "negative": [
+      "Customer survey or feedback form",
+      "Search filters",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A quiz that ends in recommendations is linked or shown.",
+  "tool": {
+    "name": "take_quiz",
+    "description": "Open the site's product finder quiz and answer with the person's choices. Use it when they are unsure what to buy. Returns recommendations.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "answers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "description": "Chosen options, in question order"
+        }
+      }
+    },
+    "returns": "next question and its options, or recommended products"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21"
+  ]
+}

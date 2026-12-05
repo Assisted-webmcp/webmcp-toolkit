@@ -1,0 +1,55 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "switch_region_or_currency",
+  "version": "0.1.0",
+  "label": "Switch region or currency",
+  "description": "Change the country, language or currency shown.",
+  "industries": [
+    "any"
+  ],
+  "risk": "reversible",
+  "signals": {
+    "positive": [
+      "A country, language or currency selector"
+    ],
+    "negative": [
+      "Store locator",
+      "Shipping address form",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A selector that changes the site's region or currency is on a page.",
+  "tool": {
+    "name": "switch_region_or_currency",
+    "description": "Change the site's region or currency to one it offers, when the person asks. Returns what is now selected.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "region": {
+          "type": "string",
+          "description": "A region offered by the site",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 code",
+          "pattern": "^[A-Z]{3}$"
+        }
+      }
+    },
+    "returns": "selected region and currency"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-6",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "search_products",
+  "version": "0.1.0",
+  "label": "Search products",
+  "description": "Find products in the catalogue.",
+  "industries": [
+    "online_store"
+  ],
+  "risk": "read-only",
+  "signals": {
+    "positive": [
+      "A search box or product listing with names and prices"
+    ],
+    "negative": [
+      "Site-wide article or help search",
+      "Vendor search inside a consent banner",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "Products with names are listed or searchable.",
+  "tool": {
+    "name": "search_products",
+    "description": "Search the store's products by keywords. Use it when the person describes what they want. Returns matching products with price and stock.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Keywords",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      }
+    },
+    "returns": "matching products with id, name, price (minor units), currency and availability"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-8",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-13",
+    "REQ-14",
+    "REQ-18",
+    "REQ-20",
+    "REQ-21"
+  ]
+}

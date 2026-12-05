@@ -1,0 +1,62 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "track_order",
+  "version": "0.1.0",
+  "label": "Track an order",
+  "description": "See the status of the person's own order.",
+  "industries": [
+    "online_store",
+    "restaurant_food_ordering"
+  ],
+  "risk": "read-only",
+  "personalData": true,
+  "signals": {
+    "positive": [
+      "An order status or tracking form or account page"
+    ],
+    "negative": [
+      "Shipping policy text",
+      "Analytics tracking notices",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A way to look up an order is on a page.",
+  "tool": {
+    "name": "track_order",
+    "description": "Get the status of the person's own order using the order number and the email used. Returns status and tracking, not addresses or payment details.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "order_number"
+      ],
+      "properties": {
+        "order_number": {
+          "type": "string",
+          "description": "Order number",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "description": "The person's email address",
+          "format": "email",
+          "maxLength": 254
+        }
+      }
+    },
+    "returns": "order status and tracking"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-7",
+    "REQ-8",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-13",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21"
+  ]
+}

@@ -23,8 +23,8 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^[a-z]+(_[a-z]+)+$",
-      "description": "Stable verb phrase in snake_case."
+      "pattern": "^[a-z]+(_[a-z]+)*$",
+      "description": "Stable verb or verb phrase in snake_case."
     },
     "version": {
       "type": "string",

@@ -1,0 +1,70 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "order_food",
+  "version": "0.1.0",
+  "label": "Build a food order",
+  "description": "Add menu items to an order, without paying.",
+  "industries": [
+    "restaurant_food_ordering"
+  ],
+  "risk": "reversible",
+  "signals": {
+    "positive": [
+      "A menu whose items can be added to an order"
+    ],
+    "negative": [
+      "A menu shown as text or PDF only",
+      "Link out to a third-party delivery app",
+      "Catering inquiry form",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "Menu items have a control that adds them to an order.",
+  "tool": {
+    "name": "order_food",
+    "description": "Add menu items to the person's order. It never pays or places the order: the person checks out themselves. Returns the order summary.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "description": "Menu item id",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "How many",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "description": "Options the menu offers"
+        }
+      }
+    },
+    "returns": "order items and total (minor units) with currency"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-4",
+    "REQ-6",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-19",
+    "REQ-20",
+    "REQ-21"
+  ]
+}

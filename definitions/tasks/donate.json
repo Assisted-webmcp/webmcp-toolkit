@@ -1,0 +1,74 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "donate",
+  "version": "0.1.0",
+  "label": "Donate",
+  "description": "Start a donation.",
+  "industries": [
+    "nonprofit"
+  ],
+  "risk": "consequential",
+  "signals": {
+    "positive": [
+      "A donate form or control with amounts"
+    ],
+    "negative": [
+      "Text mentioning past donations",
+      "Volunteer sign-up",
+      "Checkout for a product",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A donation can be started from a page.",
+  "tool": {
+    "name": "donate",
+    "description": "Fill in a donation amount and frequency and open the donation page after the person approves. Never pays. Returns whether it opened.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "properties": {
+        "amount": {
+          "type": "integer",
+          "description": "Amount in minor units",
+          "minimum": 1
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 code",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "frequency": {
+          "type": "string",
+          "description": "How often",
+          "enum": [
+            "once",
+            "monthly",
+            "yearly"
+          ]
+        }
+      }
+    },
+    "confirmation": {
+      "title": "Start this donation?",
+      "message": "An AI agent wants to start a {formatted_amount} donation."
+    },
+    "returns": "status: 'at_checkout' or 'declined'"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-3",
+    "REQ-4",
+    "REQ-5",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-20",
+    "REQ-21"
+  ]
+}

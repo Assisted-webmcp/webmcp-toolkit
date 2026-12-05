@@ -1,0 +1,53 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "find_locations",
+  "version": "0.1.0",
+  "label": "Find locations",
+  "description": "Find the business's branches, hours and addresses.",
+  "industries": [
+    "restaurant_food_ordering",
+    "local_business",
+    "online_store"
+  ],
+  "risk": "read-only",
+  "signals": {
+    "positive": [
+      "A store locator or locations page with addresses"
+    ],
+    "negative": [
+      "A single mailing address in the footer",
+      "Shipping destination selector",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "At least one physical address or a locator is on a page.",
+  "tool": {
+    "name": "find_locations",
+    "description": "Find the business's locations near a place, with address and opening hours. Use it when the person asks where or when to visit.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "near": {
+          "type": "string",
+          "description": "City, area or postal code",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      }
+    },
+    "returns": "locations with name, address, hours"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-8",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-13",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21"
+  ]
+}

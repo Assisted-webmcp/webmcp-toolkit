@@ -1,0 +1,67 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "subscribe_and_save",
+  "version": "0.1.0",
+  "label": "Subscribe and save",
+  "description": "Start a repeat delivery of a product.",
+  "industries": [
+    "online_store"
+  ],
+  "risk": "consequential",
+  "personalData": true,
+  "signals": {
+    "positive": [
+      "A repeat-delivery or subscribe-and-save option on a product, with a frequency"
+    ],
+    "negative": [
+      "Newsletter sign-up",
+      "Software subscription pricing",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A product offers a recurring purchase option.",
+  "tool": {
+    "name": "subscribe_and_save",
+    "description": "Set up a repeat delivery choice for a product after the person approves, then leave payment to them. Returns whether it was added.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "frequency"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Product id",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "frequency": {
+          "type": "string",
+          "description": "A frequency offered by the site",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "confirmation": {
+      "title": "Start a repeat delivery?",
+      "message": "An AI agent wants to add {id} on repeat, every {frequency}, at {formatted_price}."
+    },
+    "returns": "status: 'added' or 'declined', with price (minor units) and currency"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-3",
+    "REQ-4",
+    "REQ-5",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-20",
+    "REQ-21"
+  ]
+}
