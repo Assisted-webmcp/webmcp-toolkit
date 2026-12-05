@@ -28,7 +28,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "search_menu",
       risk: "read-only",
-      description: "Find or browse menu items, e.g. 'vegetarian soup'. Start here: other tools need an item id from this. Filter by category, diet or maximum price. Returns up to 20 items and shows them on the page.",
+      description: "Find or browse menu items, e.g. 'vegetarian soup'. Start here: other tools need an item id from this. Filter by category, diet or maximum price. Returns up to 20 items and shows them on the page. If more than one fits and nothing the person said decides between them, ask which one; don't choose for them.",
       inputSchema: object({ query: { type: "string", maxLength: 100, description: "Keywords, e.g. 'lentil'" }, category: { type: "string", enum: CATEGORIES }, diet: { type: "string", enum: ["vegetarian", "vegan", "gluten-free"] }, max_price: { type: "number", description: "Maximum price in dollars" } }),
       execute: (input) => { const list = store.search(input); store.showResults(input); return { count: list.length, results: list.slice(0, 20).map(summary) }; },
     },
@@ -59,7 +59,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "add_to_order",
       risk: "reversible",
-      description: "Add a menu item to the person's order, with its choices. Only when they ask to add or order something. Needs an id from search_menu. It never pays or places the order.",
+      description: "Add a menu item to the person's order, with its choices. Only when they ask to add or order something. Needs an id from search_menu. It never pays or places the order. If more than one fits and nothing the person said decides between them, ask which one; don't choose for them.",
       inputSchema: object({ id: { type: "string" }, quantity: { type: "integer", minimum: 1, maximum: 10 }, size: { type: "string", enum: ["cup", "bowl"] }, bread: { type: "string", enum: ["sourdough", "rye", "gluten-free"] }, addons: { type: "array", items: { type: "string", enum: ["avocado", "cheddar", "extra-bread"] }, maxItems: 3 } }, ["id"]),
       execute: ({ id, ...choices }) => { const o = store.addItem(id, choices); store.go("#/order"); return o; },
     },
@@ -94,7 +94,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
         if (!o.items) throw new Error("The order is empty");
         return { title: "Go to checkout?", body: `An AI agent wants to take you to checkout with ${o.items} item(s), $${o.subtotal.toFixed(2)}, for ${o.order_type} at ${o.location}. You'll place the order yourself.` };
       },
-      execute: () => { store.go("#/checkout"); return { status: "at_checkout", message: "Checkout is open. The person will place the order themselves." }; },
+      execute: () => { store.go("#/checkout"); return { status: "at_checkout", message: "Checkout is open. The person enters their name and email and places the order. No order or confirmation has been sent." }; },
     },
     {
       name: "request_catering",

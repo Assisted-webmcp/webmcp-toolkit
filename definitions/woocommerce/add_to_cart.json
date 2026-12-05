@@ -2,11 +2,11 @@
   "$schema": "../_schema/definition.schema.json",
   "name": "add_to_cart",
   "title": "Add to cart",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "specDraft": "2026-11-23",
   "platform": "woocommerce",
   "risk": "reversible",
-  "description": "Add a product, with its size or color if it has them, to the shopper's cart. The shopper sees the cart update and can remove it. Returns the updated cart summary.",
+  "description": "Add a product, with its size or color if it has them, to the shopper's cart. The shopper sees the cart update and can remove it. Returns the updated cart summary. If a required choice such as size is missing, or several items fit, ask the person.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -59,7 +59,8 @@
     "REQ-11",
     "REQ-12",
     "REQ-14",
-    "REQ-20"
+    "REQ-20",
+    "REQ-23"
   ],
   "examples": [
     {

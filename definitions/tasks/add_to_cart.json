@@ -1,7 +1,7 @@
 {
   "$schema": "../_schema/task.schema.json",
   "id": "add_to_cart",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "label": "Add to cart",
   "description": "Put a chosen product in the cart.",
   "industries": [
@@ -21,7 +21,7 @@
   "evidence": "A product has an add-to-cart control.",
   "tool": {
     "name": "add_to_cart",
-    "description": "Add a product to the person's cart. Only when they ask to add or buy something. Returns the updated cart.",
+    "description": "Add a product to the person's cart. Only when they ask to add or buy something. Returns the updated cart. If a required choice such as size is missing, or several items fit, ask the person.",
     "inputSchema": {
       "type": "object",
       "additionalProperties": false,
@@ -54,6 +54,7 @@
     "REQ-14",
     "REQ-18",
     "REQ-20",
-    "REQ-21"
+    "REQ-21",
+    "REQ-23"
   ]
 }

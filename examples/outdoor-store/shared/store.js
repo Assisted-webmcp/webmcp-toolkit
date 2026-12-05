@@ -82,6 +82,9 @@
     },
     addToCart(id, size, qty = 1) {
       const p = api.get(id); if (!p) throw new Error("No product with id " + id);
+      // REQ-23: use a size only when there is no choice to make.
+      if (!size && p.sizes.length === 1) size = p.sizes[0];
+      if (!size) throw new Error(`Which size for ${p.name}? Ask the person: ${p.sizes.join(", ")}`);
       if (!p.sizes.includes(size)) throw new Error("Size must be one of: " + p.sizes.join(", "));
       const line = state.cart.find((l) => l.id === id && l.size === size);
       if (line) line.qty += qty; else state.cart.push({ id, size, qty });

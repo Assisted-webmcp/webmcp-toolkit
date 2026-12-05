@@ -23,7 +23,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "search_products",
       risk: "read-only",
-      description: "Find or browse the store's outdoor gear, e.g. 'find a tent in Denver'. Start here: other tools need a product id from this. You can pass plain English in query ('2-person tents in denver under $400') and it is turned into filters, or set the filters directly: category, price, weight, tent capacity, sleeping-bag temperature rating and in-stock at a pickup store (seattle, denver, portland). Returns up to 8 matches with key specs and the filters it applied. Also updates the store page to show the same results.",
+      description: "Find or browse the store's outdoor gear, e.g. 'find a tent in Denver'. Start here: other tools need a product id from this. You can pass plain English in query ('2-person tents in denver under $400') and it is turned into filters, or set the filters directly: category, price, weight, tent capacity, sleeping-bag temperature rating and in-stock at a pickup store (seattle, denver, portland). Returns up to 8 matches with key specs and the filters it applied. Also updates the store page to show the same results. If more than one fits and nothing the person said decides between them, ask which one; don't choose for them.",
       inputSchema: {
         type: "object",
         properties: {
@@ -75,8 +75,8 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "add_to_cart",
       risk: "reversible",
-      description: "Add a product in a given size to the shopper's cart. Only when the shopper asks to add or buy something, never to find products or check stock. Needs an id from search_products. The shopper sees the cart update and can remove it.",
-      inputSchema: { type: "object", properties: { id: { type: "string" }, size: { type: "string" }, qty: { type: "integer", minimum: 1, maximum: 3 } }, required: ["id", "size"], additionalProperties: false },
+      description: "Add a product in a given size to the shopper's cart. Only when the shopper asks to add or buy something, never to find products or check stock. Needs an id from search_products. The shopper sees the cart update and can remove it. If more than one fits and nothing the person said decides between them, ask which one; don't choose for them.",
+      inputSchema: { type: "object", properties: { id: { type: "string" }, size: { type: "string" }, qty: { type: "integer", minimum: 1, maximum: 3 } }, required: ["id"], additionalProperties: false },
       execute: ({ id, size, qty = 1 }) => store.addToCart(id, size, qty),
     },
     {
@@ -101,7 +101,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
       },
       execute: () => {
         store.go("#/checkout");
-        return { status: "at_checkout", message: "Checkout is open. The shopper will place the order themselves." };
+        return { status: "at_checkout", message: "Checkout is open. The shopper will place the order themselves. No order or confirmation has been sent." };
       },
     },
   ];

@@ -4,7 +4,7 @@ Each JSON file defines one WebMCP tool for one platform. A definition says what 
 
 The format is in [`_schema/definition.schema.json`](_schema/definition.schema.json) (JSON Schema 2020-12).
 
-## WooCommerce (v0.1.0 to v0.2.0, WebMCP draft 2026-11-23)
+## WooCommerce (v0.1.0 to v0.3.0, WebMCP draft 2026-11-23)
 
 | Tool | Risk | What an agent can do | WooCommerce Store API |
 | --- | --- | --- | --- |
