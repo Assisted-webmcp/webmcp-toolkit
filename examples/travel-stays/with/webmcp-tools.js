@@ -13,7 +13,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     // Some clients send plain text instead of an object. For search, treat it as the query.
     coerceInput: (tool, text) => (tool === "search_stays" ? { query: text } : undefined),
     // REQ-17: log tool calls without personal data. Booking codes and last names stay out of the log.
-    redact: (input) => { const o = { ...input }; if ("last_name" in o) o.last_name = "[removed]"; if ("code" in o) o.code = "[removed]"; return o; },
+    redact: (input) => { const o = { ...input }; if ("last_name" in o) o.last_name = "[removed]"; if ("code" in o) o.code = "[removed]"; for (const k of ["name", "email"]) if (k in o) o[k] = "[removed]"; return o; },
   });
 
   const MAX_RESULTS = 8;
@@ -129,20 +129,21 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "start_checkout",
       risk: "consequential",
-      description: "Take the traveler to checkout with the stays held in their trip. The traveler must approve this on the page. The agent never enters payment or personal details and never completes the booking: the traveler does that.",
-      inputSchema: { type: "object", properties: {}, additionalProperties: false },
-      confirmation: () => {
+      description: "Take the traveler to checkout with the stays held in their trip. The traveler must approve this on the page. Pass name and email only if the traveler gave them, to fill in the form. The agent never enters payment details and never completes the booking: the traveler does that.",
+      inputSchema: { type: "object", properties: { name: { type: "string", maxLength: 100 }, email: { type: "string", format: "email", maxLength: 254 } }, additionalProperties: false },
+      confirmation: ({ input }) => {
         const t = store.trip();
         if (!t.count) throw new Error("Trip is empty");
         if (!t.all_available) throw new Error("A held stay is no longer available. Check the trip.");
         return {
           title: "Go to checkout?",
-          body: `An AI agent wants to take you to checkout with ${t.count} stay(s), $${t.total_usd} in total. You'll enter your details and place the booking yourself.`,
+          body: `An AI agent wants to take you to checkout with ${t.count} stay(s), $${t.total_usd} in total. ${input.name || input.email ? "It will fill in: " + [input.name, input.email].filter(Boolean).join(", ") + ". " : ""}You'll check your details and place the booking yourself.`,
         };
       },
-      execute: () => {
+      execute: (input) => {
+        store.prefill(input);
         store.go("#/checkout");
-        return { status: "at_checkout", message: "Checkout is open. The traveler will enter their details and book themselves. Nothing is booked and no confirmation has been sent." };
+        return { status: "at_checkout", message: "Checkout is open. The traveler checks or enters their details and books themselves. Nothing is booked and no confirmation has been sent." };
       },
     },
     {

@@ -1,7 +1,7 @@
 {
   "$schema": "../_schema/task.schema.json",
   "id": "book_appointment",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "label": "Book an appointment",
   "description": "Book a time for a service.",
   "industries": [
@@ -44,6 +44,16 @@
         "time": {
           "type": "string",
           "description": "Start time the site offers"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "The person's name, only if they gave it"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Phone number, only if they gave it"
         }
       }
     },

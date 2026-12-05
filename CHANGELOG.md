@@ -12,6 +12,7 @@ The standard is the rules, definitions and schemas in this repo, released togeth
 | Change | What | Score impact |
 | --- | --- | --- |
 | added | REQ-23, ask don't guess | may lower scores |
+| changed | REQ-18: contact details the person gave may fill a form for them to submit; `book_appointment` 0.2.0 accepts name and phone | none |
 | changed | `add_to_cart` definition 0.3.0; `add_to_cart` and `order_food` tasks 0.2.0 follow REQ-23 | may lower scores |
 | changed | Outdoor store example gains store extras; its `expected.json` now requires them | may lower scores |
 | added | `book_appointment`, `reschedule_booking`, `get_pricing` tasks; `cancel_booking` 0.2.0 covers local businesses | may lower scores |

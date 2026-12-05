@@ -63,7 +63,7 @@ Tool results give money as integer cents with `"currency": "USD"` (`34900` is $3
 | `view_trip` | read-only | none | Held stays, dates, totals |
 | `get_booking_status` | read-only, own bookings only | `code`, `last_name` | Status, stay, dates, guests, total and free-cancellation deadline. No contact details (REQ-7, REQ-8). |
 | `hold_room` | reversible: runs, shown on page | `id`, `check_in`, `check_out`, `guests` | Holds a stay in the trip. Nothing is charged. Needs dates that were free. |
-| `start_checkout` | consequential: traveler must approve | none | Asks the traveler on the page, then opens checkout. Never pays or books (REQ-4). |
+| `start_checkout` | consequential: traveler must approve | none (`name`, `email`) | Asks the traveler on the page, then opens checkout with any details they gave filled in. Never pays or books (REQ-4). |
 | `cancel_booking` | consequential: traveler must approve | `code`, `last_name` | Asks the traveler on the page, showing the refund, then cancels their own booking. |
 
 The tools are defined in `with/webmcp-tools.js`. The rules (risk levels, confirmation, declined-stays-declined, input checks, rate limit, log) and the code that depends on the WebMCP draft API come from [`packages/guard`](../../packages/guard/), through the `with/guard` symlink. The Pages workflow swaps in a real copy when it deploys.

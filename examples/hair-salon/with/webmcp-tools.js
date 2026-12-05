@@ -5,7 +5,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
 (function () {
   const store = window.DemoStore;
   // REQ-17: booking codes and last names stay out of the log.
-  const guard = createGuard({ redact: (input) => Object.fromEntries(Object.entries(input || {}).map(([k, v]) => [k, ["code", "last_name"].includes(k) ? "[removed]" : v])) });
+  const guard = createGuard({ redact: (input) => Object.fromEntries(Object.entries(input || {}).map(([k, v]) => [k, ["code", "first_name", "last_name", "phone"].includes(k) ? "[removed]" : v])) });
 
   const SERVICES = ["cut-short", "cut-long", "colour-root", "colour-full", "blowdry", "beard"];
   const STYLISTS = ["any", "ana", "ben", "mira"];
@@ -41,10 +41,10 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     {
       name: "book_appointment",
       risk: "consequential",
-      description: "Start booking a time the person chose. They approve on the page, then type their own name and phone and confirm. Ask which time and stylist they want ('any' only if they don't mind).",
-      inputSchema: object({ service_id: service, date, time, stylist: { type: "string", enum: STYLISTS } }, ["service_id", "date", "time", "stylist"]),
-      confirmation: ({ input }) => ({ title: "Start this booking?", body: `An AI agent wants to start booking ${name(input.service_id)} on ${input.date} at ${input.time}${input.stylist === "any" ? "" : " with " + input.stylist}. You enter your details and confirm.` }),
-      execute: ({ service_id, date, time, stylist }) => { store.draft(service_id, date, time, stylist); return { status: "awaiting_details", message: "Not booked yet. The person must enter their details on the page and confirm." }; },
+      description: "Start booking a time the person chose. After they approve, the details form opens; pass first_name, last_name and phone only if they gave them, never invented. They check the form and confirm. Ask which time and stylist they want ('any' only if they don't mind).",
+      inputSchema: object({ service_id: service, date, time, stylist: { type: "string", enum: STYLISTS }, first_name: { type: "string", maxLength: 100 }, last_name: { type: "string", maxLength: 100 }, phone: { type: "string", maxLength: 30 } }, ["service_id", "date", "time", "stylist"]),
+      confirmation: ({ input }) => ({ title: "Start this booking?", body: `An AI agent wants to start booking ${name(input.service_id)} on ${input.date} at ${input.time}${input.stylist === "any" ? "" : " with " + input.stylist}.${[input.first_name, input.last_name, input.phone].some(Boolean) ? " It will fill in: " + [input.first_name, input.last_name, input.phone].filter(Boolean).join(", ") + "." : ""} You check your details and confirm.` }),
+      execute: ({ service_id, date, time, stylist, ...details }) => { store.draft(service_id, date, time, stylist, details); return { status: "awaiting_confirmation", message: "Not booked yet. The person must check or complete their details on the page and confirm." }; },
     },
     {
       name: "get_appointment",
