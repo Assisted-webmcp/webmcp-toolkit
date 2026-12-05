@@ -4,13 +4,13 @@ Open-source definitions, rules and examples for making websites work with AI age
 
 From [Assisted WebMCP](https://github.com/Assisted-webmcp).
 
-**Try it:** [live demos](https://assisted-webmcp.github.io/webmcp-toolkit/) of a shop, a travel site and a restaurant, each built with and without WebMCP.
+**Try it:** [live demos](https://assisted-webmcp.github.io/webmcp-toolkit/) of a shop, a travel site, a restaurant and a salon, each built with and without WebMCP.
 
 ## What's here
 
 | Folder | What it is |
 | --- | --- |
-| [`examples/`](examples/) | Live demos, each built with and without WebMCP: an [outdoor store](https://assisted-webmcp.github.io/webmcp-toolkit/outdoor-store/) (shopping) a [boutique stays site](https://assisted-webmcp.github.io/webmcp-toolkit/travel-stays/) (travel) and a [restaurant](https://assisted-webmcp.github.io/webmcp-toolkit/restaurant-ordering/) (food ordering). [All examples](https://assisted-webmcp.github.io/webmcp-toolkit/) |
+| [`examples/`](examples/) | Live demos, each built with and without WebMCP: an [outdoor store](https://assisted-webmcp.github.io/webmcp-toolkit/outdoor-store/) (shopping), a [boutique stays site](https://assisted-webmcp.github.io/webmcp-toolkit/travel-stays/) (travel), a [restaurant](https://assisted-webmcp.github.io/webmcp-toolkit/restaurant-ordering/) (food ordering) and a [hair salon](https://assisted-webmcp.github.io/webmcp-toolkit/hair-salon/) (appointments). [All examples](https://assisted-webmcp.github.io/webmcp-toolkit/) |
 | [`definitions/`](definitions/) | Ready-made tool definitions, starting with WooCommerce: search, product details, stock, cart, order status and checkout. [`tasks/`](definitions/tasks/) describes common tasks independent of platform |
 | [`rules/RULES.md`](rules/RULES.md) | 23 rules for safe, useful tools: read-only first, confirmation for risky actions, agents never pay, only the person's own data |
 | [`packages/guard/`](packages/guard/) | A small JavaScript wrapper that enforces the rules around each tool: risk levels, on-page confirmation, input checks, rate limits and a log. Not on npm yet. `guard-server` and `cli` are placeholders |

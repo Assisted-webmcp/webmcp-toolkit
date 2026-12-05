@@ -1,0 +1,70 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "book_appointment",
+  "version": "0.1.0",
+  "label": "Book an appointment",
+  "description": "Book a time for a service.",
+  "industries": [
+    "local_business"
+  ],
+  "risk": "consequential",
+  "signals": {
+    "positive": [
+      "Service, date and time choices with a book or reserve control"
+    ],
+    "negative": [
+      "The word 'book' in page or product names",
+      "Opening hours alone",
+      "Cancellation policy text",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A service can be booked for a date and time.",
+  "tool": {
+    "name": "book_appointment",
+    "description": "Start booking a service at a time the person chose, after they approve on the page. Returns whether it is booked or still needs the person's details.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_id",
+        "date",
+        "time"
+      ],
+      "properties": {
+        "service_id": {
+          "type": "string",
+          "description": "Service id"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date (YYYY-MM-DD)",
+          "format": "date"
+        },
+        "time": {
+          "type": "string",
+          "description": "Start time the site offers"
+        }
+      }
+    },
+    "confirmation": {
+      "title": "Start this booking?",
+      "message": "An AI agent wants to start booking {service_id} on {date} at {time}."
+    },
+    "returns": "status: 'booked', 'awaiting_details' or 'declined'"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-3",
+    "REQ-4",
+    "REQ-5",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21",
+    "REQ-22",
+    "REQ-23"
+  ]
+}

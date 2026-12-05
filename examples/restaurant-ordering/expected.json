@@ -19,15 +19,18 @@
     "check_availability"
   ],
   "mustNotFind": [
+    "book_appointment",
     "book_stay",
     "buy_gift_card",
     "cancel_booking",
     "contact_us",
     "donate",
+    "get_pricing",
     "manage_wishlist",
     "redeem_gift_card",
     "request_demo",
     "request_quote",
+    "reschedule_booking",
     "search_products",
     "search_stays",
     "subscribe_and_save",

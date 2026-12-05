@@ -1,0 +1,77 @@
+{
+  "$schema": "../_schema/task.schema.json",
+  "id": "reschedule_booking",
+  "version": "0.1.0",
+  "label": "Reschedule a booking",
+  "description": "Move the person's own booking to another time.",
+  "industries": [
+    "local_business",
+    "travel_events"
+  ],
+  "risk": "consequential",
+  "personalData": true,
+  "signals": {
+    "positive": [
+      "A manage-booking page with a reschedule or change-time control"
+    ],
+    "negative": [
+      "Rescheduling policy text with no control",
+      "Cancel-only page",
+      "Cookie or consent banner"
+    ]
+  },
+  "evidence": "A way to find an existing booking and change its time is on a page.",
+  "tool": {
+    "name": "reschedule_booking",
+    "description": "Move the person's own booking to a new date and time after they approve on the page. Returns the new booking details.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "last_name",
+        "date"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Booking code",
+          "maxLength": 40
+        },
+        "last_name": {
+          "type": "string",
+          "description": "Last name on the booking",
+          "maxLength": 100
+        },
+        "date": {
+          "type": "string",
+          "description": "New date (YYYY-MM-DD)",
+          "format": "date"
+        },
+        "time": {
+          "type": "string",
+          "description": "New start time"
+        }
+      }
+    },
+    "confirmation": {
+      "title": "Move this booking?",
+      "message": "An AI agent wants to move booking {code} to {date}."
+    },
+    "returns": "status, new date and time"
+  },
+  "rules": [
+    "REQ-2",
+    "REQ-3",
+    "REQ-5",
+    "REQ-7",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-14",
+    "REQ-18",
+    "REQ-21",
+    "REQ-22",
+    "REQ-23"
+  ]
+}

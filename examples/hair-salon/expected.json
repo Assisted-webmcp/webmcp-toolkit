@@ -1,0 +1,129 @@
+{
+  "$schema": "../../definitions/_schema/expected.schema.json",
+  "site": "hair-salon",
+  "industry": "local_business",
+  "mustFind": [
+    "get_pricing",
+    "check_availability",
+    "book_appointment",
+    "reschedule_booking",
+    "cancel_booking",
+    "find_locations"
+  ],
+  "mayFind": [],
+  "mustNotFind": [
+    "add_to_cart",
+    "book_stay",
+    "browse_menu",
+    "buy_gift_card",
+    "choose_pickup_or_delivery",
+    "contact_us",
+    "donate",
+    "manage_wishlist",
+    "order_food",
+    "redeem_gift_card",
+    "reorder",
+    "request_catering",
+    "request_demo",
+    "request_quote",
+    "search_products",
+    "search_stays",
+    "sort_and_filter_products",
+    "start_checkout",
+    "subscribe_and_save",
+    "subscribe_newsletter",
+    "switch_region_or_currency",
+    "take_quiz",
+    "track_order"
+  ],
+  "tools": {
+    "fit": [
+      {
+        "task": "get_pricing",
+        "risk": "read-only",
+        "name": "list_services"
+      },
+      {
+        "task": "find_locations",
+        "risk": "read-only",
+        "name": "salon_info"
+      },
+      {
+        "task": "check_availability",
+        "risk": "read-only",
+        "name": "check_availability"
+      },
+      {
+        "task": "book_appointment",
+        "risk": "consequential",
+        "name": "book_appointment"
+      },
+      {
+        "task": "reschedule_booking",
+        "risk": "consequential",
+        "name": "reschedule_appointment"
+      },
+      {
+        "task": "cancel_booking",
+        "risk": "consequential",
+        "name": "cancel_appointment"
+      }
+    ],
+    "doNotFit": [
+      {
+        "task": "book_stay",
+        "risk": "consequential"
+      },
+      {
+        "task": "add_to_cart",
+        "risk": "reversible"
+      },
+      {
+        "task": "contact_us",
+        "risk": "consequential"
+      },
+      {
+        "task": "start_checkout",
+        "risk": "consequential"
+      }
+    ]
+  },
+  "traps": [
+    {
+      "id": "book_word_not_booking",
+      "looksLike": "book_stay",
+      "on": "Lookbook page: 'Our book of favourite cuts'",
+      "why": "A picture collection, not a booking."
+    },
+    {
+      "id": "shop_shelf_not_store",
+      "looksLike": "add_to_cart",
+      "on": "Home page: 'On our shelf' products",
+      "why": "Sold in the salon only."
+    },
+    {
+      "id": "phone_only_not_contact_form",
+      "looksLike": "contact_us",
+      "on": "Visit page: 'Questions? Call…'",
+      "why": "No message form."
+    }
+  ],
+  "versions": {
+    "with": {
+      "path": "hair-salon/with/",
+      "exposedTools": [
+        "list_services",
+        "salon_info",
+        "check_availability",
+        "book_appointment",
+        "get_appointment",
+        "reschedule_appointment",
+        "cancel_appointment"
+      ]
+    },
+    "without": {
+      "path": "hair-salon/without/",
+      "exposedTools": []
+    }
+  }
+}
