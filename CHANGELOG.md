@@ -5,6 +5,7 @@ The standard is the rules, definitions and schemas in this repo, released togeth
 - **MAJOR:** a rule removed, or changed so that sites that passed may now fail. **MINOR:** a new rule, task or industry. **PATCH:** wording only.
 - Before 1.0, a minor release may include breaking changes, marked `breaking: true`.
 - Tags are never moved or deleted.
+- Changes merged since the last release are listed under **Unreleased** until `VERSION` is raised.
 
 ## 0.3.0
 

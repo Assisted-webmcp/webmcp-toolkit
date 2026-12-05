@@ -17,7 +17,18 @@ From [Assisted WebMCP](https://github.com/Assisted-webmcp).
 
 ## Releases
 
-The rules and definitions are released together, with a machine-readable [`standard.json`](standard.json). See [CHANGELOG.md](CHANGELOG.md).
+The rules and definitions are released together as `standard-vX.Y.Z`. **Pin a release, not `main`:** `main` can be ahead of the latest release while still showing its version number.
+
+Each [release](https://github.com/Assisted-webmcp/webmcp-toolkit/releases) has `standard.json` (the machine-readable list, with the commit), a `.tar.gz` with the rules, definitions and schemas, and `SHA256SUMS`:
+
+```sh
+mkdir webmcp-standard && cd webmcp-standard
+gh release download standard-v0.3.0 -R Assisted-webmcp/webmcp-toolkit
+shasum -a 256 -c SHA256SUMS
+tar -xzf webmcp-standard-0.3.0.tar.gz
+```
+
+To publish a release, raise `VERSION`, update [CHANGELOG.md](CHANGELOG.md), run `node scripts/build-standard.mjs`, and merge to `main`.
 
 ## How it works
 

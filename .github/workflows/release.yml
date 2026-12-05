@@ -1,11 +1,18 @@
 name: Release the standard
 
+# A merge to main that changes VERSION publishes standard-v<VERSION>.
+# Release candidates (standard-vX.Y.Z-rc.N) are published by pushing the tag by hand.
 on:
   push:
+    branches: [main]
+    paths: [VERSION]
     tags: ["standard-v*"]
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-standard
 
 jobs:
   release:
@@ -15,17 +22,47 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check the tag matches VERSION and build the release manifest
-        run: |
-          version="${GITHUB_REF_NAME#standard-v}"
-          test "${version%%-rc.*}" = "$(cat VERSION)"
-          node scripts/build-standard.mjs --check
-          mkdir out
-          node scripts/build-standard.mjs --commit "$GITHUB_SHA" > out/standard.json
-      - name: Create the release
+      - name: Work out the tag
+        id: tag
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag="$GITHUB_REF_NAME"
+            version="${tag#standard-v}"
+            test "${version%%-rc.*}" = "$(cat VERSION)"
+          else
+            tag="standard-v$(cat VERSION)"
+            # Tags are never moved: if this version exists, there is nothing to do.
+            if [ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
+              echo "$tag already exists."
+              exit 0
+            fi
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: Build the release files
+        if: steps.tag.outputs.tag
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          node scripts/build-standard.mjs --check
+          version="${TAG#standard-v}"
+          name="webmcp-standard-$version"
+          mkdir out
+          node scripts/build-standard.mjs --commit "$GITHUB_SHA" > out/standard.json
+          git archive --format=tar --prefix="$name/" "$GITHUB_SHA" \
+            VERSION CHANGELOG.md LICENSE NOTICE rules definitions 'examples/*/expected.json' > "out/$name.tar"
+          # The bundle carries the same standard.json (with the commit) as the release.
+          mkdir "$name" && cp out/standard.json "$name/standard.json"
+          tar -rf "out/$name.tar" "$name/standard.json"
+          gzip -n "out/$name.tar"
+          (cd out && sha256sum standard.json "$name.tar.gz" > SHA256SUMS)
+      - name: Create the release
+        if: steps.tag.outputs.tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
           flags=""
-          case "$GITHUB_REF_NAME" in *-rc.*) flags="--prerelease";; esac
-          gh release create "$GITHUB_REF_NAME" out/standard.json --verify-tag --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md." $flags
+          case "$TAG" in *-rc.*) flags="--prerelease";; esac
+          gh release create "$TAG" out/* --target "$GITHUB_SHA" --title "$TAG" --notes "See CHANGELOG.md." $flags
