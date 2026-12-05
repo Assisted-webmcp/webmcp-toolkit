@@ -16,6 +16,8 @@ for (const demo of fs.readdirSync("examples", { withFileTypes: true }).filter((d
     const n = listed.filter((x) => x === id).length;
     if (n !== 1) problems.push(`${file}: task ${id} must be in exactly one of mustFind, mayFind, mustNotFind (found ${n})`);
   }
+  // A tool that fits must be for a task the scan has to find.
+  for (const t of e.tools.fit) if (!e.mustFind.includes(t.task)) problems.push(`${file}: tools.fit lists ${t.task}, which is not in mustFind`);
   for (const t of [...e.tools.fit, ...e.tools.doNotFit]) {
     if (!tasks.includes(t.task)) problems.push(`${file}: unknown task ${t.task} in tools`);
     else if (t.risk !== riskOf(t.task)) problems.push(`${file}: ${t.task} risk is ${riskOf(t.task)}, not ${t.risk}`);
