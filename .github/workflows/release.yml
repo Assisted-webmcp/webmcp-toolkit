@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # earlier tags are needed for the upgrade notes
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -56,7 +58,11 @@ jobs:
           mkdir "$name" && cp out/standard.json "$name/standard.json"
           tar -rf "out/$name.tar" "$name/standard.json"
           gzip -n "out/$name.tar"
-          (cd out && sha256sum standard.json "$name.tar.gz" > SHA256SUMS)
+          # What changed since the previous stable release.
+          previous=$(git tag --list 'standard-v*' --sort=-v:refname | grep -v -e '-rc\.' -e "^$TAG\$" | head -n 1)
+          if [ -n "$previous" ]; then node scripts/upgrade-notes.mjs "$previous" "$GITHUB_SHA" > out/UPGRADE.md
+          else echo "First release." > out/UPGRADE.md; fi
+          (cd out && sha256sum standard.json "$name.tar.gz" UPGRADE.md > SHA256SUMS)
       - name: Create the release
         if: steps.tag.outputs.tag
         env:
@@ -65,4 +71,4 @@ jobs:
         run: |
           flags=""
           case "$TAG" in *-rc.*) flags="--prerelease";; esac
-          gh release create "$TAG" out/* --target "$GITHUB_SHA" --title "$TAG" --notes "See CHANGELOG.md." $flags
+          gh release create "$TAG" out/* --target "$GITHUB_SHA" --title "$TAG" --notes-file out/UPGRADE.md $flags

@@ -6,6 +6,7 @@ The standard is the rules, definitions and schemas in this repo, released togeth
 - Before 1.0, a minor release may include breaking changes, marked `breaking: true`.
 - Tags are never moved or deleted.
 - Changes merged since the last release are listed under **Unreleased** until `VERSION` is raised.
+- Each release has upgrade notes (`UPGRADE.md`) comparing it with the one before. To compare any two, or preview the next: `node scripts/upgrade-notes.mjs standard-v0.3.0 [ref]`.
 
 ## Unreleased
 
