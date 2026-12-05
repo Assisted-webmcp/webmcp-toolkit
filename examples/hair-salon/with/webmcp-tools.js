@@ -74,7 +74,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
 
   let registered = false;
   const modelContext = getModelContext();
-  if (modelContext) store.ready.then(() => { registered = registerWithBrowser(guard, modelContext).length > 0; guard.notify(); });
+  if (modelContext) registerWithBrowser(guard, modelContext, { ready: store.ready }).then((names) => { registered = names.length > 0; guard.notify(); });
 
   window.DemoTools = {
     tools: guard.tools,
