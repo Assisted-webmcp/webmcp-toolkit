@@ -13,7 +13,9 @@ From [Assisted WebMCP](https://github.com/Assisted-webmcp).
 | [`examples/`](examples/) | Live demos, each built with and without WebMCP: an [outdoor store](https://assisted-webmcp.github.io/webmcp-toolkit/outdoor-store/) (shopping), a [boutique stays site](https://assisted-webmcp.github.io/webmcp-toolkit/travel-stays/) (travel), a [restaurant](https://assisted-webmcp.github.io/webmcp-toolkit/restaurant-ordering/) (food ordering), a [hair salon](https://assisted-webmcp.github.io/webmcp-toolkit/hair-salon/) (appointments), an [ice cream shop](https://assisted-webmcp.github.io/webmcp-toolkit/ice-cream-shop/) (local business) and a [SaaS product](https://assisted-webmcp.github.io/webmcp-toolkit/saas-scheduling/) (software). [All examples](https://assisted-webmcp.github.io/webmcp-toolkit/) |
 | [`definitions/`](definitions/) | Ready-made tool definitions, starting with WooCommerce: search, product details, stock, cart, order status and checkout. [`tasks/`](definitions/tasks/) describes common tasks independent of platform |
 | [`rules/RULES.md`](rules/RULES.md) | 23 rules for safe, useful tools: read-only first, confirmation for risky actions, agents never pay, only the person's own data |
-| [`packages/guard/`](packages/guard/) | A small JavaScript wrapper that enforces the rules around each tool: risk levels, on-page confirmation, input checks, rate limits and a log. Not on npm yet. `guard-server` and `cli` are placeholders |
+| [`packages/guard/`](packages/guard/) | A small JavaScript wrapper that enforces the rules around each tool: risk levels, on-page confirmation, input checks, rate limits and a log. Not on npm yet. |
+| [`packages/cli/`](packages/cli/) | `webmcp-check`: checks tool definition files against the rules that can be verified from the file. Runs locally or in CI, no server |
+| [`packages/guard-server/`](packages/guard-server/) | A small reference server that refuses consequential cart changes without a valid, single-use approval token. Run it beside your store or copy its token module |
 
 ## Releases
 
