@@ -1,0 +1,14 @@
+{
+  "name": "@assisted-webmcp/cli",
+  "version": "0.1.0",
+  "description": "webmcp-check: checks WebMCP tool definitions against the rules that can be verified without running the site.",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "bin": { "webmcp-check": "bin/webmcp-check.js" },
+  "main": "src/check.js",
+  "files": ["bin", "src"],
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  }
+}
