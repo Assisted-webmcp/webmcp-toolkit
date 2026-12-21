@@ -1,6 +1,6 @@
 # WebMCP rules for site owners
 
-Version 0.4 · Targets WebMCP draft of 4 December 2026. Annotations these rules rely on: `readOnlyHint`, `consequentialHint`, `untrustedContentHint`
+Version 0.4 · Targets WebMCP draft of 14 December 2026. Annotations these rules rely on: `readOnlyHint`, `consequentialHint`, `untrustedContentHint`
 
 These rules keep AI agents useful on your site without letting them do things your customers didn't intend. Every tool definition in this repo declares which rules it follows. The scanner checks sites against them.
 
@@ -19,6 +19,8 @@ Each rule has an ID so definitions, scan reports and the plugin can refer to it.
 | `consequential` | Spends money, books, cancels, deletes, sends or submits | checkout, return, booking, sign-up | Pauses for the person to confirm on the page |
 
 Newsletter sign-up and rescheduling a booking are `consequential`: they send or change a commitment.
+
+Set both `readOnlyHint` and `consequentialHint` explicitly, to `true` or `false`, in the tool's annotations. A missing hint means "not set", not `false`.
 
 **REQ-19. One tool, one risk level.** Don't mix actions of different risk in one tool, such as searching and buying.
 
@@ -42,11 +44,11 @@ Newsletter sign-up and rescheduling a booking are `consequential`: they send or 
 
 **REQ-18. No sensitive inputs.** No tool takes passwords, card numbers or health data as input. Ordinary contact details the person provided (name, email, phone) may fill in a form for them to check and submit. Never invent them.
 
-**REQ-24. Mark untrusted content.** A tool whose result includes text written by someone other than you (reviews, comments, messages, seller listings) sets `untrustedContentHint` and returns that text as data in its own fields, never mixed into instructions to the agent.
+**REQ-24. Mark untrusted content.** A tool whose result includes text written by someone other than you (reviews, comments, messages, seller listings) sets `untrustedContentHint` in its annotations and returns that text as data in its own fields, never mixed into instructions to the agent. Other tools set it to `false` explicitly: a missing hint means "not set".
 
 ## 4. Make tools easy for agents to use correctly
 
-**REQ-10. Describe what, when and what comes back.** Every description says what the tool does, when to use it, and what it returns, in plain words. Agents choose tools by their descriptions.
+**REQ-10. Describe what, when and what comes back.** Every description says what the tool does, when to use it, and what it returns, in plain words. Agents choose tools by their descriptions. Every tool also declares an `outputSchema`: a `oneOf` of its normal result and its failures, such as `{error}`. Agents may reject a result that doesn't match.
 
 **REQ-11. Strict inputs.** Every input has a type. Use enums for fixed choices, set minimums and maximums, and set `additionalProperties: false`.
 

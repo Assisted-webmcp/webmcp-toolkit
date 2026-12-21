@@ -2,8 +2,8 @@
   "$schema": "../_schema/definition.schema.json",
   "name": "check_stock",
   "title": "Check stock",
-  "version": "0.1.0",
-  "specDraft": "2026-11-23",
+  "version": "0.2.0",
+  "specDraft": "2026-12-14",
   "platform": "woocommerce",
   "risk": "read-only",
   "description": "Check whether a product, or a specific size or color, is in stock, and how many are left if the store shows that. Use it before suggesting the shopper buy something.",
@@ -27,16 +27,79 @@
       }
     }
   },
+  "outputSchema": {
+    "type": "object",
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "in_stock": {
+            "type": "boolean"
+          },
+          "low_stock_remaining": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "variation_id": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "in_stock"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "declined",
+              "cancelled"
+            ]
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
   "implementation": {
     "type": "store-api",
     "method": "GET",
     "path": "/wp-json/wc/store/v1/products/{id}",
     "notes": "Match the variation by its attributes in the product's variations list, then read is_in_stock and low_stock_remaining. Stock per physical store needs a multi-location inventory plugin."
-  },
-  "output": {
-    "in_stock": "boolean",
-    "low_stock_remaining": "number or null",
-    "variation_id": "number or null"
   },
   "rules": [
     "REQ-1",

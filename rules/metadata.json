@@ -9,7 +9,7 @@
     "severity": "high",
     "area": "safety",
     "scan": "automated",
-    "scanNote": "The readOnlyHint and consequentialHint annotations can be compared with the risk the name and description imply. The reversible level is not part of the registration."
+    "scanNote": "The readOnlyHint and consequentialHint annotations can be compared with the risk the name and description imply. The reversible level is not part of the registration. A missing hint is reported as not set, not as false."
   },
   "REQ-3": {
     "severity": "high",
@@ -57,7 +57,7 @@
     "severity": "medium",
     "area": "tools",
     "scan": "automated",
-    "scanNote": "Length and when-to-use wording can be checked by heuristic; whether the return value is described correctly is not verified."
+    "scanNote": "Length and when-to-use wording can be checked by heuristic. The output schema is visible in the registration and is checked; whether results match it is not verified."
   },
   "REQ-11": {
     "severity": "medium",

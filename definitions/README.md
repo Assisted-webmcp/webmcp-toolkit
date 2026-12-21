@@ -4,7 +4,7 @@ Each JSON file defines one WebMCP tool for one platform. A definition says what 
 
 The format is in [`_schema/definition.schema.json`](_schema/definition.schema.json) (JSON Schema 2020-12).
 
-## WooCommerce (v0.1.0 to v0.3.0, WebMCP draft 2026-11-23)
+## WooCommerce (WebMCP draft 2026-12-14)
 
 | Tool | Risk | What an agent can do | WooCommerce Store API |
 | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Files in [`tasks/`](tasks/) describe something a person can do on a website, wha
 
 ## Adding a definition
 
-1. Copy an existing file and change it. Keep `name` in snake_case and describe what, when and what comes back (rule REQ-10).
+1. Copy an existing file and change it. Keep `name` in snake_case and describe what, when and what comes back, with an `outputSchema` that allows the failure shapes in [`output.js`](../packages/guard/src/output.js) (rule REQ-10).
 2. Set `risk`. Consequential tools must include `confirmation`. Set `personalData` if the tool reads or changes account or personal data.
 3. List the rule IDs the tool follows.
 4. Validate it: `npx ajv-cli validate --spec=draft2020 -c ajv-formats -s definitions/_schema/definition.schema.json -d "definitions/**/*.json"` (skip the `_schema` folder).

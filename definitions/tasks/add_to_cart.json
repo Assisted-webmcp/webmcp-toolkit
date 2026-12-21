@@ -1,7 +1,7 @@
 {
   "$schema": "../_schema/task.schema.json",
   "id": "add_to_cart",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "label": "Add to cart",
   "description": "Put a chosen product in the cart.",
   "industries": [
@@ -42,6 +42,83 @@
           "maximum": 5
         }
       }
+    },
+    "outputSchema": {
+      "type": "object",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "quantity": {
+                    "type": "integer"
+                  },
+                  "line_total": {
+                    "type": "integer",
+                    "description": "Minor units, e.g. cents"
+                  }
+                },
+                "required": [
+                  "name",
+                  "quantity"
+                ]
+              }
+            },
+            "total": {
+              "type": "integer",
+              "description": "Minor units, e.g. cents"
+            },
+            "currency": {
+              "type": "string",
+              "description": "ISO 4217 currency code"
+            }
+          },
+          "required": [
+            "items",
+            "total",
+            "currency"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "error": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "declined",
+                "cancelled"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      ]
     },
     "returns": "cart items and total (minor units) with currency"
   },

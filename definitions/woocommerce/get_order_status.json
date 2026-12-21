@@ -2,8 +2,8 @@
   "$schema": "../_schema/definition.schema.json",
   "name": "get_order_status",
   "title": "Get order status",
-  "version": "0.2.0",
-  "specDraft": "2026-11-23",
+  "version": "0.3.0",
+  "specDraft": "2026-12-14",
   "platform": "woocommerce",
   "risk": "read-only",
   "description": "Get the status and tracking of the shopper's own order. Works for the signed-in customer's orders, or with the order number plus the billing email used. Returns status, items and tracking, not addresses or payment details.",
@@ -27,6 +27,105 @@
       }
     }
   },
+  "outputSchema": {
+    "type": "object",
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "object",
+            "properties": {
+              "number": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "date_created": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "quantity": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "quantity"
+                  ]
+                }
+              },
+              "total": {
+                "type": "integer",
+                "description": "Minor units, e.g. cents"
+              },
+              "currency": {
+                "type": "string",
+                "description": "ISO 4217 currency code"
+              },
+              "tracking_if_available": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "number",
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "order"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "declined",
+              "cancelled"
+            ]
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
   "limits": {
     "callsPerMinute": 5
   },
@@ -38,9 +137,6 @@
       "billing_email": "{billing_email}"
     },
     "notes": "Check the order endpoint and its guest-verification parameters against the store's WooCommerce version. Remove addresses and phone before returning (REQ-8)."
-  },
-  "output": {
-    "order": "{number, status, date_created, items:[{name, quantity}], total, currency, tracking_if_available} Amounts are integers in minor units (REQ-20)."
   },
   "rules": [
     "REQ-1",

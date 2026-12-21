@@ -2,8 +2,8 @@
   "$schema": "../_schema/definition.schema.json",
   "name": "search_products",
   "title": "Search products",
-  "version": "0.2.0",
-  "specDraft": "2026-11-23",
+  "version": "0.3.0",
+  "specDraft": "2026-12-14",
   "platform": "woocommerce",
   "risk": "read-only",
   "description": "Search the store's products by keywords, category, price range and stock. Use it when the shopper describes what they want. Returns up to 10 matches with name, price, stock status and link.",
@@ -46,6 +46,103 @@
       }
     }
   },
+  "outputSchema": {
+    "type": "object",
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "integer",
+                  "description": "Minor units, e.g. cents"
+                },
+                "regular_price": {
+                  "type": "integer",
+                  "description": "Minor units, e.g. cents"
+                },
+                "currency": {
+                  "type": "string",
+                  "description": "ISO 4217 currency code"
+                },
+                "on_sale": {
+                  "type": "boolean"
+                },
+                "in_stock": {
+                  "type": "boolean"
+                },
+                "rating": {
+                  "type": "number"
+                },
+                "permalink": {
+                  "type": "string"
+                },
+                "short_description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "price",
+                "currency"
+              ]
+            }
+          },
+          "count": {
+            "type": "integer",
+            "description": "Number of matches returned"
+          }
+        },
+        "required": [
+          "results",
+          "count"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "declined",
+              "cancelled"
+            ]
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
   "limits": {
     "maxResults": 10,
     "callsPerMinute": 30
@@ -65,10 +162,6 @@
       "per_page": 10
     },
     "notes": "Store API prices are in minor units (cents): return them as they are, with the currency code. Some versions need the category ID rather than its slug."
-  },
-  "output": {
-    "results": "[{id, name, price, regular_price, currency, on_sale, in_stock, rating, permalink, short_description}] Amounts are integers in minor units (REQ-20).",
-    "count": "number of matches returned"
   },
   "rules": [
     "REQ-1",

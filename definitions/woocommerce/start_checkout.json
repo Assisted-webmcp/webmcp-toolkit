@@ -2,8 +2,8 @@
   "$schema": "../_schema/definition.schema.json",
   "name": "start_checkout",
   "title": "Start checkout",
-  "version": "0.1.0",
-  "specDraft": "2026-11-23",
+  "version": "0.2.0",
+  "specDraft": "2026-12-14",
   "platform": "woocommerce",
   "risk": "consequential",
   "description": "Take the shopper to checkout with their current cart. The shopper must approve this on the page first. The agent never enters payment details or places the order; the shopper does that.",
@@ -11,6 +11,58 @@
     "type": "object",
     "additionalProperties": false,
     "properties": {}
+  },
+  "outputSchema": {
+    "type": "object",
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "at_checkout",
+              "empty_cart"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "declined",
+              "cancelled"
+            ]
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    ]
   },
   "confirmation": {
     "title": "Go to checkout?",
@@ -20,9 +72,6 @@
     "type": "page-navigation",
     "then": "After approval, go to the store's checkout page. If declined, return {status: 'declined'} (REQ-5).",
     "notes": "Read the cart first (GET /cart) to fill in the confirmation message. Never call the Store API checkout endpoint (REQ-4)."
-  },
-  "output": {
-    "status": "'at_checkout' | 'declined' | 'empty_cart'"
   },
   "rules": [
     "REQ-2",

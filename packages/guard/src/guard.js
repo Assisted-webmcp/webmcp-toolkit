@@ -4,6 +4,7 @@
 //   REQ-3  consequential tools pause for confirmation on the page
 //   REQ-5  a declined action returns "declined" and never runs
 //   REQ-6  every call fires a log event so the page can show what the agent did
+//   REQ-10 every tool has a description and an outputSchema that allows {error}
 //   REQ-11 strict inputs: schema must set additionalProperties:false, inputs are checked
 //   REQ-12 per-session rate limit
 //   REQ-14 short, specific errors
@@ -15,6 +16,7 @@
 
 import { validate } from "./validate.js";
 import { confirmOnPage } from "./confirm.js";
+import { errorResult, DECLINED, CANCELLED } from "./output.js";
 
 export const RISKS = {
   "read-only": "Read-only: allowed",
@@ -22,11 +24,8 @@ export const RISKS = {
   consequential: "Consequential: shopper must confirm",
 };
 
-const CANCELLED = { status: "cancelled", message: "The call was cancelled. Nothing was done." };
 // The draft allows 1 to 128 ASCII letters, digits, "_", "-" and "."
 const NAME = /^[A-Za-z0-9_.-]{1,128}$/;
-
-const DECLINED = { status: "declined", message: "The shopper declined. Do not retry unless they ask." };
 
 /**
  * @param {object} [options]
@@ -52,6 +51,8 @@ export function createGuard(options = {}) {
     else if (!NAME.test(tool.name)) problems.push("name must be 1 to 128 letters, digits, _, - or .");
     if (!tool || !RISKS[tool.risk]) problems.push(`risk must be one of: ${Object.keys(RISKS).join(", ")} (REQ-2)`);
     if (!tool || typeof tool.description !== "string" || !tool.description) problems.push("description is required (REQ-10)");
+    if (!tool || !tool.outputSchema || tool.outputSchema.type !== "object") problems.push("outputSchema must be an object schema (REQ-10)");
+    else if (validate(tool.outputSchema, errorResult("x")).length) problems.push("outputSchema must allow the {error} result (REQ-10)");
     if (!tool || typeof tool.execute !== "function") problems.push("execute must be a function");
     if (!tool || !tool.inputSchema || tool.inputSchema.type !== "object") problems.push("inputSchema must be an object schema (REQ-11)");
     else if (tool.inputSchema.additionalProperties !== false) problems.push("inputSchema must set additionalProperties: false (REQ-11)");
@@ -68,19 +69,19 @@ export function createGuard(options = {}) {
    * @param {any} input  An object, or JSON text.
    * @param {string} [source]  Shown in the log, e.g. "browser agent".
    * @param {{signal?: AbortSignal, requestUserInteraction?: Function}} [client]  What the browser passes with a call.
-   * @param {{shapeErrors?: boolean}} [opts]  With shapeErrors, errors come back as {error} instead of being thrown (for the browser).
+   * @param {{shapeErrors?: boolean}} [opts]  With shapeErrors, errors come back as results (see output.js) instead of being thrown (for the browser).
    */
   async function run(name, input = {}, source = "unknown", client, opts = {}) {
     const tool = tools.find((t) => t.name === name);
     if (!tool) {
       const e = new Error(`Unknown tool ${name}. Available: ${tools.map((t) => t.name).join(", ")}`);
-      if (opts.shapeErrors) return { error: e.message };
+      if (opts.shapeErrors) return errorResult(e.message);
       throw e;
     }
     const entry = { time: new Date(now()).toISOString(), tool: name, source, rule: RISKS[tool.risk], outcome: "running" };
     const fail = (message) => {
-      entry.outcome = "error"; entry.result = { error: message }; notify();
-      if (opts.shapeErrors) return { error: message };
+      entry.outcome = "error"; entry.result = errorResult(message); notify();
+      if (opts.shapeErrors) return errorResult(message);
       throw new Error(message);
     };
     log.unshift(entry);

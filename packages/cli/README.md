@@ -17,7 +17,8 @@ Exit code: `0` pass, `1` problems found, `2` bad usage. Use it in CI.
 | REQ-2 | `risk` is `read-only`, `reversible` or `consequential` | error |
 | REQ-3 | consequential tools have a `confirmation` title and message | error |
 | REQ-4 | implementation doesn't POST to a checkout/order endpoint | error |
-| REQ-10 | description is at least 40 characters | error |
+| REQ-10 | description is at least 40 characters, not counting outer spaces; `outputSchema` is an object schema whose `oneOf` allows `{error}`. Warns if it describes no properties | error / warn |
+| REQ-20 | warns when an amount in `outputSchema` is not an integer | warn |
 | REQ-11 | object schema, `additionalProperties: false`, typed inputs. Warns on unbounded text, numbers and arrays | error / warn |
 | REQ-12 | warns when `limits.callsPerMinute` is missing or `maxResults` is over 20 | warn |
 | REQ-15 | `specDraft` is a `YYYY-MM-DD` date | error |

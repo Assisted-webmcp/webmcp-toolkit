@@ -2,7 +2,7 @@ name: Test guard
 
 on:
   pull_request:
-    paths: ["packages/guard/**", ".github/workflows/guard-test.yml"]
+    paths: ["packages/guard/**", "examples/**", "definitions/**", ".github/workflows/guard-test.yml"]
   workflow_dispatch:
 
 permissions:

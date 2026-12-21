@@ -22,7 +22,14 @@ export function checkDefinition(def) {
   if (!RISKS.includes(def.risk)) add("REQ-2", `risk must be one of: ${RISKS.join(", ")}`);
 
   // REQ-10
-  if (typeof def.description !== "string" || def.description.length < 40) add("REQ-10", "description must say what the tool does, when to use it and what it returns (at least 40 characters)");
+  if (typeof def.description !== "string" || def.description.trim().length < 40) add("REQ-10", "description must say what the tool does, when to use it and what it returns (at least 40 characters)");
+  const out10 = def.outputSchema;
+  if (!out10 || out10.type !== "object") add("REQ-10", "outputSchema must be an object schema");
+  else if (!(Array.isArray(out10.oneOf) && out10.oneOf.some(isErrorShape))) add("REQ-10", "outputSchema must use oneOf and allow {error}");
+  if (out10?.type === "object" && !out10.properties && !out10.oneOf?.some((b) => b?.properties && !isErrorShape(b))) add("REQ-10", "outputSchema describes no properties", "warn");
+
+  // REQ-20: money the tool returns
+  checkMoney(out10, "output", add);
 
   // REQ-15
   if (typeof def.specDraft !== "string" || !DATE.test(def.specDraft)) add("REQ-15", "specDraft must be the WebMCP draft date, YYYY-MM-DD");
@@ -66,6 +73,25 @@ export function checkDefinition(def) {
   if (typeof impl.path === "string" && /\/checkout(\/|$|\?)/.test(impl.path) && impl.method && impl.method !== "GET") add("REQ-4", `implementation calls ${impl.method} ${impl.path}; agents never place the order`);
 
   return out;
+}
+
+// A branch that accepts {error: "..."} and nothing is required beyond it.
+function isErrorShape(branch) {
+  return branch?.properties?.error?.type === "string" && (branch.required || []).every((k) => k === "error");
+}
+
+const MONEY = /(^|_)(price|subtotal|total|amount|cost|fee|taxes|refund|balance|shipping_estimate)$/;
+const typesOf = (p) => (p.oneOf ? p.oneOf.flatMap(typesOf) : [p.type]);
+
+// Returned amounts are whole minor units.
+function checkMoney(schema, path, add) {
+  if (!schema || typeof schema !== "object") return;
+  for (const branch of schema.oneOf || []) checkMoney(branch, path, add);
+  if (schema.items) checkMoney(schema.items, `${path}[]`, add);
+  for (const [key, p] of Object.entries(schema.properties || {})) {
+    if (MONEY.test(key) && typesOf(p).some((t) => !["integer", "null", "object", "array"].includes(t))) add("REQ-20", `${path}.${key} should be an integer in the currency's minor unit`, "warn");
+    checkMoney(p, `${path}.${key}`, add);
+  }
 }
 
 function checkProps(schema, path, add) {

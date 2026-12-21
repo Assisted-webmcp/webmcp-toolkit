@@ -89,6 +89,7 @@
         "name",
         "description",
         "inputSchema",
+        "outputSchema",
         "returns"
       ],
       "properties": {
@@ -113,6 +114,14 @@
             "additionalProperties": {
               "const": false
             }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": ["type", "oneOf"],
+          "properties": {
+            "type": { "const": "object" },
+            "oneOf": { "type": "array", "minItems": 2 }
           }
         },
         "confirmation": {
