@@ -1,7 +1,7 @@
 {
   "$schema": "../_schema/task.schema.json",
   "id": "cancel_booking",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "label": "Cancel a booking",
   "description": "Cancel the person's own booking.",
   "industries": [
@@ -45,6 +45,67 @@
           "maxLength": 100
         }
       }
+    },
+    "outputSchema": {
+      "type": "object",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "cancelled"
+              ]
+            },
+            "refund": {
+              "type": "integer",
+              "description": "Minor units, e.g. cents"
+            },
+            "currency": {
+              "type": "string",
+              "description": "ISO 4217 currency code"
+            }
+          },
+          "required": [
+            "status",
+            "refund",
+            "currency"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "error": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "declined",
+                "cancelled"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      ]
     },
     "confirmation": {
       "title": "Cancel this booking?",

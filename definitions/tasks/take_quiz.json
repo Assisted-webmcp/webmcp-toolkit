@@ -1,7 +1,7 @@
 {
   "$schema": "../_schema/task.schema.json",
   "id": "take_quiz",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "label": "Take the product finder quiz",
   "description": "Answer guided questions to get a recommendation.",
   "industries": [
@@ -36,6 +36,95 @@
           "description": "Chosen options, in question order"
         }
       }
+    },
+    "outputSchema": {
+      "type": "object",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "done": {
+              "type": "boolean"
+            },
+            "question": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "recommendations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "integer",
+                    "description": "Minor units, e.g. cents"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "description": "ISO 4217 currency code"
+                  },
+                  "availability": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "price",
+                  "currency",
+                  "availability"
+                ]
+              }
+            }
+          },
+          "required": [
+            "done"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "error": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "declined",
+                "cancelled"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      ]
     },
     "returns": "next question and its options, or recommended products"
   },

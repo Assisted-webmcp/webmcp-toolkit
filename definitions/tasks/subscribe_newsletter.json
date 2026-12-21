@@ -1,7 +1,7 @@
 {
   "$schema": "../_schema/task.schema.json",
   "id": "subscribe_newsletter",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "label": "Subscribe to the newsletter",
   "description": "Sign an email address up for the site's mailing list.",
   "industries": [
@@ -39,6 +39,57 @@
           "description": "The person's email address"
         }
       }
+    },
+    "outputSchema": {
+      "type": "object",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "sent"
+              ]
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "error": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "declined",
+                "cancelled"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      ]
     },
     "confirmation": {
       "title": "Subscribe to the newsletter?",

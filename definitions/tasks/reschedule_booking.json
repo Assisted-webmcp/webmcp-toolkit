@@ -1,7 +1,7 @@
 {
   "$schema": "../_schema/task.schema.json",
   "id": "reschedule_booking",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "label": "Reschedule a booking",
   "description": "Move the person's own booking to another time.",
   "industries": [
@@ -53,6 +53,66 @@
           "description": "New start time"
         }
       }
+    },
+    "outputSchema": {
+      "type": "object",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "rescheduled"
+              ]
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "time": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "date",
+            "time"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "error": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "declined",
+                "cancelled"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      ]
     },
     "confirmation": {
       "title": "Move this booking?",

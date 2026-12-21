@@ -1,7 +1,7 @@
 {
   "$schema": "../_schema/task.schema.json",
   "id": "book_stay",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "label": "Book a stay",
   "description": "Start a booking for a place to stay on chosen dates.",
   "industries": [
@@ -55,6 +55,67 @@
           "minimum": 1
         }
       }
+    },
+    "outputSchema": {
+      "type": "object",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "at_checkout"
+              ]
+            },
+            "total": {
+              "type": "integer",
+              "description": "Minor units, e.g. cents"
+            },
+            "currency": {
+              "type": "string",
+              "description": "ISO 4217 currency code"
+            }
+          },
+          "required": [
+            "status",
+            "total",
+            "currency"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "error": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "declined",
+                "cancelled"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      ]
     },
     "confirmation": {
       "title": "Start this booking?",

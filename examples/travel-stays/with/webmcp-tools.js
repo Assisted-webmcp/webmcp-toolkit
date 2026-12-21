@@ -5,7 +5,8 @@
 // lives in guard/adapter.js, so a spec change means editing one place there.
 // Check https://webmachinelearning.github.io/webmcp/ before demos.
 import { createGuard } from "./guard/guard.js";
-import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
+import { registerWithBrowser, getToolManager, getModelContext } from "./guard/adapter.js";
+import { outputSchema } from "./guard/output.js";
 
 (function () {
   const store = window.DemoStore;
@@ -21,6 +22,21 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
   const TYPES = ["cabin", "cottage", "hotel", "bnb"];
   const AMENITIES = ["hot tub", "fireplace", "kitchen", "wifi", "parking", "ev charger", "waterfront", "breakfast"];
   const dateProp = (what) => ({ type: "string", description: `${what}, as YYYY-MM-DD, e.g. 2026-12-11` });
+
+  // ---------- What each tool returns (REQ-10) ----------
+  const text = { type: "string" };
+  const int = { type: "integer" };
+  const num = { type: "number" };
+  const bool = { type: "boolean" };
+  const list = (items) => ({ type: "array", items });
+  const shape = (properties, required = Object.keys(properties)) => ({ type: "object", properties, required });
+  const returns = (properties, required) => outputSchema(shape(properties, required));
+  const done = (...statuses) => returns({ status: { type: "string", enum: statuses }, message: text }, ["status"]);
+  const textOrNull = { oneOf: [text, { type: "null" }] };
+  const stay = { id: text, name: text, destination: text, type: text, nightly_price: int, currency: text, max_guests: int, bedrooms: int, rating: num, amenities: list(text), pet_friendly: bool, free_cancellation: bool, min_nights: int, total: int, nights: int };
+  const stayRequired = ["id", "name", "nightly_price", "currency"];
+  const quote = { id: text, name: text, check_in: text, check_out: text, nights: int, guests: int, available: bool, unavailable_nights: list(text), lodging: int, cleaning_fee: int, taxes: int, total: int, first_night: int, currency: text, cancellation: text, free_cancellation_until: textOrNull };
+  const trip = { items: list(shape(quote)), count: int, total: int, currency: text, all_available: bool };
 
   // ---------- Tool definitions ----------
   const summary = (s, q) => ({
@@ -53,6 +69,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
         },
         additionalProperties: false,
       },
+      outputSchema: returns({ count: int, filters_applied: { type: "object" }, results: list(shape(stay, stayRequired)) }),
       execute: (input) => {
         const applied = store.interpret(input);
         const list = store.search(applied);
@@ -66,6 +83,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
       risk: "read-only",
       description: "Get full details for one stay by id: description, price per night, weekend premium, fees, sleeps, bedrooms, amenities, pet policy, minimum stay and cancellation terms. Does not check dates: use check_availability for that.",
       inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"], additionalProperties: false },
+      outputSchema: returns({ ...stay, description: text, weekend_premium_percent: int, cleaning_fee: int, cancellation: text }, [...stayRequired, "description", "cancellation"]),
       execute: ({ id }) => {
         const s = store.get(id);
         if (!s) throw new Error("No stay with id " + id);
@@ -83,6 +101,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
         required: ["ids"],
         additionalProperties: false,
       },
+      outputSchema: returns({ stays: list(shape({ ...stay, cancellation: text, available: bool }, [...stayRequired, "cancellation"])) }),
       execute: ({ ids, check_in, check_out, guests }) => ({
         stays: ids.map((id) => {
           const s = store.get(id); if (!s) throw new Error("No stay with id " + id);
@@ -101,6 +120,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
         required: ["id", "check_in", "check_out"],
         additionalProperties: false,
       },
+      outputSchema: returns(quote),
       execute: ({ id, check_in, check_out, guests = 1 }) => {
         const q = store.quote(id, check_in, check_out, guests);
         store.showStay(id, { check_in, check_out, guests });
@@ -112,6 +132,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
       risk: "read-only",
       description: "Show the stays currently held in the traveler's trip, with dates, guests, totals and cancellation terms.",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      outputSchema: returns(trip),
       execute: () => store.trip(),
     },
     {
@@ -124,6 +145,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
         required: ["id", "check_in", "check_out", "guests"],
         additionalProperties: false,
       },
+      outputSchema: returns(trip),
       execute: ({ id, check_in, check_out, guests }) => { const t = store.holdRoom(id, check_in, check_out, guests); store.go("#/trip"); return t; },
     },
     {
@@ -131,6 +153,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
       risk: "consequential",
       description: "Take the traveler to checkout with the stays held in their trip. The traveler must approve this on the page. Pass name and email only if the traveler gave them, to fill in the form. The agent never enters payment details and never completes the booking: the traveler does that.",
       inputSchema: { type: "object", properties: { name: { type: "string", maxLength: 100 }, email: { type: "string", format: "email", maxLength: 254 } }, additionalProperties: false },
+      outputSchema: done("at_checkout"),
       confirmation: ({ input }) => {
         const t = store.trip();
         if (!t.count) throw new Error("Trip is empty");
@@ -151,6 +174,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
       risk: "read-only",
       description: "Look up the traveler's own booking by its booking code and the last name on it (both required). Returns status, stay, dates, guests, total and free-cancellation deadline. Never returns contact details. For the traveler's own bookings only.",
       inputSchema: { type: "object", properties: { code: { type: "string", description: "Booking code, e.g. HP-48213" }, last_name: { type: "string" } }, required: ["code", "last_name"], additionalProperties: false },
+      outputSchema: returns({ code: text, status: text, stay: text, check_in: text, check_out: text, nights: int, guests: int, total: int, currency: text, free_cancellation_until: textOrNull }),
       execute: ({ code, last_name }) => store.bookingStatus(code, last_name),
     },
     {
@@ -158,6 +182,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
       risk: "consequential",
       description: "Cancel the traveler's own booking, found by its booking code and last name (both required). The traveler must approve on the page after seeing the refund they would get. Use only when the traveler asks to cancel. Returns the refund amount.",
       inputSchema: { type: "object", properties: { code: { type: "string" }, last_name: { type: "string" } }, required: ["code", "last_name"], additionalProperties: false },
+      outputSchema: returns({ code: text, status: { type: "string", enum: ["cancelled"] }, refund: int, currency: text, refund_note: text }),
       confirmation: ({ input }) => {
         const r = store.refundFor(input.code, input.last_name);
         if (r.note === "Already cancelled") throw new Error("That booking is already cancelled");
@@ -195,9 +220,9 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
 
   // ---------- Register with the browser if WebMCP is available ----------
   let registered = false;
-  const modelContext = getModelContext();
-  if (modelContext) {
-    registerWithBrowser(guard, modelContext, { ready: store.ready }).then((names) => { registered = names.length > 0; guard.notify(); });
+  const target = getToolManager() ?? getModelContext();
+  if (target) {
+    registerWithBrowser(guard, target, { ready: store.ready }).then((names) => { registered = names.length > 0; guard.notify(); });
   }
 
   window.DemoTools = {
@@ -205,7 +230,7 @@ import { registerWithBrowser, getModelContext } from "./guard/adapter.js";
     run: (name, input, source = "demo console") => guard.run(name, input, source),
     get log() { return guard.log; },
     onLog: guard.onLog,
-    get webmcpAvailable() { return !!modelContext; },
+    get webmcpAvailable() { return !!target; },
     get registered() { return registered; },
   };
 })();

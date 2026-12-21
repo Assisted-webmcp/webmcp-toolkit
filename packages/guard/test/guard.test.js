@@ -2,9 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createGuard } from "../src/guard.js";
 import { validate } from "../src/validate.js";
+import { outputSchema } from "../src/output.js";
 
 const schema = (props = {}, extra = {}) => ({ type: "object", properties: props, additionalProperties: false, ...extra });
-const base = (over = {}) => ({ name: "t", description: "d", risk: "read-only", inputSchema: schema(), execute: () => ({ ok: true }), ...over });
+const base = (over = {}) => ({ name: "t", description: "d", risk: "read-only", inputSchema: schema(), outputSchema: outputSchema({ type: "object", required: ["ok"] }), execute: () => ({ ok: true }), ...over });
 const checkout = (over = {}) => base({ name: "go", risk: "consequential", confirmation: () => ({ title: "Go?", body: "Really?" }), ...over });
 
 test("registration requires risk, description, strict schema (REQ-2, REQ-10, REQ-11)", () => {
@@ -12,6 +13,12 @@ test("registration requires risk, description, strict schema (REQ-2, REQ-10, REQ
   assert.throws(() => g.registerGuardedTool(base({ risk: undefined })), /risk must be one of/);
   assert.throws(() => g.registerGuardedTool(base({ description: "" })), /description/);
   assert.throws(() => g.registerGuardedTool(base({ inputSchema: { type: "object", properties: {} } })), /additionalProperties: false/);
+});
+
+test("registration requires an outputSchema that allows {error} (REQ-10)", () => {
+  const g = createGuard();
+  assert.throws(() => g.registerGuardedTool(base({ outputSchema: undefined })), /outputSchema must be an object schema/);
+  assert.throws(() => g.registerGuardedTool(base({ outputSchema: { type: "object", required: ["ok"] } })), /must allow the \{error\}/);
 });
 
 test("consequential tools need a confirmation function (REQ-3)", () => {

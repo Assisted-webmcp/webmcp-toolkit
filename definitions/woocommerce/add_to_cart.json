@@ -2,8 +2,8 @@
   "$schema": "../_schema/definition.schema.json",
   "name": "add_to_cart",
   "title": "Add to cart",
-  "version": "0.3.0",
-  "specDraft": "2026-11-23",
+  "version": "0.4.0",
+  "specDraft": "2026-12-14",
   "platform": "woocommerce",
   "risk": "reversible",
   "description": "Add a product, with its size or color if it has them, to the shopper's cart. The shopper sees the cart update and can remove it. Returns the updated cart summary. If a required choice such as size is missing, or several items fit, ask the person.",
@@ -32,6 +32,96 @@
       }
     }
   },
+  "outputSchema": {
+    "type": "object",
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "cart": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "quantity": {
+                      "type": "integer"
+                    },
+                    "line_total": {
+                      "type": "integer",
+                      "description": "Minor units, e.g. cents"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "quantity",
+                    "line_total"
+                  ]
+                }
+              },
+              "items_count": {
+                "type": "integer"
+              },
+              "total": {
+                "type": "integer",
+                "description": "Minor units, e.g. cents"
+              },
+              "currency": {
+                "type": "string",
+                "description": "ISO 4217 currency code"
+              }
+            },
+            "required": [
+              "items",
+              "items_count",
+              "total",
+              "currency"
+            ]
+          }
+        },
+        "required": [
+          "cart"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "declined",
+              "cancelled"
+            ]
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
   "limits": {
     "callsPerMinute": 10
   },
@@ -49,9 +139,6 @@
     },
     "then": "Refresh the page's mini-cart so the change is visible (REQ-6).",
     "notes": "Runs in the shopper's own session, so no extra login is needed."
-  },
-  "output": {
-    "cart": "{items:[{name, quantity, line_total}], items_count, total, currency} Amounts are integers in minor units (REQ-20)."
   },
   "rules": [
     "REQ-2",

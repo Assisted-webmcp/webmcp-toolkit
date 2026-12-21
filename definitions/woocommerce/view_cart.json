@@ -2,8 +2,8 @@
   "$schema": "../_schema/definition.schema.json",
   "name": "view_cart",
   "title": "View cart",
-  "version": "0.2.0",
-  "specDraft": "2026-11-23",
+  "version": "0.3.0",
+  "specDraft": "2026-12-14",
   "platform": "woocommerce",
   "risk": "read-only",
   "description": "Show what's in the shopper's cart: items, quantities, totals and any applied coupons. Use it before checkout or when the shopper asks what they've added.",
@@ -12,13 +12,120 @@
     "additionalProperties": false,
     "properties": {}
   },
+  "outputSchema": {
+    "type": "object",
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "cart": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "quantity": {
+                      "type": "integer"
+                    },
+                    "line_total": {
+                      "type": "integer",
+                      "description": "Minor units, e.g. cents"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "quantity",
+                    "line_total"
+                  ]
+                }
+              },
+              "items_count": {
+                "type": "integer"
+              },
+              "subtotal": {
+                "type": "integer",
+                "description": "Minor units, e.g. cents"
+              },
+              "shipping_estimate": {
+                "oneOf": [
+                  {
+                    "type": "integer",
+                    "description": "Minor units, e.g. cents"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "total": {
+                "type": "integer",
+                "description": "Minor units, e.g. cents"
+              },
+              "currency": {
+                "type": "string",
+                "description": "ISO 4217 currency code"
+              },
+              "coupons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "items",
+              "total",
+              "currency"
+            ]
+          }
+        },
+        "required": [
+          "cart"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "declined",
+              "cancelled"
+            ]
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
   "implementation": {
     "type": "store-api",
     "method": "GET",
     "path": "/wp-json/wc/store/v1/cart"
-  },
-  "output": {
-    "cart": "{items:[{name, quantity, line_total}], items_count, subtotal, shipping_estimate, total, currency, coupons} Amounts are integers in minor units (REQ-20)."
   },
   "rules": [
     "REQ-1",

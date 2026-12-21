@@ -12,6 +12,7 @@
     "risk",
     "description",
     "inputSchema",
+    "outputSchema",
     "implementation",
     "rules"
   ],
@@ -71,6 +72,15 @@
     "inputSchema": {
       "type": "object",
       "description": "JSON Schema for the tool's input (rule REQ-11)."
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": ["type", "oneOf"],
+      "properties": {
+        "type": { "const": "object" },
+        "oneOf": { "type": "array", "minItems": 2 }
+      },
+      "description": "JSON Schema for what the tool returns: its result, or a failure such as {error} (rule REQ-10)."
     },
     "confirmation": {
       "type": "object",
@@ -149,10 +159,6 @@
           "type": "string"
         }
       }
-    },
-    "output": {
-      "type": "object",
-      "description": "Fields returned to the agent (rule REQ-8: the minimum the task needs)."
     },
     "rules": {
       "type": "array",

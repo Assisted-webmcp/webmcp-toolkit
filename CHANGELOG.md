@@ -12,7 +12,12 @@ The standard is the rules, definitions and schemas in this repo, released togeth
 
 | Change | What | Score impact |
 | --- | --- | --- |
-| added | `webmcp-check` CLI (`packages/cli`) and `guard-server` reference (`packages/guard-server`); tooling only, the rules and definitions are unchanged | none |
+| added | `webmcp-check` CLI (`packages/cli`) and `guard-server` reference (`packages/guard-server`) | none |
+| changed | Targets the WebMCP draft of 14 December 2026. The guard registers through `window.toolManager`, with the description and schemas under `naturalLanguageProperties`; `document.modelContext` is the fallback | none |
+| changed | REQ-10: every tool declares an `outputSchema` that allows its failures. All 38 definitions have one, with new versions; the guard and `webmcp-check` require it | may lower scores |
+| changed | breaking: true. The definition file's `output` field is replaced by `outputSchema`, and task files require `tool.outputSchema` | none |
+| changed | REQ-2 and REQ-24: set hints explicitly; a missing hint is "not set" | none |
+| added | `webmcp-check`: blank descriptions are an error; warns on output without `properties` and on returned amounts that are not integers | none |
 
 ## 0.4.0
 

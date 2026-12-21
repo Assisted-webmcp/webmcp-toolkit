@@ -2,8 +2,8 @@
   "$schema": "../_schema/definition.schema.json",
   "name": "get_product",
   "title": "Get product details",
-  "version": "0.2.0",
-  "specDraft": "2026-11-23",
+  "version": "0.3.0",
+  "specDraft": "2026-12-14",
   "platform": "woocommerce",
   "risk": "read-only",
   "description": "Get full details for one product by its ID: price, sale price, stock, sizes and other variations, attributes, rating and description. Use it after search_products when the shopper asks about a specific item.",
@@ -20,13 +20,122 @@
       }
     }
   },
+  "outputSchema": {
+    "type": "object",
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "price": {
+                "type": "integer",
+                "description": "Minor units, e.g. cents"
+              },
+              "regular_price": {
+                "type": "integer",
+                "description": "Minor units, e.g. cents"
+              },
+              "currency": {
+                "type": "string",
+                "description": "ISO 4217 currency code"
+              },
+              "in_stock": {
+                "type": "boolean"
+              },
+              "attributes": {
+                "type": "array"
+              },
+              "variations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "attributes": {
+                      "type": "array"
+                    },
+                    "in_stock": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "rating": {
+                "type": "number"
+              },
+              "review_count": {
+                "type": "integer"
+              },
+              "description_text": {
+                "type": "string"
+              },
+              "permalink": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "price",
+              "currency"
+            ]
+          }
+        },
+        "required": [
+          "product"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "declined",
+              "cancelled"
+            ]
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
   "implementation": {
     "type": "store-api",
     "method": "GET",
     "path": "/wp-json/wc/store/v1/products/{id}"
-  },
-  "output": {
-    "product": "{id, name, price, regular_price, currency, in_stock, attributes, variations:[{id, attributes, in_stock}], rating, review_count, description_text, permalink} Amounts are integers in minor units (REQ-20)."
   },
   "rules": [
     "REQ-1",

@@ -5,9 +5,10 @@ import { checkPaths } from "../src/run.js";
 import { fileURLToPath } from "node:url";
 
 const good = () => ({
-  name: "search_products", risk: "read-only", specDraft: "2026-12-04",
+  name: "search_products", risk: "read-only", specDraft: "2026-12-14",
   description: "Search the catalogue by keyword. Use it to find products. Returns up to 10 matches.",
   inputSchema: { type: "object", additionalProperties: false, required: ["query"], properties: { query: { type: "string", maxLength: 80 } } },
+  outputSchema: { type: "object", oneOf: [{ type: "object", properties: { total: { type: "integer" }, currency: { type: "string" } }, required: ["total"] }, { type: "object", properties: { error: { type: "string" } }, required: ["error"] }] },
   limits: { callsPerMinute: 30, maxResults: 10 }, rules: ["REQ-2", "REQ-11"],
 });
 const errs = (d) => checkDefinition(d).filter((p) => p.level === "error");
@@ -32,4 +33,20 @@ test("the repo's WooCommerce definitions pass", () => {
   const report = checkPaths([dir]);
   assert.ok(report.files >= 7);
   assert.equal(report.errors, 0, JSON.stringify(report.results.filter((r) => r.problems.some((p) => p.level === "error")), null, 1));
+});
+
+test("outputSchema is required and must allow {error} (REQ-10)", () => {
+  const has10 = (d) => errs(d).some((p) => p.rule === "REQ-10");
+  const missing = good(); delete missing.outputSchema; assert.ok(has10(missing));
+  const noError = good(); noError.outputSchema.oneOf.pop(); assert.ok(has10(noError));
+});
+test("a blank description is an error, however long", () => { const d = good(); d.description = " ".repeat(60); assert.ok(errs(d).some((p) => p.rule === "REQ-10")); });
+test("output with no properties is a warning", () => {
+  const d = good(); delete d.outputSchema.oneOf[0].properties;
+  assert.ok(checkDefinition(d).some((p) => p.rule === "REQ-10" && p.level === "warn"));
+});
+test("a returned amount that is not an integer is a warning (REQ-20)", () => {
+  const d = good(); d.outputSchema.oneOf[0].properties.total = { type: "number" };
+  assert.ok(checkDefinition(d).some((p) => p.rule === "REQ-20" && p.level === "warn"));
+  assert.ok(!checkDefinition(good()).some((p) => p.rule === "REQ-20"));
 });

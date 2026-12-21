@@ -1,6 +1,6 @@
 // Small input validator for the JSON Schema subset the rules ask for (REQ-11):
 // type, enum, minimum/maximum, minLength/maxLength, pattern, format (email, date),
-// minItems/maxItems, required, additionalProperties:false.
+// minItems/maxItems, required, additionalProperties:false, and oneOf and null for output schemas.
 // Returns a list of short, specific problems (REQ-14). Empty list means valid.
 
 export function validate(schema, value, path = "input") {
@@ -12,7 +12,17 @@ export function validate(schema, value, path = "input") {
     return errors;
   }
 
+  if (schema.oneOf) {
+    const results = schema.oneOf.map((branch) => validate(branch, value, path));
+    const matches = results.filter((r) => !r.length).length;
+    if (matches !== 1) errors.push(matches ? `${path} matches more than one allowed shape` : `${path} matches no allowed shape: ${results.map((r) => r[0]).join("; ")}`);
+    return errors;
+  }
+
   switch (schema.type) {
+    case "null":
+      if (value !== null) errors.push(`${path} must be null`);
+      break;
     case "object": {
       if (value === null || typeof value !== "object" || Array.isArray(value)) {
         errors.push(`${path} must be an object`);
